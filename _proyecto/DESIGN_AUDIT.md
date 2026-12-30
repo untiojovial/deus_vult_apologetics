@@ -73,3 +73,17 @@ contraste AA; comprobación de las 114 + 50 rutas y de todos los `aliases`; bús
 - [x] Portado a plantillas Hugo (2026-11-14) y compilado con Hugo 0.147.8.
 - [x] Pruebas a 375 / 768 / 1024 px, modo oscuro, menú móvil, filtros, búsqueda, rutas e integridad de los dossieres.
 - [ ] Pendiente: prueba con lector de pantalla y en Safari/iOS; directorio de fuentes rivales en el índice general; página propia de rutas de estudio.
+
+## 7. Sistema «Ultramar» (2026-12-30) — sustituye a «Scriptorium»
+
+El propietario pidió una identidad nueva para **todo** el sitio y autorizó cambiar la presentación interna de los dossieres.
+Las secciones 1 a 6 quedan como historial; donde digan que el interior de los dossieres no se toca, rige esta.
+
+- **Dirección**: tinta sobre blanco, un solo acento azul ultramar, superficies planas y filetes finos. Inter para interfaz y
+  texto; Source Serif 4 para citas de fuentes; Noto para hebreo y árabe. Sin degradados, resplandores ni marcos ornamentales.
+- **Valores**: `static/css/dossier.css` (dossieres, `--ds-*`) y `assets/css/extended/faith-theme.css` (sitio). Son los mismos:
+  si se cambia un color en una hoja, hay que cambiarlo en la otra.
+- **Dossieres**: `python _proyecto/scripts/redisenar_dossieres.py` regenera los 114 HTML desde el commit base. No se editan a
+  mano: se ajusta el guion o la hoja común y se vuelve a ejecutar. Traduce cada color por su función (texto, superficie, borde).
+- **Colores que el texto nombra**: `surah-4-82-falacia` conserva el dorado («filas resaltadas en dorado»); ver `ORO_LITERAL`.
+- **Modo oscuro**: solo en el sitio. Los dossieres son claros siempre.

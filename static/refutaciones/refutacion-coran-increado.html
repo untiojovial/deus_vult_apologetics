@@ -5,243 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Refutación Tomista de la Doctrina del Corán Increado</title>
 <style>
-  :root{
-    --dark-blue:#1a2744;
-    --mid-blue:#2c4a8c;
-    --gold:#b8860b;
-    --light-bg:#f0f4ff;
-    --row-alt:#dde7f5;
-    --red:#8b1a1a;
-    --grey:#333333;
-    --border:#aabbd0;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0; font-family: Georgia, 'Times New Roman', serif;
-    color:var(--grey); background:#fafbff; line-height:1.6;
-  }
-  /* ── Reading progress bar ── */
-  #progress{
-    position:fixed; top:0; left:0; height:3px; background:var(--gold);
-    width:0%; z-index:1000; transition:width .1s linear;
-  }
-
-  /* ── Layout ── */
-  .layout{ display:flex; min-height:100vh; }
-  main{ flex:1; padding:0; max-width:980px; margin:0 auto; transition:margin-left .25s ease; }
-  .page{ padding:48px 56px; }
-
-  /* ── TOC toggle button (floating) ── */
-  #tocToggle{
-    position:fixed; top:16px; left:16px; z-index:1001;
-    width:44px; height:44px; border-radius:8px; border:none; cursor:pointer;
-    background:var(--dark-blue); color:var(--gold);
-    font-family:Helvetica, Arial, sans-serif; font-size:18px;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 2px 8px rgba(0,0,0,.25); transition:left .25s ease, background .15s;
-  }
-  #tocToggle:hover{ background:var(--mid-blue); }
-
-  /* ── TOC panel ── */
-  nav#toc{
-    width:320px; flex-shrink:0; background:var(--dark-blue); color:#fff;
-    position:fixed; top:0; left:0; height:100vh; overflow-y:auto;
-    padding:70px 16px 24px; z-index:999;
-    transform:translateX(-100%); transition:transform .25s ease;
-    box-shadow:4px 0 24px rgba(0,0,0,.25);
-  }
-  nav#toc.open{ transform:translateX(0); }
-  body.toc-open main{ margin-left:320px; }
-  body.toc-open #tocToggle{ left:336px; }
-
-  /* search box */
-  #tocSearch{
-    width:100%; padding:9px 12px; border-radius:6px; border:1px solid rgba(255,255,255,.15);
-    background:rgba(255,255,255,.06); color:#fff; font-size:13px;
-    font-family:Helvetica, Arial, sans-serif; margin-bottom:14px; outline:none;
-  }
-  #tocSearch::placeholder{ color:#8da0c9; }
-  #tocSearch:focus{ border-color:var(--gold); background:rgba(255,255,255,.1); }
-
-  nav#toc h2{
-    font-family: Helvetica, Arial, sans-serif; font-size:11px;
-    letter-spacing:2px; text-transform:uppercase; color:var(--gold);
-    margin:0 0 10px; opacity:.85;
-  }
-
-  /* Collapsible groups */
-  nav#toc .group{ margin-bottom:2px; }
-  nav#toc .group-head{
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    cursor:pointer; padding:8px 10px; border-radius:6px;
-    font-family:Helvetica, Arial, sans-serif; font-size:13.5px; font-weight:bold;
-    color:#eaf0fc; transition:background .15s; user-select:none;
-  }
-  nav#toc .group-head:hover{ background:rgba(255,255,255,.07); }
-  nav#toc .group-head .chev{
-    font-size:10px; color:var(--gold); transition:transform .2s ease; flex-shrink:0;
-  }
-  nav#toc .group.open > .group-head .chev{ transform:rotate(90deg); }
-  nav#toc .group-body{
-    max-height:0; overflow:hidden; transition:max-height .25s ease;
-    padding-left:6px; border-left:2px solid rgba(255,255,255,.08); margin-left:14px;
-  }
-  nav#toc .group.open > .group-body{ max-height:1200px; }
-
-  nav#toc ul{ list-style:none; padding:0; margin:0; }
-  nav#toc li{ margin:0; }
-  nav#toc a{
-    display:block; color:#c3cfea; text-decoration:none; font-size:12.5px;
-    font-family: Helvetica, Arial, sans-serif;
-    padding:6px 10px; border-radius:6px; transition: background .15s, color .15s;
-    border-left:3px solid transparent; white-space:normal; line-height:1.35;
-  }
-  nav#toc > ul > li > a{
-    font-size:13.5px; font-weight:bold; color:#eaf0fc; padding:8px 10px;
-  }
-  nav#toc a.lvl3{ font-size:11.5px; color:#9fb0d4; padding-left:14px; }
-  nav#toc a:hover, nav#toc a.active{
-    background:rgba(184,134,11,.15); color:#fff; border-left-color:var(--gold);
-  }
-  nav#toc a.active{ background:rgba(184,134,11,.22); }
-
-  /* hide non-matching items during search */
-  nav#toc.searching li.no-match{ display:none; }
-  nav#toc.searching .group-body{ max-height:1200px !important; }
-  nav#toc.searching .group:not(.has-match){ display:none; }
-
-  /* overlay for mobile */
-  #tocOverlay{
-    display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:998;
-  }
-  body.toc-open #tocOverlay{ display:block; }
-
-  @media (max-width: 860px){
-    body.toc-open main{ margin-left:0; }
-    body.toc-open #tocToggle{ left:16px; }
-    nav#toc{ width:85%; max-width:340px; }
-  }
-
-  /* ── Cover ── */
-  .cover{
-    text-align:center; padding:90px 40px 60px; border-bottom:4px solid var(--gold);
-  }
-  .cover h1{
-    font-size:32px; color:var(--dark-blue); margin:0 0 4px; letter-spacing:1px;
-  }
-  .cover h1.sub{ font-size:24px; color:var(--dark-blue); margin-bottom:18px;}
-  .cover .tag{ color:var(--mid-blue); font-style:italic; font-size:16px; margin:6px 0;}
-  .cover .meta{ color:#888; font-size:13px; margin-top:40px; font-family:Helvetica, Arial, sans-serif;}
-
-  /* ── Headings ── */
-  h1.section{
-    background:var(--dark-blue); color:#fff; font-family:Helvetica, Arial, sans-serif;
-    font-size:18px; padding:12px 18px; border-radius:4px; margin:0 0 16px;
-    letter-spacing:.5px;
-  }
-  h2.sub{
-    color:var(--dark-blue); font-size:16px; margin:28px 0 10px;
-    border-bottom:2px solid var(--mid-blue); padding-bottom:4px;
-    font-family:Helvetica, Arial, sans-serif;
-  }
-  h3.sub3{ color:var(--mid-blue); font-size:14px; margin:18px 0 8px; font-family:Helvetica, Arial, sans-serif;}
-
-  p{ text-align:justify; margin:0 0 12px; font-size:15px; }
-
-  /* ── Definition cards (glossary grid) ── */
-  .defgrid{
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
-    gap:12px; margin:14px 0 24px;
-  }
-  .defcard{
-    background:var(--light-bg); border:1px solid var(--border); border-radius:8px;
-    padding:12px 14px; border-top:3px solid var(--mid-blue);
-  }
-  .defcard .term{
-    font-family:Helvetica, Arial, sans-serif; font-weight:bold; color:var(--dark-blue);
-    font-size:13.5px; margin:0 0 6px; display:flex; align-items:center; gap:6px;
-  }
-  .defcard .term::before{
-    content:"§"; color:var(--gold); font-weight:bold; font-size:13px;
-  }
-  .defcard .def{ font-size:13px; text-align:justify; margin:0; }
-  /* single-column variant for long entries */
-  .defgrid.defgrid-wide{ grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); }
-
-  /* ── Syllogism boxes ── */
-  .syllogism{
-    background:#f7f9ff; border:1px solid var(--mid-blue); border-radius:6px;
-    padding:14px 18px; margin:16px 0;
-  }
-  .syllogism .label{
-    font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:12px;
-    color:var(--gold); text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px;
-  }
-  .syllogism .premise{ color:var(--dark-blue); font-size:14px; margin:4px 0; }
-  .syllogism .premise b{ color:var(--mid-blue); }
-  .syllogism hr{ border:none; border-top:1px solid var(--red); margin:8px 0; opacity:.5;}
-  .syllogism .conclusion{
-    color:var(--red); font-weight:bold; font-size:14px; margin:6px 0;
-  }
-  .syllogism .nota{
-    color:#555; font-style:italic; font-size:12.5px; margin-top:6px;
-  }
-
-  /* ── Highlight / quote box ── */
-  .highlight{
-    background:var(--light-bg); border:1px solid var(--gold); border-radius:6px;
-    padding:16px 20px; margin:16px 0; font-size:14.5px;
-  }
-  .highlight.red{ background:#fff0f0; border-color:var(--red); }
-
-  /* ── Comparison table ── */
-  table.cmp{ width:100%; border-collapse:collapse; margin:14px 0 22px; font-size:13px; }
-  table.cmp th{
-    background:var(--dark-blue); color:#fff; padding:8px 10px; text-align:left;
-    font-family:Helvetica, Arial, sans-serif; font-size:12.5px;
-  }
-  table.cmp td{
-    padding:8px 10px; border:1px solid var(--border); text-align:justify; vertical-align:top;
-  }
-  table.cmp tr:nth-child(even) td{ background:var(--row-alt); }
-  table.cmp tr:nth-child(odd) td{ background:var(--light-bg); }
-
-  /* ── Three-line map ── */
-  .lineblock{
-    background:var(--light-bg); border:1px solid var(--mid-blue); border-radius:4px;
-    padding:14px 18px; margin:14px 0; border-top:4px solid var(--mid-blue);
-  }
-  .lineblock.red-line{ border-top-color:var(--red); }
-  .lineblock.dark-line{ border-top-color:var(--dark-blue); }
-  .lineblock h4{
-    font-family:Helvetica, Arial, sans-serif; color:#fff; background:var(--mid-blue);
-    display:inline-block; padding:4px 10px; border-radius:3px; margin:0 0 8px; font-size:13px;
-  }
-  .lineblock.red-line h4{ background:var(--red); }
-  .lineblock.dark-line h4{ background:var(--dark-blue); }
-  .lineblock ul{ margin:6px 0 0; padding-left:20px; font-size:13.5px; }
-  .lineblock li{ margin-bottom:6px; text-align:justify; }
-
-  /* ── Objections ── */
-  .obj{ color:var(--red); font-style:italic; margin:14px 0 4px; font-size:14.5px; }
-  .resp{ color:var(--mid-blue); margin:0 0 14px; font-size:14.5px; padding-left:14px; border-left:3px solid var(--border); }
-
-  /* ── Conclusions list ── */
-  .conc-item{ margin-bottom:10px; }
-  .conc-item b{ color:var(--dark-blue); }
-
-  hr.gold{ border:none; border-top:1.5px solid var(--gold); margin:24px 0; }
-  .final{ text-align:center; color:#999; font-style:italic; font-size:13px; margin-top:30px; }
-
-  /* mobile */
-  @media (max-width: 860px){
-    .page{ padding:28px 20px; }
-    .defgrid{ grid-template-columns:1fr; }
-  }
-
-  /* scroll-margin so anchored sections land below the toggle button */
-  section, h2.sub{ scroll-margin-top: 24px; }
+:root { --dark-blue: var(--ds-accent-text); --mid-blue: var(--ds-accent-text); --gold: var(--ds-amber-text); --light-bg: var(--ds-text); --row-alt: var(--ds-text); --red: var(--ds-red-text); --grey: var(--ds-text); --border: var(--ds-text-2); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--ds-sans); color: var(--ds-text); background: var(--ds-bg); line-height: 1.6; }
+#progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--ds-accent-solid); width: 0%; z-index: 1000; transition: width .1s linear; }
+.layout { display: flex; min-height: 100vh; }
+main { flex: 1; padding: 0; max-width: 980px; margin: 0 auto; transition: margin-left .25s ease; }
+.page { padding: 48px 56px; }
+#tocToggle { position: fixed; top: 16px; left: 16px; z-index: 1001; width: 44px; height: 44px; border-radius: var(--ds-r-m); border: none; cursor: pointer; background: var(--ds-surface); color: var(--ds-accent-text); font-family: var(--ds-sans); font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: var(--ds-shadow); transition: left .25s ease, background .15s; }
+#tocToggle:hover { background: var(--ds-accent-tint); }
+nav#toc { width: 320px; flex-shrink: 0; background: var(--ds-surface); color: var(--ds-text); position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; padding: 70px 16px 24px; z-index: 999; transform: translateX(-100%); transition: transform .25s ease; }
+nav#toc.open { transform: translateX(0); }
+body.toc-open main { margin-left: 320px; }
+body.toc-open #tocToggle { left: 336px; }
+#tocSearch { width: 100%; padding: 9px 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-border); background: var(--ds-surface); color: var(--ds-text); font-size: 13px; font-family: var(--ds-sans); margin-bottom: 14px; outline: none; }
+#tocSearch::placeholder { color: var(--ds-accent-text); }
+#tocSearch:focus { border-color: var(--ds-accent-line); background: var(--ds-surface); }
+nav#toc h2 { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-3); margin: 0 0 10px; opacity: 1; }
+nav#toc .group { margin-bottom: 2px; }
+nav#toc .group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; padding: 8px 10px; border-radius: var(--ds-r-s); font-family: var(--ds-sans); font-size: 13.5px; font-weight: 600; color: var(--ds-text); transition: background .15s; user-select: none; }
+nav#toc .group-head:hover { background: var(--ds-surface-2); }
+nav#toc .group-head .chev { font-size: 12px; color: var(--ds-accent-text); transition: transform .2s ease; flex-shrink: 0; }
+nav#toc .group.open > .group-head .chev { transform: rotate(90deg); }
+nav#toc .group-body { max-height: 0; overflow: hidden; transition: max-height .25s ease; padding-left: 6px; border-left: 2px solid var(--ds-border); margin-left: 14px; }
+nav#toc .group.open > .group-body { max-height: 1200px; }
+nav#toc ul { list-style: none; padding: 0; margin: 0; }
+nav#toc li { margin: 0; }
+nav#toc a { display: block; color: var(--ds-text-2); text-decoration: none; font-size: 12.5px; font-family: var(--ds-sans); padding: 6px 10px; border-radius: var(--ds-r-s); transition: background .15s, color .15s; border-left: 2px solid transparent; white-space: normal; line-height: 1.35; }
+nav#toc > ul > li > a { font-size: 13.5px; font-weight: 600; color: var(--ds-text-2); padding: 8px 10px; }
+nav#toc a.lvl3 { font-size: 12px; color: var(--ds-text-2); padding-left: 14px; }
+nav#toc a:hover, nav#toc a.active { background: var(--ds-accent-tint); color: var(--ds-text); border-left-color: var(--ds-accent-solid); }
+nav#toc a.active { background: var(--ds-accent-tint); }
+nav#toc.searching li.no-match { display: none; }
+nav#toc.searching .group-body { max-height: 1200px !important; }
+nav#toc.searching .group:not(.has-match) { display: none; }
+#tocOverlay { display: none; position: fixed; inset: 0; background: var(--ds-scrim); z-index: 998; }
+body.toc-open #tocOverlay { display: block; }
+@media (max-width: 860px) {
+  body.toc-open main { margin-left: 0; }
+  body.toc-open #tocToggle { left: 16px; }
+  nav#toc { width: 85%; max-width: 340px; }
+}
+.cover { text-align: center; padding: 90px 40px 60px; border-bottom: 1px solid var(--ds-accent-line); }
+.cover h1 { font-size: var(--ds-h1); color: var(--ds-text); margin: 0 0 4px; letter-spacing: -.018em; }
+.cover h1.sub { font-size: var(--ds-h3); color: var(--ds-text-2); margin-bottom: 18px; }
+.cover .tag { color: var(--ds-accent-text); font-style: italic; font-size: 16px; margin: 6px 0; }
+.cover .meta { color: var(--ds-text-3); font-size: 13px; margin-top: 40px; font-family: var(--ds-sans); }
+h1.section { background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-sans); font-size: var(--ds-h3); padding: 12px 18px; border-radius: var(--ds-r-s); margin: 0 0 16px; letter-spacing: -.018em; }
+h2.sub { color: var(--ds-text-2); font-size: 16px; margin: 28px 0 10px; border-bottom: 1px solid var(--ds-accent-line); padding-bottom: 4px; font-family: var(--ds-sans); }
+h3.sub3 { color: var(--ds-text); font-size: 14px; margin: 18px 0 8px; font-family: var(--ds-sans); }
+p { text-align: start; margin: 0 0 12px; font-size: 15px; }
+.defgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0 24px; }
+.defcard { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); padding: 12px 14px; border-top: 1px solid var(--ds-accent-line); }
+.defcard .term { font-family: var(--ds-sans); font-weight: 600; color: var(--ds-accent-text); font-size: 13.5px; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+.defcard .term::before { content: "§"; color: var(--ds-amber-text); font-weight: 600; font-size: 13px; }
+.defcard .def { font-size: 13px; text-align: start; margin: 0; }
+.defgrid.defgrid-wide { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.syllogism { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); padding: 14px 18px; margin: 16px 0; }
+.syllogism .label { font-family: var(--ds-sans); font-weight: 600; font-size: 12px; color: var(--ds-amber-text); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.syllogism .premise { color: var(--ds-accent-text); font-size: 14px; margin: 4px 0; }
+.syllogism .premise b { color: var(--ds-text); }
+.syllogism hr { border: none; border-top: 1px solid var(--ds-red-line); margin: 8px 0; opacity: .5; }
+.syllogism .conclusion { color: var(--ds-red-text); font-weight: 600; font-size: 14px; margin: 6px 0; }
+.syllogism .nota { color: var(--ds-text-2); font-style: italic; font-size: 12.5px; margin-top: 6px; }
+.highlight { background: var(--ds-surface); border: 1px solid var(--ds-amber-line); border-radius: var(--ds-r-s); padding: 16px 20px; margin: 16px 0; font-size: 14.5px; }
+.highlight.red { background: var(--ds-surface); border-color: var(--ds-red-line); }
+table.cmp { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 13px; }
+table.cmp th { background: var(--ds-surface-2); color: var(--ds-text); padding: 8px 10px; text-align: left; font-family: var(--ds-sans); font-size: 12.5px; }
+table.cmp td { padding: 8px 10px; border: 1px solid var(--ds-border); text-align: start; vertical-align: top; }
+table.cmp tr:nth-child(even) td { background: var(--ds-surface); }
+table.cmp tr:nth-child(odd) td { background: var(--ds-surface); }
+.lineblock { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); padding: 14px 18px; margin: 14px 0; border-top: 1px solid var(--ds-accent-line); }
+.lineblock.red-line { border-top-color: var(--ds-red-line); }
+.lineblock.dark-line { border-top-color: var(--ds-accent-line); }
+.lineblock h4 { font-family: var(--ds-sans); color: var(--ds-text); background: var(--ds-accent-tint); display: inline-block; padding: 4px 10px; border-radius: var(--ds-r-s); margin: 0 0 8px; font-size: 13px; }
+.lineblock.red-line h4 { background: var(--ds-red-tint); }
+.lineblock.dark-line h4 { background: var(--ds-surface); }
+.lineblock ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; }
+.lineblock li { margin-bottom: 6px; text-align: start; }
+.obj { color: var(--ds-red-text); font-style: italic; margin: 14px 0 4px; font-size: 14.5px; }
+.resp { color: var(--ds-accent-text); margin: 0 0 14px; font-size: 14.5px; padding-left: 14px; border-left: 2px solid var(--ds-border); }
+.conc-item { margin-bottom: 10px; }
+.conc-item b { color: var(--ds-text); }
+hr.gold { border: none; border-top: 1px solid var(--ds-amber-line); margin: 24px 0; }
+.final { text-align: center; color: var(--ds-text-3); font-style: italic; font-size: 13px; margin-top: 30px; }
+@media (max-width: 860px) {
+  .page { padding: 28px 20px; }
+  .defgrid { grid-template-columns: 1fr; }
+}
+section, h2.sub { scroll-margin-top: 24px; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 <div id="progress"></div>
@@ -385,7 +242,7 @@
     <section id="portada" class="cover">
       <h1>REFUTACIÓN TOMISTA</h1>
       <h1 class="sub">DE LA DOCTRINA DEL CORÁN INCREADO</h1>
-      <hr class="gold" style="width:60%;margin:18px auto;">
+      <hr class="gold" style="width:60%;margin:18px auto">
       <p class="tag">Análisis silogístico desde los principios de Santo Tomás de Aquino</p>
       <p class="tag">Sobre la imposibilidad metafísica de que el significado puro sea increado<br>
       y de que pueda informar lo imperfecto sin corrupción ontológica</p>
@@ -835,8 +692,8 @@
         <h2 class="sub" id="ap2">2. El problema: si Dios conoce que 1 ≠ 2, ¿hay pluralidad en Dios?</h2>
         <p>La objeción tiene esta forma:</p>
 
-        <div class="syllogism" style="background:#fff0f0; border-color:var(--red);">
-          <div class="label" style="color:var(--red);">Formulación de la objeción</div>
+        <div class="syllogism" style="background:var(--ds-surface);border-color:var(--ds-red-line)">
+          <div class="label" style="color:var(--ds-red-text)">Formulación de la objeción</div>
           <p class="premise"><b>P.M.:</b> En la mente divina están presentes todos los objetos del conocimiento divino.</p>
           <p class="premise"><b>P.m.:</b> El número 1 y el número 2 son objetos distintos del conocimiento divino (pues Dios conoce que 1 ≠ 2).</p>
           <p class="premise"><b>P.3.:</b> Todo aquello en cuya mente hay distintos contenidos tiene una mente compuesta por distintos actos o formas.</p>
@@ -916,12 +773,12 @@
         <p>Este análisis tiene una consecuencia directa sobre la refutación del Corán increado:</p>
 
         <div class="highlight">
-          <p class="premise" style="margin:0 0 8px;"><b>Consecuencia:</b></p>
+          <p class="premise" style="margin:0 0 8px"><b>Consecuencia:</b></p>
           <p class="premise">Si el ash'arí argumenta que el kalám nafsí debe ser increado porque es un contenido inteligible en la mente de Dios, y si esto fuera válido, entonces todos los contenidos inteligibles en la mente de Dios serían igualmente increados: el número 1, el número 2, la idea de árbol, la idea de piedra, la idea de todo lo posible.</p>
           <p class="premise">Pero el ash'arí no quiere decir que el número 2 sea increado. Luego debe admitir que estar en la mente de Dios no confiere el estatuto de increado a un contenido inteligible.</p>
           <p class="premise">Y si estar en la mente de Dios no confiere el estatuto de increado, el kalám nafsí tampoco lo adquiere por ese solo hecho. Necesita un criterio adicional — que no puede proporcionar sin generar pluralidad ontológica (Sils. 1-3) o falacia de composición (Sils. 4-6).</p>
-          <hr style="border-top-color:var(--gold); opacity:1;">
-          <p class="conclusion" style="color:var(--dark-blue);">∴ El argumento «el kalám nafsí está en Dios, luego es increado» o bien prueba demasiado (todo objeto del conocimiento divino es increado) o no prueba nada (estar en la mente de Dios no confiere incrédito).</p>
+          <hr style="border-top-color:var(--ds-amber-line);opacity:1">
+          <p class="conclusion" style="color:var(--ds-accent-text)">∴ El argumento «el kalám nafsí está en Dios, luego es increado» o bien prueba demasiado (todo objeto del conocimiento divino es increado) o no prueba nada (estar en la mente de Dios no confiere incrédito).</p>
         </div>
 
         <p>La solución tomista al problema de fondo es elegante: el número 2, la idea de árbol, el

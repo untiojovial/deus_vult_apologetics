@@ -11,8 +11,14 @@ arbol de trabajo, de modo que es reproducible e independiente de finales de line
 """
 import hashlib, json, os, re, subprocess, sys, html
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from redisenar_dossieres import CARPETA, esqueleto  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROY = os.path.join(ROOT, "_proyecto")
+EXCEPCION = ("Autorizada por el propietario el 2026-12-30: en static/refutaciones/*.html puede cambiar la presentacion "
+             "(<style>, style=\"\", colores de SVG, fuentes y hoja comun). Texto, marcado, id, clases, enlaces y scripts "
+             "siguen protegidos: verify exige que sean identicos a los del commit base.")
 BASE_COMMIT = "75cafb8"  # ultimo commit del propietario antes del proyecto
 
 STRICT_PREFIXES = ("static/refutaciones/",)          # dossieres HTML: intocables
@@ -110,6 +116,7 @@ def build():
         "reglas": {
             "ESTRICTO": "No modificar ni un byte. Dossieres HTML, sus envoltorios .md y articulos existentes.",
             "ADITIVO": "Puede evolucionar para el rediseno general (indices, plantillas, CSS, config), sin renombrar apartados ni romper rutas.",
+                        "EXCEPCION_PRESENTACION": EXCEPCION,
         },
         "ESTRICTO": {e["path"]: e["sha256"] for e in entries if e["proteccion"] == "ESTRICTO"},
         "ADITIVO": [e["path"] for e in entries if e["proteccion"] == "ADITIVO"],
@@ -123,8 +130,10 @@ def verify():
     with open(os.path.join(PROY, "PROTECTED_FILES.json"), encoding="utf-8") as f:
         prot = json.load(f)
     bad = []
-    # 1) el arbol de trabajo no difiere del commit base en ningun archivo estricto (git normaliza EOL)
-    diff = git("diff", "--name-status", prot["base_commit"], "--", *sorted(prot["ESTRICTO"]))
+    dossieres = sorted(p for p in prot["ESTRICTO"] if p.startswith(CARPETA))
+    literales = sorted(p for p in prot["ESTRICTO"] if not p.startswith(CARPETA))
+    # 1) el arbol de trabajo no difiere del commit base en ningun archivo literal (git normaliza EOL)
+    diff = git("diff", "--name-status", prot["base_commit"], "--", *literales)
     for line in diff.splitlines():
         bad.append("MODIFICADO/ELIMINADO (arbol de trabajo): " + line)
     # 2) los blobs en HEAD son identicos a los del commit base (mismo sha1 de blob => mismo contenido)
@@ -132,19 +141,34 @@ def verify():
     for p in prot["ESTRICTO"]:
         if p not in head_t:
             bad.append("AUSENTE EN HEAD: " + p)
-        elif head_t[p] != base_t[p]:
+        elif p in literales and head_t[p] != base_t[p]:
             bad.append("CONTENIDO DISTINTO EN HEAD: " + p)
     # 3) comprobacion fuerte sha256 del contenido en HEAD
-    data = blobs("HEAD", sorted(prot["ESTRICTO"]))
-    for p, sha in prot["ESTRICTO"].items():
-        if data.get(p) is not None and hashlib.sha256(data[p]).hexdigest() != sha:
+    data = blobs("HEAD", literales)
+    for p in literales:
+        if data.get(p) is not None and hashlib.sha256(data[p]).hexdigest() != prot["ESTRICTO"][p]:
             bad.append("SHA256 DISTINTO EN HEAD: " + p)
+    # 4) dossieres HTML: solo puede cambiar la presentacion, tanto en HEAD como en el arbol de trabajo
+    def desnudo(raw):
+        return esqueleto(raw.decode("utf-8").replace("\r\n", "\n"))
+    base_d, head_d = blobs(prot["base_commit"], dossieres), blobs("HEAD", dossieres)
+    for p in dossieres:
+        ref = desnudo(base_d[p])
+        ruta = os.path.join(ROOT, p.replace("/", os.sep))
+        if not os.path.exists(ruta):
+            bad.append("ELIMINADO (arbol de trabajo): " + p)
+        else:
+            with open(ruta, "rb") as f:
+                if desnudo(f.read()) != ref:
+                    bad.append("CONTENIDO ALTERADO (arbol de trabajo): " + p)
+        if head_d.get(p) is not None and desnudo(head_d[p]) != ref:
+            bad.append("CONTENIDO ALTERADO EN HEAD: " + p)
     if bad:
         print("FALLO DE INTEGRIDAD:")
         for b in bad:
             print("  -", b)
         sys.exit(1)
-    print(f"OK: {len(prot['ESTRICTO'])} archivos protegidos intactos respecto a {prot['base_commit'][:7]}")
+    print(f"OK: {len(literales)} archivos identicos y {len(dossieres)} dossieres con el contenido intacto respecto a {prot['base_commit'][:7]}")
 
 
 def extract(outdir):

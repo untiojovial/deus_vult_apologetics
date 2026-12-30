@@ -4,287 +4,103 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marcos 13:32 — ¿Ignorancia o No-Revelación?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #080808;
-  --card: #111111;
-  --card2: #181818;
-  --border: #242424;
-  --gold: #f0c040;
-  --gold-dim: #c9a227;
-  --gold-sub: rgba(240,192,64,0.09);
-  --gold-brd: rgba(240,192,64,0.28);
-  --white: #f0f0f0;
-  --muted: #767676;
-  --sidebar: 270px;
+:root { --bg: var(--ds-text); --card: var(--ds-text); --card2: var(--ds-text); --border: var(--ds-text); --gold: var(--ds-accent-text); --gold-dim: var(--ds-accent-text); --gold-sub: var(--ds-ghost); --gold-brd: var(--ds-accent-text); --white: var(--ds-text); --muted: var(--ds-text-3); --sidebar: 270px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-sans); font-size: 17px; line-height: 1.8; }
+#progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--ds-accent-solid); z-index: 300; width: 0; transition: width .1s; }
+.hero { background: var(--ds-surface); border-bottom: 1px solid var(--ds-accent-line); padding: 80px 40px 64px; text-align: center; position: relative; }
+.hero-eyebrow { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 22px; }
+.hero h1 { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; color: var(--ds-text); line-height: 1.15; margin-bottom: 18px; }
+.hero h1 span { color: var(--ds-accent-text); }
+.hero-greek { font-size: clamp(16px,2vw,22px); color: var(--ds-accent-text); letter-spacing: .04em; margin-bottom: 14px; display: block; }
+.hero-sub { font-style: italic; font-size: 16px; color: var(--ds-text-3); max-width: 640px; margin: 0 auto; }
+.layout { display: flex; max-width: 1300px; margin: 0 auto; }
+.sidebar { width: var(--sidebar); flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 16px 28px 20px; border-right: 1px solid var(--ds-border); background: var(--ds-surface); }
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--ds-surface); border-radius: var(--ds-r-s); }
+.toc-head { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--ds-border); }
+.toc-list { list-style: none; }
+.toc-list li { margin-bottom: 1px; }
+.toc-grp { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text); margin: 14px 0 5px 8px; }
+.toc-list a { display: block; padding: 5px 10px; font-size: 12.5px; color: var(--ds-text-2); text-decoration: none; border-radius: var(--ds-r-s); border-left: 2px solid transparent; transition: all .18s; line-height: 1.45; }
+.toc-list a:hover { color: var(--ds-text); background: var(--ds-accent-tint); }
+.toc-list a.active { color: var(--ds-accent-text); border-left-color: var(--ds-accent-solid); background: var(--ds-accent-tint); }
+.main { flex: 1; min-width: 0; padding: 52px 58px 100px; }
+.section { margin-bottom: 72px; scroll-margin-top: 28px; }
+.sec-hd { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; padding-bottom: 14px; border-bottom: 1px solid var(--ds-border); }
+.sec-num { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; white-space: nowrap; }
+.section h2 { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 600; color: var(--ds-text); line-height: 1.3; }
+.section h3 { font-family: var(--ds-sans); font-size: 14px; font-weight: 600; color: var(--ds-text); margin: 28px 0 12px; letter-spacing: -.018em; text-transform: none; }
+.section h4 { font-family: var(--ds-sans); font-size: 17px; font-weight: 600; font-style: italic; color: var(--ds-text); margin: 18px 0 8px; }
+p { margin-bottom: 14px; text-align: start; }
+.gk { font-size: clamp(18px,2.2vw,22px); color: var(--ds-accent-text); text-align: center; padding: 18px 24px; border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); background: var(--ds-accent-tint); margin: 18px 0; letter-spacing: .5px; }
+.gk-sm { font-size: 15px; color: var(--ds-accent-text); font-style: italic; }
+.qt { padding: 14px 22px; margin: 18px 0; background: var(--ds-surface); border-radius: var(--ds-r-m); font-style: italic; border: 1px solid var(--ds-accent-line); }
+.qt-src { font-style: normal; font-size: 12.5px; color: var(--ds-accent-text); margin-top: 10px; font-family: var(--ds-sans); letter-spacing: .4px; }
+.qt-src a { color: var(--ds-accent-text); text-decoration: none; }
+.qt-src a:hover { text-decoration: underline; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); padding: 22px; margin: 18px 0; }
+.card-gold { border-color: var(--ds-accent-line); background: var(--ds-surface); }
+.ptable { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+.ptable th { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--ds-border); background: var(--ds-surface-2); }
+.ptable td { padding: 11px 14px; border-bottom: 1px solid var(--ds-border); vertical-align: top; font-size: 15px; }
+.ptable tr:last-child td { border-bottom: none; }
+.ptable tr:hover td { background: var(--ds-accent-tint); }
+.ptable .ref { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); white-space: nowrap; }
+.par-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(290px,1fr)); gap: 14px; margin: 18px 0; }
+.par-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); padding: 18px; transition: border-color .2s; }
+.par-card:hover { border-color: var(--ds-accent-line); }
+.par-title { font-family: var(--ds-sans); font-size: 12.5px; color: var(--ds-text); margin-bottom: 6px; }
+.par-ref { font-size: 12px; color: var(--ds-text-3); margin-bottom: 10px; font-style: italic; }
+.par-card p { font-size: 14.5px; text-align: left; margin-bottom: 8px; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: var(--ds-r-m); font-size: 12px; font-family: var(--ds-sans); letter-spacing: .04em; margin-bottom: 8px; }
+.b-sabe { background: var(--ds-green-tint); color: var(--ds-green-text); border: 1px solid var(--ds-green-line); }
+.b-nosabe { background: var(--ds-red-tint); color: var(--ds-red-text); border: 1px solid var(--ds-red-line); }
+.b-oculta { background: var(--ds-sky-tint); color: var(--ds-sky-text); border: 1px solid var(--ds-sky-line); }
+.father { border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); margin: 22px 0; overflow: hidden; }
+.father-hd { background: var(--ds-surface); padding: 14px 22px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--ds-border); border-radius: var(--ds-r-m); }
+.father-icon { width: 38px; height: 38px; background: var(--ds-accent-tint); border: 1px solid var(--ds-accent-line); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--ds-sans); font-size: 15px; color: var(--ds-accent-text); flex-shrink: 0; }
+.father-name { font-family: var(--ds-sans); font-size: 15px; color: var(--ds-text); }
+.father-date { font-size: 12px; color: var(--ds-text-3); margin-top: 2px; }
+.father-body { padding: 18px 22px; background: var(--ds-surface); border-radius: var(--ds-r-m); }
+.omni-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(270px,1fr)); gap: 13px; margin: 18px 0; }
+.omni-c { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); padding: 16px; }
+.omni-ref { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); margin-bottom: 7px; }
+.omni-c p { font-size: 14px; text-align: left; margin-bottom: 0; }
+.omni-gk { font-size: 12.5px; color: var(--ds-accent-text); margin-top: 5px; font-style: italic; }
+.arg { border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); padding: 22px 28px; margin: 24px 0; background: var(--ds-accent-tint); }
+.arg-title { font-family: var(--ds-sans); font-size: 12px; letter-spacing: -.018em; text-transform: none; color: var(--ds-text); margin-bottom: 14px; }
+.arg ol, .arg ul { padding-left: 20px; }
+.arg li { margin-bottom: 9px; font-size: 16px; }
+.arg .conclusion { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ds-accent-line); font-weight: 600; color: var(--ds-accent-text); font-size: 16px; }
+.div { display: flex; align-items: center; gap: 16px; margin: 48px 0; }
+.div::before, .div::after { content: ''; flex: 1; height: 1px; background: var(--ds-border-strong); }
+.div-sym { color: var(--ds-accent-text); font-size: 16px; }
+.note { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-r-s); padding: 12px 16px; font-size: 13.5px; color: var(--ds-text-3); margin: 14px 0; }
+.note strong { color: var(--ds-text); }
+a { color: var(--ds-accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mob-btn { display: none; position: fixed; bottom: 22px; right: 22px; background: var(--ds-accent-solid); color: #ffffff; width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer; font-size: 18px; box-shadow: var(--ds-shadow); z-index: 200; align-items: center; justify-content: center; }
+.mob-overlay { display: none; position: fixed; inset: 0; background: var(--ds-scrim); z-index: 99; }
+@media(max-width:920px) {
+  .sidebar { display: none; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; width: 280px; }
+  .sidebar.open { display: block; }
+  .mob-btn { display: flex; }
+  .mob-overlay.open { display: block; }
+  .main { padding: 32px 22px 80px; }
+  .hero { padding: 52px 22px 44px; }
+  .par-grid, .omni-grid { grid-template-columns: 1fr; }
 }
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:'EB Garamond',Georgia,serif;
-  font-size:17px;
-  line-height:1.8;
-}
-
-/* PROGRESS */
-#progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:300;width:0;transition:width .1s;}
-
-/* HERO */
-.hero{
-  background:radial-gradient(ellipse at 50% 0%,rgba(240,192,64,0.10) 0%,transparent 65%),#080808;
-  border-bottom:1px solid var(--gold-brd);
-  padding:80px 40px 64px;
-  text-align:center;
-  position:relative;
-}
-.hero-eyebrow{
-  font-family:'Cinzel',serif;
-  font-size:10px;letter-spacing:5px;text-transform:uppercase;
-  color:var(--gold-dim);margin-bottom:22px;
-}
-.hero h1{
-  font-family:'Cinzel',serif;
-  font-size:clamp(26px,4.5vw,52px);font-weight:700;
-  color:var(--white);line-height:1.15;margin-bottom:18px;
-}
-.hero h1 span{color:var(--gold);}
-.hero-greek{
-  font-size:clamp(16px,2vw,22px);
-  color:var(--gold);letter-spacing:1px;
-  margin-bottom:14px;display:block;
-}
-.hero-sub{
-  font-style:italic;font-size:16px;color:var(--muted);
-  max-width:640px;margin:0 auto;
-}
-
-/* LAYOUT */
-.layout{display:flex;max-width:1300px;margin:0 auto;}
-
-/* SIDEBAR */
-.sidebar{
-  width:var(--sidebar);flex-shrink:0;
-  position:sticky;top:0;height:100vh;
-  overflow-y:auto;padding:28px 16px 28px 20px;
-  border-right:1px solid var(--border);
-  background:#0a0a0a;
-}
-.sidebar::-webkit-scrollbar{width:3px;}
-.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
-.toc-head{
-  font-family:'Cinzel',serif;font-size:9px;
-  letter-spacing:4px;text-transform:uppercase;
-  color:var(--gold-dim);margin-bottom:18px;
-  padding-bottom:10px;border-bottom:1px solid var(--border);
-}
-.toc-list{list-style:none;}
-.toc-list li{margin-bottom:1px;}
-.toc-grp{
-  font-size:9px;letter-spacing:3px;text-transform:uppercase;
-  color:var(--border);margin:14px 0 5px 8px;
-}
-.toc-list a{
-  display:block;padding:5px 10px;font-size:12.5px;
-  color:var(--muted);text-decoration:none;border-radius:4px;
-  border-left:2px solid transparent;
-  transition:all .18s;line-height:1.45;
-}
-.toc-list a:hover{color:var(--white);background:var(--gold-sub);}
-.toc-list a.active{color:var(--gold);border-left-color:var(--gold);background:var(--gold-sub);}
-
-/* MAIN */
-.main{flex:1;min-width:0;padding:52px 58px 100px;}
-
-/* SECTIONS */
-.section{margin-bottom:72px;scroll-margin-top:28px;}
-.sec-hd{
-  display:flex;align-items:baseline;gap:14px;
-  margin-bottom:26px;padding-bottom:14px;
-  border-bottom:1px solid var(--border);
-}
-.sec-num{
-  font-family:'Cinzel',serif;font-size:10px;
-  letter-spacing:3px;color:var(--gold-dim);
-  text-transform:uppercase;white-space:nowrap;
-}
-.section h2{
-  font-family:'Cinzel',serif;
-  font-size:clamp(17px,2.4vw,24px);font-weight:600;
-  color:var(--white);line-height:1.3;
-}
-.section h3{
-  font-family:'Cinzel',serif;font-size:14px;font-weight:600;
-  color:var(--gold);margin:28px 0 12px;letter-spacing:.5px;
-  text-transform:uppercase;
-}
-.section h4{
-  font-family:'EB Garamond',serif;font-size:17px;
-  font-weight:600;font-style:italic;color:var(--white);
-  margin:18px 0 8px;
-}
-p{margin-bottom:14px;text-align:justify;}
-
-/* GREEK */
-.gk{
-  font-size:clamp(18px,2.2vw,22px);color:var(--gold);
-  text-align:center;padding:18px 24px;
-  border:1px solid var(--gold-brd);border-radius:6px;
-  background:var(--gold-sub);margin:18px 0;letter-spacing:.5px;
-}
-.gk-sm{font-size:15px;color:var(--gold-dim);font-style:italic;}
-
-/* QUOTE */
-.qt{
-  border-left:3px solid var(--gold-dim);
-  padding:14px 22px;margin:18px 0;
-  background:var(--card);border-radius:0 6px 6px 0;
-  font-style:italic;
-}
-.qt-src{
-  font-style:normal;font-size:12.5px;
-  color:var(--gold-dim);margin-top:10px;
-  font-family:'Cinzel',serif;letter-spacing:.4px;
-}
-.qt-src a{color:var(--gold);text-decoration:none;}
-.qt-src a:hover{text-decoration:underline;}
-
-/* CARDS */
-.card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:8px;padding:22px;margin:18px 0;
-}
-.card-gold{border-color:var(--gold-brd);background:var(--gold-sub);}
-
-/* PARALLEL TABLE */
-.ptable{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;}
-.ptable th{
-  font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;
-  text-transform:uppercase;color:var(--gold-dim);
-  padding:10px 14px;text-align:left;
-  border-bottom:1px solid var(--border);background:var(--card);
-}
-.ptable td{
-  padding:11px 14px;border-bottom:1px solid var(--border);
-  vertical-align:top;font-size:15px;
-}
-.ptable tr:last-child td{border-bottom:none;}
-.ptable tr:hover td{background:var(--gold-sub);}
-.ptable .ref{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);white-space:nowrap;}
-
-/* PARABLES GRID */
-.par-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:18px 0;}
-.par-card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:8px;padding:18px;transition:border-color .2s;
-}
-.par-card:hover{border-color:var(--gold-brd);}
-.par-title{font-family:'Cinzel',serif;font-size:12.5px;color:var(--gold);margin-bottom:6px;}
-.par-ref{font-size:11.5px;color:var(--muted);margin-bottom:10px;font-style:italic;}
-.par-card p{font-size:14.5px;text-align:left;margin-bottom:8px;}
-.badge{
-  display:inline-block;padding:2px 10px;border-radius:20px;
-  font-size:10px;font-family:'Cinzel',serif;letter-spacing:1px;
-  margin-bottom:8px;
-}
-.b-sabe{background:rgba(80,180,80,.14);color:#7cc47c;border:1px solid rgba(80,180,80,.3);}
-.b-nosabe{background:rgba(200,80,80,.14);color:#c47c7c;border:1px solid rgba(200,80,80,.3);}
-.b-oculta{background:rgba(100,150,240,.14);color:#8ab0f0;border:1px solid rgba(100,150,240,.3);}
-
-/* FATHER ENTRIES */
-.father{border:1px solid var(--border);border-radius:8px;margin:22px 0;overflow:hidden;}
-.father-hd{
-  background:var(--card);padding:14px 22px;
-  display:flex;align-items:center;gap:14px;
-  border-bottom:1px solid var(--border);
-}
-.father-icon{
-  width:38px;height:38px;background:var(--gold-sub);
-  border:1px solid var(--gold-brd);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Cinzel',serif;font-size:15px;color:var(--gold);
-  flex-shrink:0;
-}
-.father-name{font-family:'Cinzel',serif;font-size:15px;color:var(--white);}
-.father-date{font-size:12px;color:var(--muted);margin-top:2px;}
-.father-body{padding:18px 22px;background:var(--card2);}
-
-/* OMNI GRID */
-.omni-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:13px;margin:18px 0;}
-.omni-c{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:7px;padding:16px;
-}
-.omni-ref{font-family:'Cinzel',serif;font-size:11.5px;color:var(--gold);margin-bottom:7px;}
-.omni-c p{font-size:14px;text-align:left;margin-bottom:0;}
-.omni-gk{font-size:12.5px;color:var(--gold-dim);margin-top:5px;font-style:italic;}
-
-/* ARGUMENT BOX */
-.arg{
-  border:1px solid var(--gold-brd);border-radius:8px;
-  padding:22px 28px;margin:24px 0;
-  background:linear-gradient(135deg,var(--gold-sub),transparent);
-}
-.arg-title{
-  font-family:'Cinzel',serif;font-size:10px;
-  letter-spacing:3px;text-transform:uppercase;
-  color:var(--gold);margin-bottom:14px;
-}
-.arg ol,.arg ul{padding-left:20px;}
-.arg li{margin-bottom:9px;font-size:16px;}
-.arg .conclusion{
-  margin-top:14px;padding-top:12px;
-  border-top:1px solid var(--gold-brd);
-  font-weight:600;color:var(--gold);font-size:16px;
-}
-
-/* DIVIDER */
-.div{display:flex;align-items:center;gap:16px;margin:48px 0;}
-.div::before,.div::after{content:'';flex:1;height:1px;background:var(--border);}
-.div-sym{color:var(--gold-dim);font-size:16px;}
-
-/* NOTE */
-.note{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:6px;padding:12px 16px;font-size:13.5px;
-  color:var(--muted);margin:14px 0;
-}
-.note strong{color:var(--gold-dim);}
-
-/* LINKS */
-a{color:var(--gold);text-decoration:none;}
-a:hover{text-decoration:underline;}
-
-/* MOBILE */
-.mob-btn{
-  display:none;position:fixed;bottom:22px;right:22px;
-  background:var(--gold);color:#000;width:46px;height:46px;
-  border-radius:50%;border:none;cursor:pointer;font-size:18px;
-  box-shadow:0 4px 20px rgba(240,192,64,.45);z-index:200;
-  align-items:center;justify-content:center;
-}
-.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;}
-
-@media(max-width:920px){
-  .sidebar{
-    display:none;position:fixed;top:0;left:0;bottom:0;
-    z-index:100;width:280px;box-shadow:4px 0 24px #000;
-  }
-  .sidebar.open{display:block;}
-  .mob-btn{display:flex;}
-  .mob-overlay.open{display:block;}
-  .main{padding:32px 22px 80px;}
-  .hero{padding:52px 22px 44px;}
-  .par-grid,.omni-grid{grid-template-columns:1fr;}
-}
-
-mark{background:rgba(240,192,64,.18);color:var(--gold);padding:1px 4px;border-radius:2px;}
-em.hi{color:var(--gold);font-style:italic;}
-strong{color:var(--white);}
+mark { background: var(--ds-accent-tint); color: var(--ds-accent-text); padding: 1px 4px; border-radius: var(--ds-r-s); }
+em.hi { color: var(--ds-text); font-style: italic; }
+strong { color: var(--ds-text); }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 <div id="progress"></div>
@@ -532,12 +348,12 @@ strong{color:var(--white);}
 
   <div class="arg">
     <div class="arg-title">La pauta parabólica</div>
-    <p style="margin-bottom:12px;">El patrón es <strong>universal y sin excepción</strong>:</p>
+    <p style="margin-bottom:12px">El patrón es <strong>universal y sin excepción</strong>:</p>
     <ul>
       <li><strong>Agente racional que regresa</strong> (señor, novio, rey, dueño) → <em class="hi">siempre sabe cuándo vuelve</em></li>
       <li><strong>Los que esperan</strong> (siervos, vírgenes, invitados) → <em>siempre ignoran el momento exacto</em></li>
     </ul>
-    <p class="conclusion" style="color:var(--white);font-weight:normal;font-size:15px;margin-top:12px;">Si Jesús se presenta como el Señor que regresa en todas estas parábolas, y en todas ellas el señor que regresa <em>sabe</em> cuándo lo hace, interpretar Mc 13:32 como ignorancia ontológica del Hijo crea una ruptura con toda la autoimagen parabólica de Jesús.</p>
+    <p class="conclusion" style="color:var(--ds-text);font-weight:normal;font-size:15px;margin-top:12px">Si Jesús se presenta como el Señor que regresa en todas estas parábolas, y en todas ellas el señor que regresa <em>sabe</em> cuándo lo hace, interpretar Mc 13:32 como ignorancia ontológica del Hijo crea una ruptura con toda la autoimagen parabólica de Jesús.</p>
   </div>
 </section>
 
@@ -711,7 +527,7 @@ strong{color:var(--white);}
 
   <div class="card card-gold">
     <h4>Colosenses 1:15-17</h4>
-    <div class="gk" style="font-size:15px;text-align:left;padding:12px 18px;">ὅτι ἐν αὐτῷ ἐκτίσθη τὰ πάντα... τὰ πάντα δι᾽ αὐτοῦ καὶ εἰς αὐτὸν ἔκτισται· καὶ αὐτός ἐστιν πρὸ πάντων, καὶ τὰ πάντα ἐν αὐτῷ <strong>συνέστηκεν</strong>.</div>
+    <div class="gk" style="font-size:15px;text-align:left;padding:12px 18px">ὅτι ἐν αὐτῷ ἐκτίσθη τὰ πάντα... τὰ πάντα δι᾽ αὐτοῦ καὶ εἰς αὐτὸν ἔκτισται· καὶ αὐτός ἐστιν πρὸ πάντων, καὶ τὰ πάντα ἐν αὐτῷ <strong>συνέστηκεν</strong>.</div>
     <p><em>«Porque en él fueron creadas todas las cosas... todo fue creado por medio de él y para él. Y él es antes de todas las cosas, y <strong>en él todas las cosas subsisten</strong> (συνέστηκεν).»</em></p>
     <p><strong>Argumento:</strong> El verbo <em>συνέστηκεν</em> (perfecto activo de συνίστημι) significa «cohesionarse», «mantenerse juntas». Pablo afirma que el universo entero —incluyendo el tiempo— existe en cohesión activa <em>dentro</em> del Hijo. ¿Cómo puede el sustentador activo de todas las cosas ignorar un evento dentro de las cosas que él activamente sustenta? La ignorancia del momento del fin, para el que sustenta el tiempo mismo, sería una contradicción ontológica.</p>
   </div>
@@ -1115,9 +931,9 @@ strong{color:var(--white);}
       <p>Hipólito de Roma es, según la tradición, <strong>discípulo directo de Ireneo de Lyon</strong>. Fotio de Constantinopla lo llama expresamente <em>ἀκουστής</em> (oyente / discípulo) de Ireneo en su <em>Bibliotheca</em>, cód. 121. Jerónimo también atestigua su conexión con la escuela ireneana (<em>De viris illustribus</em>, 61). Esta conexión es teológicamente relevante para nuestro tema: cuando Hipólito interpreta Mc 13:32 con el vocabulario del <em>ocultamiento</em> —y no de la ignorancia—, lo hace desde la misma tradición teológica que Ireneo, confirmando que la lectura ireneana de AH II, 28, 6 era efectivamente <em>económica</em>, no ontológica. Atanasio argüirá exactamente esto: los Padres anteriores hablaban «humanamente» y «según la economía», no afirmando la ignorancia substancial del Logos.</p>
 
       <h3>Obras principales</h3>
-      <ul style="padding-left:20px;margin-bottom:16px;">
-        <li style="margin-bottom:8px;"><strong>Commentarius in Danielem</strong> — Traducción inglesa: T.C. Schmidt (Chronicon, 2010). 👉 <a href="https://www.pergrazia.com/wp-content/uploads/2019/12/0205_hippolytus_commentary-on-daniel_2010.pdf" target="_blank">PDF — Schmidt translation (texto verificado)</a></li>
-        <li style="margin-bottom:8px;"><strong>De Christo et Antichristo</strong> — ANF vol. 5. 👉 <a href="https://www.newadvent.org/fathers/0501.htm" target="_blank">New Advent</a></li>
+      <ul style="padding-left:20px;margin-bottom:16px">
+        <li style="margin-bottom:8px"><strong>Commentarius in Danielem</strong> — Traducción inglesa: T.C. Schmidt (Chronicon, 2010). 👉 <a href="https://www.pergrazia.com/wp-content/uploads/2019/12/0205_hippolytus_commentary-on-daniel_2010.pdf" target="_blank">PDF — Schmidt translation (texto verificado)</a></li>
+        <li style="margin-bottom:8px"><strong>De Christo et Antichristo</strong> — ANF vol. 5. 👉 <a href="https://www.newadvent.org/fathers/0501.htm" target="_blank">New Advent</a></li>
       </ul>
 
       <h3>1. Comm. in Danielem 16.1 — «Ocultó el día» — Primera cita verificada</h3>
@@ -1310,7 +1126,7 @@ strong{color:var(--white);}
     </table>
   </div>
 
-  <div class="note" style="margin-top:30px;">
+  <div class="note" style="margin-top:30px">
     <strong>Nota final sobre el método:</strong> Este documento distingue entre argumentos exegéticamente verificados y aquellos que requieren acceso a ediciones críticas. El apologeta debe verificar personalmente todas las citas antes de usarlas en debate — especialmente la atribución de catena a Hipólito (§IX-D). Las citas de Atanasio (<em>C. Ar.</em> III), Tertuliano (<em>Adv. Prax.</em>) e Ireneo (<em>AH</em> IV, 6) están plenamente verificadas con links directos.
   </div>
 </section>

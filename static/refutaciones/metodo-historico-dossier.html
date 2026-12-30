@@ -5,146 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dossier · El Método Histórico-Crítico: Alcance, Límites y Petición de Principio</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
-
-:root {
-  --ink:      #f0e8c8;
-  --parchment:#0f0f0f;
-  --aged:     #1a1a1a;
-  --deep:     #050505;
-  --gold:     #c8a828;
-  --gold-lt:  #e8c840;
-  --gold-dk:  #8a7010;
-  --white:    #f8f4e8;
-  --rule:     #5a4a10;
-  --rule-lt:  #8a7820;
-  --margin:   #a09060;
-  --nav-bg:   #080808;
-  --nav-w:    268px;
-  --crimson:  #c84040;
-}
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;font-size:16px}
-body{background:var(--deep);font-family:'EB Garamond',Georgia,serif;color:var(--ink)}
-
-/* ═══ HAMBURGER ═══ */
-#toc-btn{
-  position:fixed;top:16px;left:16px;z-index:400;
-  background:var(--nav-bg);border:1px solid var(--gold);color:var(--gold-lt);
-  font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;
-  padding:8px 13px 8px 10px;cursor:pointer;display:flex;align-items:center;gap:9px;
-  box-shadow:0 2px 14px rgba(0,0,0,0.8);transition:background 0.15s;user-select:none;line-height:1;
-}
-#toc-btn:hover{background:#111}
-.hbars{display:flex;flex-direction:column;gap:4px}
-.hbars span{display:block;width:17px;height:1.5px;background:var(--gold-lt);transition:transform 0.22s,opacity 0.22s;transform-origin:center}
-#toc-btn.is-open .hbars span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
-#toc-btn.is-open .hbars span:nth-child(2){opacity:0;transform:scaleX(0)}
-#toc-btn.is-open .hbars span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
-
-/* ═══ OVERLAY ═══ */
-#toc-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.25s}
-#toc-overlay.is-open{opacity:1;pointer-events:all}
-
-/* ═══ SIDEBAR ═══ */
-#toc-panel{
-  position:fixed;top:0;left:0;bottom:0;width:var(--nav-w);
-  background:var(--nav-bg);border-right:2px solid var(--gold-dk);z-index:350;
-  overflow-y:auto;padding:0 0 48px;
-  transform:translateX(calc(-1 * var(--nav-w) - 8px));
-  transition:transform 0.28s cubic-bezier(.4,0,.2,1);
-  box-shadow:6px 0 30px rgba(0,0,0,0.9);
-}
-#toc-panel.is-open{transform:translateX(0)}
-#toc-panel::-webkit-scrollbar{width:3px}
-#toc-panel::-webkit-scrollbar-thumb{background:var(--gold-dk);border-radius:2px}
-.toc-spacer{height:60px}
-.toc-title{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:4px;color:var(--gold-lt);text-transform:uppercase;padding:0 18px 12px;border-bottom:1px solid rgba(200,168,40,0.2);margin-bottom:4px}
-.toc-group{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;padding:13px 18px 3px}
-#toc-panel a{display:block;padding:7px 14px 7px 22px;font-family:'Source Sans 3',sans-serif;font-size:11.5px;color:rgba(200,170,100,0.72);text-decoration:none;line-height:1.35;border-left:3px solid transparent;transition:background 0.13s,color 0.13s,border-color 0.13s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#toc-panel a:hover{color:var(--gold-lt);background:rgba(200,168,40,0.07);border-left-color:rgba(200,168,40,0.4)}
-#toc-panel a.active{color:var(--gold-lt);background:rgba(200,168,40,0.12);border-left-color:var(--gold-lt)}
-
-/* ═══ MAIN ═══ */
-#main{max-width:880px;margin:0 auto;background:var(--parchment);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,0.9)}
-
-/* ── COVER ── */
-.cover{background:#000;padding:68px 56px 56px;text-align:center;position:relative;border-bottom:6px double var(--gold)}
-.cover::before{content:'';position:absolute;inset:12px;border:1px solid rgba(200,168,40,0.2);pointer-events:none}
-.cover-eyebrow{font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;color:var(--gold-lt);text-transform:uppercase;margin-bottom:20px}
-.cover-title{font-family:'Cinzel',serif;font-size:2.15rem;font-weight:700;color:var(--white);line-height:1.14;margin-bottom:12px}
-.cover-sub{font-style:italic;color:var(--gold);font-size:1.08rem;margin-bottom:32px}
-.cover-verse{display:inline-block;font-style:italic;color:rgba(248,244,232,0.85);font-size:.93rem;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:10px 28px;line-height:1.75}
-
-/* ── SECTIONS ── */
-section{padding:48px 58px 44px;border-bottom:1px solid var(--rule)}
-section:last-child{border-bottom:none}
-.sec-label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:4px;color:var(--gold-dk);text-transform:uppercase;margin-bottom:6px}
-h2{font-family:'Cinzel',serif;font-size:1.28rem;font-weight:600;color:var(--gold-lt);margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--rule)}
-h3{font-family:'EB Garamond',serif;font-size:1.08rem;font-weight:700;color:var(--gold);margin:24px 0 10px}
-p{line-height:1.78;margin-bottom:14px;font-size:1.01rem;color:var(--ink)}
-p:last-child{margin-bottom:0}
-
-/* ── BLOCKQUOTE ── */
-blockquote{margin:20px 0;padding:16px 20px 16px 30px;background:var(--aged);border-left:4px solid var(--gold);font-style:italic;font-size:1rem;line-height:1.72;color:#d8c890;position:relative}
-blockquote::before{content:'\201C';font-size:3rem;color:var(--rule-lt);position:absolute;top:-4px;left:7px;line-height:1;font-family:Georgia,serif}
-.src{display:block;font-style:normal;font-size:.77rem;font-family:'Source Sans 3',sans-serif;color:var(--gold);margin-top:8px;letter-spacing:.4px}
-
-/* ── TABLE ── */
-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem}
-thead tr{background:#000;color:var(--gold-lt)}
-thead th{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:2px;text-transform:uppercase;padding:10px 12px;text-align:left}
-tbody tr:nth-child(odd){background:var(--parchment)}
-tbody tr:nth-child(even){background:var(--aged)}
-td{padding:9px 12px;line-height:1.5;vertical-align:top;color:var(--ink)}
-td:first-child{font-family:'Cinzel',serif;font-size:.82rem;color:var(--gold);font-weight:600}
-
-/* ── CARD ── */
-.card{background:var(--aged);border:1px solid var(--rule);padding:18px 22px;margin:18px 0}
-.card-lbl{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-
-/* ── VERDICT ── */
-.verdict{background:#000;color:var(--ink);padding:24px 28px;margin:24px 0 0;border-left:5px solid var(--gold-lt)}
-.verdict-lbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:4px;color:var(--gold-lt);text-transform:uppercase;margin-bottom:10px}
-.verdict p{color:var(--ink);margin-bottom:10px}
-.verdict p:last-child{margin-bottom:0}
-.verdict em,.verdict i{color:var(--gold)}
-.verdict strong{color:var(--white)}
-
-/* ── NOTE BOX ── */
-.note{background:var(--aged);border:1px solid var(--gold-dk);padding:16px 20px;margin:16px 0;font-size:.95rem;color:var(--ink);line-height:1.72}
-.note-lbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-
-/* ── SYLLOGISM ── */
-.syllogism{background:var(--aged);border:1.5px solid var(--gold);padding:20px 26px;margin:22px 0}
-.syllogism-title{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.syllogism p{margin-bottom:6px;font-size:.97rem;color:var(--ink)}
-.syllogism .conclusion{font-weight:700;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;color:var(--gold-lt)}
-
-/* ── COMPARE GRID ── */
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
-.cc{background:var(--aged);border:1px solid var(--rule);padding:14px 16px}
-.cc-title{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.cc p{font-size:.88rem;line-height:1.56;margin:0;color:var(--ink)}
-.cc.nat{border-left:4px solid var(--gold-dk)}
-.cc.the{border-left:4px solid #4a8a4a}
-
-/* ── INLINE ── */
-.gr{font-style:italic;color:#90b870;font-size:1.04em}
-.la{font-style:italic;color:#a0a060}
-strong{font-weight:700;color:var(--white)}
-
-.hl{border:1.5px solid var(--gold-dk);padding:14px 20px;margin:16px 0;background:var(--aged);font-size:.96rem;line-height:1.72;color:var(--ink)}
-
-.footnote{border-top:1px solid var(--rule);margin-top:32px;padding-top:14px;font-size:.79rem;font-family:'Source Sans 3',sans-serif;color:var(--margin);line-height:1.65}
-
-@media(max-width:680px){
-  .cover{padding:40px 22px 32px}.cover-title{font-size:1.4rem}
-  section{padding:32px 20px 28px}.cg{grid-template-columns:1fr}
-  h2{font-size:1.08rem}#main{max-width:100%}
+:root { --ink: var(--ds-text); --parchment: var(--ds-text); --aged: var(--ds-text); --deep: var(--ds-text); --gold: var(--ds-accent-text); --gold-lt: var(--ds-accent-text); --gold-dk: var(--ds-accent-text); --white: var(--ds-text); --rule: var(--ds-accent-text); --rule-lt: var(--ds-accent-text); --margin: var(--ds-accent-text); --nav-bg: var(--ds-text); --nav-w: 268px; --crimson: var(--ds-red-text); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { background: var(--ds-bg); font-family: var(--ds-sans); color: var(--ds-text); }
+#toc-btn { position: fixed; top: 16px; left: 16px; z-index: 400; background: var(--ds-surface); border: 1px solid var(--ds-accent-line); color: var(--ds-accent-text); font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 8px 13px 8px 10px; cursor: pointer; display: flex; align-items: center; gap: 9px; transition: background 0.15s; user-select: none; line-height: 1; }
+#toc-btn:hover { background: var(--ds-surface-2); }
+.hbars { display: flex; flex-direction: column; gap: 4px; }
+.hbars span { display: block; width: 17px; height: 1.5px; background: var(--ds-accent-solid); transition: transform 0.22s,opacity 0.22s; transform-origin: center; }
+#toc-btn.is-open .hbars span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+#toc-btn.is-open .hbars span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+#toc-btn.is-open .hbars span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+#toc-overlay { position: fixed; inset: 0; background: var(--ds-scrim); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+#toc-overlay.is-open { opacity: 1; pointer-events: all; }
+#toc-panel { position: fixed; top: 0; left: 0; bottom: 0; width: var(--nav-w); background: var(--ds-surface); border-right: 2px solid var(--ds-accent-solid); z-index: 350; overflow-y: auto; padding: 0 0 48px; transform: translateX(calc(-1 * var(--nav-w) - 8px)); transition: transform 0.28s cubic-bezier(.4,0,.2,1); }
+#toc-panel.is-open { transform: translateX(0); }
+#toc-panel::-webkit-scrollbar { width: 3px; }
+#toc-panel::-webkit-scrollbar-thumb { background: var(--ds-accent-solid); border-radius: var(--ds-r-s); }
+.toc-spacer { height: 60px; }
+.toc-title { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; padding: 0 18px 12px; border-bottom: 1px solid var(--ds-accent-line); margin-bottom: 4px; }
+.toc-group { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; padding: 13px 18px 3px; }
+#toc-panel a { display: block; padding: 7px 14px 7px 22px; font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-2); text-decoration: none; line-height: 1.35; border-left: 2px solid transparent; transition: background 0.13s,color 0.13s,border-color 0.13s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#toc-panel a:hover { color: var(--ds-accent-text); background: var(--ds-accent-tint); border-left-color: var(--ds-accent-solid); }
+#toc-panel a.active { color: var(--ds-accent-text); background: var(--ds-accent-tint); border-left-color: var(--ds-accent-solid); }
+#main { max-width: 880px; margin: 0 auto; background: var(--ds-bg); min-height: 100vh; }
+.cover { background: var(--ds-bg); padding: 68px 56px 56px; text-align: center; position: relative; border-bottom: 1px solid var(--ds-accent-line); }
+.cover::before { content: ''; position: absolute; inset: 12px; pointer-events: none; }
+.cover-eyebrow { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 20px; }
+.cover-title { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; color: var(--ds-text); line-height: 1.14; margin-bottom: 12px; }
+.cover-sub { font-style: italic; color: var(--ds-text-2); font-size: 1.08rem; margin-bottom: 32px; }
+.cover-verse { display: inline-block; font-style: italic; color: var(--ds-text); font-size: .93rem; border-top: 1px solid var(--ds-accent-line); border-bottom: 1px solid var(--ds-accent-line); padding: 10px 28px; line-height: 1.75; }
+section { padding: 48px 58px 44px; border-bottom: 1px solid var(--ds-accent-line); }
+section:last-child { border-bottom: none; }
+.sec-label { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 6px; }
+h2 { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 600; color: var(--ds-text); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--ds-accent-line); }
+h3 { font-family: var(--ds-sans); font-size: 1.08rem; font-weight: 650; color: var(--ds-text); margin: 24px 0 10px; }
+p { line-height: 1.78; margin-bottom: 14px; font-size: 1.01rem; color: var(--ds-text); }
+p:last-child { margin-bottom: 0; }
+blockquote { margin: 20px 0; padding: 16px 20px 16px 30px; background: var(--ds-surface); font-style: italic; font-size: 1rem; line-height: 1.72; color: var(--ds-accent-text); position: relative; border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); }
+blockquote::before { content: '\201C'; font-size: 3rem; color: var(--ds-accent-text); position: absolute; top: -4px; left: 7px; line-height: 1; font-family: var(--ds-serif); }
+.src { display: block; font-style: normal; font-size: .77rem; font-family: var(--ds-sans); color: var(--ds-accent-text); margin-top: 8px; letter-spacing: .4px; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .92rem; }
+thead tr { background: var(--ds-surface-2); color: var(--ds-accent-text); }
+thead th { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 10px 12px; text-align: left; }
+tbody tr:nth-child(odd) { background: var(--ds-surface); }
+tbody tr:nth-child(even) { background: var(--ds-surface); }
+td { padding: 9px 12px; line-height: 1.5; vertical-align: top; color: var(--ds-text); }
+td:first-child { font-family: var(--ds-sans); font-size: .82rem; color: var(--ds-accent-text); font-weight: 600; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); padding: 18px 22px; margin: 18px 0; border-radius: var(--ds-r-m); }
+.card-lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 10px; }
+.verdict { background: var(--ds-surface); color: var(--ds-text); padding: 24px 28px; margin: 24px 0 0; border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); }
+.verdict-lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 10px; }
+.verdict p { color: var(--ds-text); margin-bottom: 10px; }
+.verdict p:last-child { margin-bottom: 0; }
+.verdict em, .verdict i { color: var(--ds-text); }
+.verdict strong { color: var(--ds-text); }
+.note { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); padding: 16px 20px; margin: 16px 0; font-size: .95rem; color: var(--ds-text); line-height: 1.72; border-radius: var(--ds-r-m); }
+.note-lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 8px; }
+.syllogism { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); padding: 20px 26px; margin: 22px 0; border-radius: var(--ds-r-m); }
+.syllogism-title { font-family: var(--ds-sans); font-size: 12px; letter-spacing: -.018em; text-transform: none; color: var(--ds-text); margin-bottom: 12px; }
+.syllogism p { margin-bottom: 6px; font-size: .97rem; color: var(--ds-text); }
+.syllogism .conclusion { font-weight: 600; border-top: 1px solid var(--ds-accent-line); padding-top: 8px; margin-top: 8px; color: var(--ds-accent-text); }
+.cg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.cc { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); padding: 14px 16px; border-radius: var(--ds-r-m); }
+.cc-title { font-family: var(--ds-sans); font-size: 12px; letter-spacing: -.018em; text-transform: none; color: var(--ds-text); margin-bottom: 6px; }
+.cc p { font-size: .88rem; line-height: 1.56; margin: 0; color: var(--ds-text); }
+.cc.nat { border-left: 2px solid var(--ds-accent-solid); }
+.cc.the { border-left: 2px solid var(--ds-green-solid); }
+.gr { font-style: italic; color: var(--ds-green-text); font-size: 1.04em; }
+.la { font-style: italic; color: var(--ds-accent-text); }
+strong { font-weight: 600; color: var(--ds-text); }
+.hl { border: 1px solid var(--ds-accent-line); padding: 14px 20px; margin: 16px 0; background: var(--ds-surface); font-size: .96rem; line-height: 1.72; color: var(--ds-text); border-radius: var(--ds-r-m); }
+.footnote { border-top: 1px solid var(--ds-accent-line); margin-top: 32px; padding-top: 14px; font-size: .79rem; font-family: var(--ds-sans); color: var(--ds-accent-text); line-height: 1.65; }
+@media(max-width:680px) {
+  .cover { padding: 40px 22px 32px; }
+  .cover-title { font-size: var(--ds-h2); }
+  section { padding: 32px 20px 28px; }
+  .cg { grid-template-columns: 1fr; }
+  h2 { font-size: 1.08rem; }
+  #main { max-width: 100%; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -193,7 +138,7 @@ strong{font-weight:700;color:var(--white)}
   <p class="cover-sub">Una evaluación honesta de las ciencias bíblicas, su utilidad y sus presuposiciones filosóficas</p>
   <div class="cover-verse">
     <em>«El historiador que niega la resurrección de Jesús debido a su asunción de naturalismo metodológico comete el mismo error que el biólogo que piensa que el proceso evolutivo no tiene dirección debido a su asunción de naturalismo ontológico o metodológico. En ninguno de los dos casos existe propiamente un conflicto entre ciencia y religión: el conflicto es entre la religión y ciertas asunciones filosóficas.»</em><br>
-    <span style="font-size:.78rem;color:var(--gold);">— William Lane Craig, revisando a Alvin Plantinga, <em>Reasonable Faith</em></span>
+    <span style="font-size:.78rem;color:var(--ds-accent-text)">— William Lane Craig, revisando a Alvin Plantinga, <em>Reasonable Faith</em></span>
   </div>
 </div>
 
@@ -209,7 +154,7 @@ strong{font-weight:700;color:var(--white)}
   <div class="card">
     <div class="card-lbl">Definición académica estándar</div>
     <p>«La crítica histórica es un enfoque académico para interpretar textos antiguos —principalmente la Biblia— examinando su composición, autoría, fuentes y transmisión a través de la lente de evidencia histórica, lingüística y cultural para discernir sus significados y contextos originales probables. El método emplea herramientas como la crítica textual, la crítica de fuentes y la crítica de formas, priorizando datos empíricos sobre presuposiciones dogmáticas.»</p>
-    <p style="font-size:.8rem;color:var(--gold);margin-top:6px;">— Formulación estándar en historiografía académica (cf. Edgar Krentz, <em>The Historical-Critical Method</em>, Fortress Press, 1975)</p>
+    <p style="font-size:.8rem;color:var(--ds-accent-text);margin-top:6px">— Formulación estándar en historiografía académica (cf. Edgar Krentz, <em>The Historical-Critical Method</em>, Fortress Press, 1975)</p>
   </div>
 </section>
 
@@ -280,9 +225,9 @@ strong{font-weight:700;color:var(--white)}
   <div class="card">
     <div class="card-lbl">Ernst Troeltsch — Los tres principios (formulación clásica, 1898)</div>
     <p><strong>1. Principio de crítica (o duda metodológica):</strong> Los juicios sobre el pasado no pueden alcanzar certeza absoluta sino solo grados relativos de probabilidad y están siempre abiertos a revisión.</p>
-    <p style="margin-top:10px;"><strong>2. Principio de analogía:</strong> El conocimiento histórico es posible porque todos los eventos son similares en principio. Debemos asumir que las leyes de la naturaleza en tiempos bíblicos eran las mismas que ahora. Troeltsch llamó a esto «el poder omnipotente de la analogía».</p>
-    <p style="margin-top:10px;"><strong>3. Principio de correlación:</strong> Los fenómenos de la vida histórica del hombre están tan interrelacionados e interdependientes que ningún cambio radical puede ocurrir en un punto del nexo histórico sin producir cambios en todo lo que le rodea inmediatamente. La explicación histórica toma necesariamente la forma de entender un evento en términos de sus antecedentes y consecuentes naturales.</p>
-    <p style="margin-top:10px;font-size:.8rem;color:var(--gold);">— Ernst Troeltsch, «Über historische und dogmatische Methode in der Theologie», <em>Gesammelte Schriften</em>, vol. 2, Tübingen, 1913 (citado en Alvin Plantinga, <em>Warranted Christian Belief</em>, Oxford UP, 2000, cap. 12)</p>
+    <p style="margin-top:10px"><strong>2. Principio de analogía:</strong> El conocimiento histórico es posible porque todos los eventos son similares en principio. Debemos asumir que las leyes de la naturaleza en tiempos bíblicos eran las mismas que ahora. Troeltsch llamó a esto «el poder omnipotente de la analogía».</p>
+    <p style="margin-top:10px"><strong>3. Principio de correlación:</strong> Los fenómenos de la vida histórica del hombre están tan interrelacionados e interdependientes que ningún cambio radical puede ocurrir en un punto del nexo histórico sin producir cambios en todo lo que le rodea inmediatamente. La explicación histórica toma necesariamente la forma de entender un evento en términos de sus antecedentes y consecuentes naturales.</p>
+    <p style="margin-top:10px;font-size:.8rem;color:var(--ds-accent-text)">— Ernst Troeltsch, «Über historische und dogmatische Methode in der Theologie», <em>Gesammelte Schriften</em>, vol. 2, Tübingen, 1913 (citado en Alvin Plantinga, <em>Warranted Christian Belief</em>, Oxford UP, 2000, cap. 12)</p>
   </div>
 
   <h3>La interpretación platitudinaria vs. la interpretación no-platitudinaria</h3>
@@ -502,11 +447,11 @@ strong{font-weight:700;color:var(--white)}
   <div class="card">
     <div class="card-lbl">Hechos de base con consenso académico amplio</div>
     <p><strong>H1.</strong> Jesús murió por crucifixión bajo Poncio Pilato (c. 30 d.C.) — Tácito, Josefo, credos paulinos, los cuatro evangelistas.</p>
-    <p style="margin-top:8px;"><strong>H2.</strong> La tumba fue encontrada vacía el domingo siguiente por sus discípulas — atestado por múltiples fuentes independientes, incluyendo la polémica judía (Mt 28:13 refleja un debate donde los adversarios no niegan la tumba vacía, sino que ofrecen otra explicación).</p>
-    <p style="margin-top:8px;"><strong>H3.</strong> Los discípulos proclamaron haber tenido experiencias de apariciones post-mortem de Jesús — el credo de 1 Cor 15:3-8 (c. 35 d.C.) enumera apariciones a Pedro, los Doce, 500 personas, Santiago y Pablo.</p>
-    <p style="margin-top:8px;"><strong>H4.</strong> El movimiento cristiano surgió en Jerusalén pocas semanas después de la crucifixión, proclamando la resurrección corporal — en el mismo lugar donde la crucifixión era públicamente conocida.</p>
-    <p style="margin-top:8px;"><strong>H5.</strong> Perseguidores del movimiento como Pablo y escépticos como Santiago se convirtieron a raíz de lo que describieron como apariciones del Resucitado.</p>
-    <p style="margin-top:8px;font-size:.8rem;color:var(--gold);">Consenso documentado en: E. P. Sanders, <em>The Historical Figure of Jesus</em>, Penguin, 1993; Bart Ehrman, <em>Did Jesus Exist?</em>, HarperOne, 2012; N. T. Wright, <em>The Resurrection of the Son of God</em>, Fortress Press, 2003.</p>
+    <p style="margin-top:8px"><strong>H2.</strong> La tumba fue encontrada vacía el domingo siguiente por sus discípulas — atestado por múltiples fuentes independientes, incluyendo la polémica judía (Mt 28:13 refleja un debate donde los adversarios no niegan la tumba vacía, sino que ofrecen otra explicación).</p>
+    <p style="margin-top:8px"><strong>H3.</strong> Los discípulos proclamaron haber tenido experiencias de apariciones post-mortem de Jesús — el credo de 1 Cor 15:3-8 (c. 35 d.C.) enumera apariciones a Pedro, los Doce, 500 personas, Santiago y Pablo.</p>
+    <p style="margin-top:8px"><strong>H4.</strong> El movimiento cristiano surgió en Jerusalén pocas semanas después de la crucifixión, proclamando la resurrección corporal — en el mismo lugar donde la crucifixión era públicamente conocida.</p>
+    <p style="margin-top:8px"><strong>H5.</strong> Perseguidores del movimiento como Pablo y escépticos como Santiago se convirtieron a raíz de lo que describieron como apariciones del Resucitado.</p>
+    <p style="margin-top:8px;font-size:.8rem;color:var(--ds-accent-text)">Consenso documentado en: E. P. Sanders, <em>The Historical Figure of Jesus</em>, Penguin, 1993; Bart Ehrman, <em>Did Jesus Exist?</em>, HarperOne, 2012; N. T. Wright, <em>The Resurrection of the Son of God</em>, Fortress Press, 2003.</p>
   </div>
 
   <h3>Cómo se explican los mismos hechos desde marcos distintos</h3>

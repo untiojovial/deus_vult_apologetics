@@ -6,19 +6,21 @@
 
 Por cada dossier:
   1. reconstruye el HTML desde dossieres/Dxx-slug/ (partes o borrador.md) con build_dossier.py;
-  2. copia el HTML a static/refutaciones/<slug>.html (se niega a pisar un archivo protegido);
+  2. le aplica el sistema visual «Ultramar» (redisenar_dossieres.py) y lo escribe en
+     static/refutaciones/<slug>.html (se niega a pisar un archivo protegido);
   3. crea content/<apartado>/<slug>-dossier.md con el mismo formato de envoltorio que los dossieres antiguos;
   4. añade su enlace al final de content/<apartado>/_index.md (archivo ADITIVO; idempotente);
   5. marca el dossier como INTEGRADO en DOSSIER_REGISTRY.json.
 Solo integra dossieres en estado APROBACION_EDITORIAL (o con --forzar para pruebas técnicas).
 """
-import json, os, shutil, sys
+import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 PROY = os.path.join(ROOT, "_proyecto")
 sys.path.insert(0, HERE)
 import build_dossier  # noqa: E402
+import redisenar_dossieres  # noqa: E402
 
 ORDEN = ["CANDIDATO", "APROBADO", "INVESTIGANDO", "FUENTES_VERIFICADAS", "BORRADOR", "REVISION_ADVERSARIAL",
          "CORRECCIONES", "APROBACION_EDITORIAL", "INTEGRADO", "VERIFICADO"]
@@ -46,7 +48,10 @@ def integrar(did, reg, prot, forzar):
     for rel in (html_rel, md_rel):
         if rel in prot["ESTRICTO"]:
             sys.exit(f"{did}: {rel} es un archivo PROTEGIDO; cambia el slug")
-    shutil.copyfile(rep["salida"], os.path.join(ROOT, html_rel.replace("/", os.sep)))
+    with open(rep["salida"], encoding="utf-8", newline="") as f:
+        html = redisenar_dossieres.redisenar(f.read(), slug)
+    with open(os.path.join(ROOT, html_rel.replace("/", os.sep)), "w", encoding="utf-8", newline="") as f:
+        f.write(html)
     meta = build_dossier.parse_front(open(os.path.join(folder, "borrador.md"), encoding="utf-8-sig").read().replace("\r\n", "\n"))[0]
     titulo = d["titulo"].replace(" | ", " ").replace('"', "'")
     tags = meta.get("tags") or []

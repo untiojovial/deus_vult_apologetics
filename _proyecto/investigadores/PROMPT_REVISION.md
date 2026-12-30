@@ -7,6 +7,9 @@ Solo puedes crear UN archivo en esa carpeta (el informe). No modifiques el borra
 Lee antes: `…\_proyecto\QUALITY_CONTROL.md`, `expediente.json`, `fuentes.json`, `notas.md` y todas las partes `partes\p*.md`.
 Usa herramientas web reales (WebSearch, WebFetch; cárgalas con ToolSearch `select:WebSearch,WebFetch`).
 
+Lectura literal (autorizada por el propietario): `python _proyecto/scripts/leer_fuente.py "<URL>" "<carpeta del dossier>" --buscar "frase"`
+muestra el texto exacto de una página o PDF público. Úsala para cotejar citas; si el sitio bloquea, no insistas.
+
 ## TIPO DOCUMENTAL → `revision_documental.md`
 Tu trabajo es comprobar, **reabriendo las fuentes**, que lo que el dossier dice que dicen las fuentes es verdad.
 1. Haz una lista de todas las citas literales, fechas, localizaciones (libro/capítulo/página), atribuciones a autores,

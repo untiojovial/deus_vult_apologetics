@@ -2,89 +2,88 @@
 id: D35
 slug: ocultamiento-divino
 titulo: El Ocultamiento Divino: | ¿Por qué no es evidente la existencia de Dios?
-subtitulo: Réplica tomista al argumento de la ocultación de Schellenberg: qué premisa se niega y qué cuesta negarla
+subtitulo: Réplica tomista al argumento de la ocultación de Schellenberg: qué premisa se niega, por qué y qué cuesta negarla
 eyebrow: Dossier Apologético · Ateísmo y naturalismo · Filosofía de la religión
 epigrafe_original: אָכֵן אַתָּה אֵל מִסְתַּתֵּר
 epigrafe: «En verdad, tú eres un Dios que se oculta» (traducción propia a partir de JPS 2023)
 epigrafe_ref: Isaías 45:15 (texto masorético)
 apartado: filosofia
 paleta: marino
-fecha: 2026-11-14
+fecha: 2026-11-15
 tags: [ocultamiento divino, Schellenberg, Tomás de Aquino, fe, amor divino, incredulidad, ateísmo]
-resumen: Examen del argumento de Schellenberg desde la ocultación de Dios: formalización, premisa negada (la exigencia de creencia explícita en todo momento) y coste de negarla desde el teísmo clásico.
+resumen: Examen del argumento de Schellenberg desde la ocultación de Dios: formalización según la SEP, concesión tomista de la necesidad de la fe explícita en la existencia de Dios, premisa negada (la garantía de esa fe a toda persona capaz) y coste de negarla.
 ---
 
 @grupo Planteamiento
 ## Resumen ejecutivo {#resumen}
 
-El argumento de la ocultación divina, en la formulación de J. L. Schellenberg, sostiene que un Dios perfectamente amoroso garantizaría a toda persona capaz de relación y no resistente una creencia explícita de que Dios existe en cada momento; como hay personas así que no creen, Dios no existe. El dossier examina si esa conclusión se sigue, qué premisa es la más vulnerable y a qué coste se niega.
+El argumento de la ocultación divina, en la formulación de J. L. Schellenberg, concluye que Dios no existe: hay personas capaces de una relación personal con Dios que no resisten y, con todo, no creen que existe; un Dios perfectamente amoroso no lo permitiría. El dossier examina qué premisa debe negarse para responder, qué coste tiene esa negación y qué queda sin demostrar.
 
 :::hl
-**Tesis.** La premisa de que un Dios perfectamente amoroso garantizaría a toda persona no resistente una creencia explícita en cada momento es falsa. Confunde la relación personal con Dios con la creencia proposicional y supone una concepción del amor divino ajena al teísmo clásico, donde amar es querer el bien del amado y no exigir una forma determinada de conciencia en cada instante. Esta conclusión es defendible, no demostrada: el argumento queda en pie si se acepta una versión más débil de la creencia (fe implícita o de re) y el adversario logra probar que faltan incluso esas formas, lo cual no está al alcance de la filosofía.
+**Tesis.** El tomismo no sostiene que baste la fe implícita en la existencia de Dios. Tomás exige la fe explícita en que Dios existe y remunera a quien lo busca, y la exige a todos y en todo tiempo, aunque no baste por sí sola (*ST* II-II, q. 2, a. 8, ad 1). Lo que el tomismo niega es que de la bondad de Dios se siga que Dios deba garantizar a toda persona capaz y no resistente la posibilidad de esa fe en cada momento. Según Tomás, ese don no es debido (*ST* II-II, q. 2, a. 5, ad 1), y la falta de fe de quien nada ha oído es pena y no pecado (*ST* II-II, q. 10, a. 1). Esta respuesta es coherente con la doctrina católica; frente a un adversario externo no queda demostrada, porque depende de una teología de la gracia y del pecado original que el adversario no comparte, y porque no explica por sí sola la distribución desigual de la fe en el mundo.
 :::
 
-En síntesis, el dossier sostiene cuatro cosas. Primera: la forma del argumento es válida y su conclusión se sigue de cuatro premisas. Segunda: la tradición tomista concede sin dificultad la premisa de que Dios quiere la unión con toda criatura capaz, y la acepta como parte de su doctrina del amor; lo que no concede es que esa unión exija creencia explícita en todo momento. Tercera: la exigencia de una creencia de ese tipo no se deriva del concepto de amor divino sin una premisa adicional de univocidad que el tomismo rechaza. Cuarta: el argumento, para sobrevivir, necesita establecer que faltan todas las formas de asentimiento relevantes en personas que no resisten, y esa premisa es la menos demostrable.
+En síntesis, el dossier sostiene cuatro cosas. Primera: la forma del argumento es válida, y su conclusión se sigue de cuatro premisas en la formalización de la Stanford Encyclopedia of Philosophy (SEP). Segunda: el tomismo concede que Dios quiere la unión final con toda criatura capaz y concede que la fe explícita en la existencia de Dios es necesaria para la salvación; no concede que esa fe se deba garantizar en cada persona y en cada momento. Tercera: esa garantía no se deriva del concepto de amor sin una premisa adicional sobre la relación entre amor, gracia y culpa. Cuarta: para sostener la conclusión, el adversario debe probar que faltan todas las formas relevantes de creencia en personas capaces y no resistentes y que esa falta no se explica por la gracia y la pena de la providencia; esa prueba no está al alcance de la filosofía.
 
-El dossier no pretende probar la existencia de Dios ni explicar, caso por caso, por qué Dios permite la ocultación. Su alcance es más modesto: mostrar que la objeción no es concluyente sin premisas que el teísmo clásico no comparte, y dejar claro qué debe demostrar el adversario para que funcione.
+El dossier no pretende probar la existencia de Dios ni explicar, caso por caso, por qué Dios permite la ocultación. Su alcance es más modesto: mostrar qué premisa debe negar la réplica, qué textos la sostienen y qué debe demostrar el adversario para que el argumento funcione.
 
 ## Formulación del problema {#problema}
 
-Se discute si la ausencia de creencia en Dios en personas que parecen capaces de relación con él, y que no la rechazan voluntariamente, es una prueba contra la existencia de un Dios personal y perfectamente amoroso. La cuestión admite cuatro niveles que conviene separar, porque los errores habituales consisten en mezclarlos.
+Se discute si la ausencia de creencia en Dios en personas que parecen capaces de relación con él, y que no la rechazan, es una prueba contra la existencia de un Dios personal y perfectamente amoroso. La cuestión admite cuatro niveles que conviene separar, porque los errores habituales consisten en mezclarlos.
 
-**Nivel histórico.** Cuándo y cómo aparece el argumento. Schellenberg lo formuló en 1993 (*Divine Hiddenness and Human Reason*, Cornell) y lo refinó en 2007 y 2015. Antes existen antecedentes en la teología (las discusiones sobre el *Deus absconditus*, con Pascal como referencia clásica) y, en la filosofía contemporánea, formulaciones paralelas de argumentos desde la no creencia, como las de McKim (1990) y Drange (1993), según la bibliografía de Oxford Bibliographies (Kraay, 2013). Estas dos últimas no son la versión de Schellenberg y se citan solo como contexto.
+**Nivel histórico.** Schellenberg formuló el argumento en 1993 (*Divine Hiddenness and Human Reason*, Cornell) y lo refinó en 2007 y 2015, sustituyendo la noción de culpabilidad por la de resistencia. Antes existen formulaciones de McKim (1990) y de Drange (1993), que según la bibliografía de Oxford (Kraay, 2013) no son la versión de Schellenberg y se citan solo como contexto. En la tradición teológica, la expresión *Deus absconditus* y la figura de Pascal sirven de referencia, pero no aportan premisas al argumento.
 
-**Nivel filológico.** La cuestión textual y lingüística que sostiene la tradición bíblica del *Deus absconditus*. El texto clásico es Isaías 45:15, con un participio hitpael (מִסְתַּתֵּר, de סתר) que se traduce a menudo como «que se oculta». El término no dice nada sobre la existencia de Dios; dice que Dios actúa ocultándose en un contexto de salvación de Israel. Es un dato sobre el lenguaje de la revelación, no un argumento filosófico.
+**Nivel filológico.** El versículo clásico es Isaías 45:15, con un participio hitpael (מִסְתַּתֵּר, de סתר) que se traduce como «que se oculta». El término no dice nada sobre la existencia de Dios; describe una forma de actuar de Dios en el contexto de la salvación de Israel. Es un dato sobre el lenguaje de la revelación, no un argumento filosófico.
 
-**Nivel filosófico.** La cuestión lógica y epistemológica: si el argumento es válido, si sus premisas son verdaderas y qué tipo de creencia exige. Aquí se decide el resultado del debate, y a este nivel se trabaja el dossier.
+**Nivel filosófico.** La cuestión lógica y epistemológica: si el argumento es válido, si sus premisas son verdaderas y qué tipo de creencia exige. Aquí se decide el resultado del debate, y es el nivel en que trabaja el dossier.
 
-**Nivel doctrinal.** La cuestión de qué enseña la Iglesia sobre quienes no conocen el Evangelio sin culpa (*Lumen gentium* 16) y sobre la posibilidad de conocer a Dios por la razón (*Dei Filius*, cap. II). Esto no es prueba para el no creyente: la premisa de que Dios existe no se toma de la doctrina. Sirve, en cambio, para saber qué puede sostener el teólogo sin contradecirse.
+**Nivel doctrinal.** Qué enseñan la tradición tomista y el Magisterio sobre quienes no conocen el Evangelio sin culpa (*Lumen gentium* 16) y sobre la posibilidad de conocer a Dios por la razón (*Dei Filius*, cap. II). Esto no es prueba para el no creyente, porque la premisa de que Dios existe no se toma de la doctrina. Sirve para saber qué puede sostener el teólogo sin contradecirse.
 
-Hay también una distinción de método que el dossier respeta. Un **argumento interno** parte de la fe católica y la tradición tomista; un **argumento externo** parte solo de premisas que el adversario puede aceptar (teísmo filosófico, experiencia moral, evidencia de la no creencia); un **argumento comparativo** evalúa qué explicación da cuenta mejor de los datos. La mayor parte de lo que sigue es externo. Donde se recurre a la doctrina, se indica.
+Hay también una distinción de método que el dossier respeta. Un **argumento interno** parte de la fe católica y de la tradición tomista; un **argumento externo** parte solo de premisas que el adversario puede aceptar (teísmo filosófico, experiencia moral, evidencia de la no creencia); un **argumento comparativo** evalúa qué explicación da cuenta mejor de los datos. Donde el dossier recurre a la doctrina, lo indica.
 
 ## Definiciones técnicas {#definiciones}
 
 :::card Términos del debate
-**Ocultación divina (*divine hiddenness*).** La falta de creencia o de conciencia explícita de la existencia de Dios en personas que parecen capaces de relación con él. No es lo mismo que la ausencia de evidencia en sentido estricto, ni que el silencio de Dios en el sentido de las experiencias de abandono.
+**Ocultación divina (*divine hiddenness*).** Falta de creencia o de conciencia explícita de la existencia de Dios en personas que parecen capaces de relación con él. La SEP y la IEP la tratan como un hecho presunto que se usa como evidencia contra el teísmo.
 
-**No creencia no resistente.** Estado de quien no cree que Dios existe sin que esa no creencia sea resultado de un rechazo libre que cierre la relación. Schellenberg incluye en «resistencia» también las omisiones que impiden la relación. Esta amplitud del concepto es decisiva para el argumento, porque cuanto más amplia es la resistencia, más difícil es encontrar casos de no creencia no resistente.
+**No creencia no resistente.** Estado de quien no cree que Dios existe, no resiste a Dios y es capaz de una relación consciente y significativa con él. La IEP lo formula como «not resisting God» y «capable of meaningful conscious relationship with God»; la SEP lo recoge con la expresión «nonresistantly in a state of nonbelief». La noción de resistencia es la que el argumento debe precisar, porque de ella depende qué casos cuentan como P4.
 
-**Creencia de dicto y de re.** La creencia de dicto es la aceptación de la proposición «Dios existe». La creencia de re es estar relacionado de modo cognitivo con Dios mismo, sin que necesariamente se tenga el concepto completo. La distinción la usan Poston y Dougherty (2007) y Cordry (2009) para defender que la relación no exige la primera; Schellenberg la rechaza para su versión fuerte del argumento.
+**Creencia de dicto y de re.** La creencia de dicto es la aceptación de la proposición «Dios existe». La creencia de re es estar relacionado cognitivamente con Dios mismo, sin tener necesariamente el concepto completo. Poston y Dougherty (2007) sostienen que la relación no exige la creencia de dicto plena; Cordry (2009) acepta esa tesis, pero sostiene que no basta para responder a Schellenberg, porque no puede mostrarse que todos posean la creencia de dicto o la de re (según la bibliografía de Kraay, 2013 y el resumen del propio artículo de Cordry).
 
-**Fe explícita e implícita.** Tomás distingue entre creer explícitamente los artículos de fe, que requiere conocerlos, y la fe implícita, que consiste en creer en lo que la Iglesia cree o en la providencia divina, sin conocer todos los artículos (*Summa theologiae* II-II, q. 2, aa. 5-7). Es la distinción que más directamente se usa para replicar a Schellenberg desde dentro de la tradición.
+**Fe explícita e implícita.** Tomás distingue entre creer explícitamente los artículos de fe, que requiere conocerlos, y la fe implícita, que consiste en creer lo que la Iglesia cree o en la providencia divina sin conocer todos los artículos (*ST* II-II, q. 2, aa. 5–7). Distingue además una exigencia de fe explícita en que Dios existe y remunera, que atribuye a todos y en todo tiempo (*ST* II-II, q. 2, a. 8, ad 1).
 
-**Analogía y univocidad.** La predicación unívoca aplica un término con el mismo sentido a Dios y a las criaturas; la analógica, con una proporción. Tomás niega que los nombres divinos se prediquen unívocamente (*ST* I, q. 13, a. 5). Aplicado al amor, la pregunta es si «amor» significa lo mismo en Dios y en nosotros.
+**Analogía y univocidad.** La predicación unívoca aplica un término con el mismo sentido a Dios y a las criaturas; la analógica, con una proporción. Tomás niega que los nombres divinos se prediquen unívocamente de Dios y de las criaturas (*ST* I, q. 13, a. 5).
 
-**Amor como querer el bien.** Según Tomás, amar es querer el bien para alguien (*ST* I, q. 20, a. 2). Dios ama todo lo que existe porque quiere el bien de cada cosa, y ama más lo mejor (*ST* I, q. 20, aa. 3-4). El concepto no dice por sí mismo qué formas concretas adoptará ese bien.
+**Amor como querer el bien.** Según Tomás, amar es querer el bien para alguien (*ST* I, q. 20, a. 2). Dios ama todo lo que existe porque quiere el bien de cada cosa. El concepto no dice por sí mismo qué forma concreta adoptará ese bien.
 
-**Pura negación y privación de fe.** En *ST* II-II, q. 10, a. 1, la incredulidad se distingue según sea pura negación (quien no ha oído nada de la fe) o rechazo (quien la desprecia). La primera no tiene razón de pecado sino de pena; la segunda sí es pecado.
+**Pura negación y pena.** En *ST* II-II, q. 10, a. 1, la infidelidad se toma en dos sentidos: como pura negación, en quien nada ha oído de la fe, que no tiene razón de pecado sino de pena; y como rechazo o desprecio de la fe, que sí es pecado.
 :::
 
 ## Contexto histórico y doctrinal {#contexto}
 
-La tabla recoge los hitos que el dossier usa. Las fechas de las obras de Tomás son aproximadas y proceden de la datación habitual; las fechas de los textos del Magisterio y de Schellenberg proceden de las ediciones consultadas.
+La tabla recoge los hitos que el dossier usa. Las fechas de las obras de Tomás son aproximadas y proceden de la datación habitual.
 
 | Año | Autor / fuente | Hito | Relevancia |
 |---|---|---|---|
 | s. VI a.C. (tradicional) | Isaías (Is 40-55) | «Tú eres un Dios que se oculta» (Is 45:15) | Base bíblica del *Deus absconditus* |
-| c. 1266-1273 | Tomás de Aquino | *ST* I (q. 2, 12, 13, 20, 22); *ST* II-II (qq. 2, 4, 10) | Núcleo de la respuesta tomista |
-| 1670 (póstumo) | Pascal, *Pensées* | Temática del Dios oculto | Fuente de la expresión moderna; texto no localizado en esta investigación |
+| c. 1266-1273 | Tomás de Aquino | *ST* I (qq. 2, 12, 13, 20, 22); *ST* II-II (qq. 2, 4, 10) | Núcleo de la respuesta tomista |
 | 1870 | Vaticano I, *Dei Filius* II | Dios puede ser conocido con certeza por la razón | Distinción entre posibilidad y actualidad del conocimiento |
 | 1964 | Vaticano II, *Lumen gentium* 16 | Salvación de quienes no conocen el Evangelio sin culpa | Doctrina sobre la no creencia inculpable |
-| 1965 | Vaticano II, *Gaudium et spes* 19 | Culpa de quien cierra el corazón a Dios | Sobre el concepto de resistencia |
-| 1993 | Schellenberg | Primera formulación del argumento de la no creencia no resistente | Punto de partida de la discusión moderna |
-| 2002 | Howard-Snyder y Moser (eds.) | Colección de réplicas a Schellenberg | Estado de la discusión hacia 2002 |
-| 2007 | Schellenberg, *The Wisdom to Doubt* | Versión con términos técnicos («no resistente») | Refinamiento |
-| 2015 | Schellenberg, *The Hiddenness Argument* | Versión con premisas reforzadas | Formulación que el expediente pide evaluar |
-| 2018 | Rea, *The Hiddenness of God* | Respuesta desde la trascendencia y el silencio | Réplica reciente |
+| 1965 | Vaticano II, *Gaudium et spes* 19 | Quienes cierran voluntariamente el corazón a Dios no siguen el dictamen de su conciencia | Culpa y no creencia |
+| 1993 | Schellenberg | Primera formulación del argumento | Punto de partida de la discusión moderna |
+| 2002 | Howard-Snyder y Moser (eds.) | *Divine Hiddenness: New Essays* | Respuestas de la discusión hacia 2002 |
+| 2007 | Schellenberg | Refinamiento con la noción de resistencia | Versión que responde a Poston y Dougherty y a Jordan |
+| 2015 | Schellenberg, *The Hiddenness Argument* | Premisas reforzadas y noción de «apertura» | Formulación que la SEP recoge |
+| 2018 | Rea, *The Hiddenness of God* | Ocultación como problema de expectativas violadas | Réplica reciente, según la reseña de NDPR |
 
-Dos observaciones de contexto. La primera: el argumento se formula en un contexto de filosofía analítica de la religión, en el que el teísmo se entiende como tesis sobre un Dios personal, omnisciente, omnipotente y perfectamente bueno. La segunda: la tradición tomista no usa la palabra «ocultación» en el sentido moderno, pero conoce el problema bajo la forma de la distancia entre Dios y el hombre (*ST* I, q. 12, a. 1), del conocimiento de Dios por sus efectos y de la distinción entre quien ignora sin culpa y quien rechaza.
+Dos observaciones de contexto. La primera: el argumento se formula en filosofía analítica de la religión, donde el teísmo se entiende como tesis sobre un Dios personal, omnisciente, omnipotente y perfectamente bueno. La segunda: la tradición tomista no usa la palabra «ocultación» en el sentido moderno, pero conoce el problema como distancia entre Dios y el hombre (*ST* I, q. 12, a. 1), como conocimiento de Dios por sus efectos y como distinción entre quien ignora sin culpa y quien rechaza.
 
-Por eso el dossier no hace una historia de la ocultación, sino que toma de la tradición los instrumentos conceptuales que sirven para responder a Schellenberg: la distinción entre posibilidad y actualidad del conocimiento natural (*Dei Filius*), la estructura del amor como querer el bien y la analogía, y la teoría de la fe explícita e implícita.
+Por eso el dossier no hace una historia de la ocultación. Toma de la tradición los instrumentos conceptuales que sirven para responder a Schellenberg: la distinción entre posibilidad y actualidad del conocimiento natural (*Dei Filius*), la definición del amor como querer el bien, la analogía, la distinción entre fe explícita e implícita y la distinción entre pura negación y rechazo.
 
 @grupo Fuentes
 ## Fuentes primarias {#fuentes}
 
-Las fuentes que siguen son las que sostienen la réplica. Cada ficha indica el estado de la comprobación. Una cita aparece entre comillas solo cuando la herramienta devolvió ese texto como cita literal; lo demás va en estilo indirecto. Las traducciones inglesas proceden de New Advent (Summa, traducción de 1911) y de vatican.va; el latín que no ha sido cotejado está marcado.
+Las fichas siguientes sostienen la réplica. Una cita aparece entre comillas solo cuando el texto citado se ha cotejado; lo demás va en estilo indirecto. Los textos de la *Summa* se citan en latín de la edición Leonina (en la versión digital de Documenta Catholica Omnia) y en la traducción inglesa de New Advent (Padres Dominicos ingleses, 1911), que es de dominio público.
 
 :::evidencia Tomás de Aquino, Summa theologiae I, q. 2, a. 1, ad 1 (conocimiento natural de Dios)
 id: E-D35-01
@@ -92,18 +91,18 @@ tipo: Obra teológica (suma)
 autor: Tomás de Aquino
 documento: Summa theologiae, I, q. 2, a. 1, respuesta a la objeción 1
 fecha: c. 1266-1268
-ubicacion: I, q. 2, a. 1, ad 1 (y respondeo para la distinción entre lo evidente en sí y lo evidente para nosotros)
-edicion: Leonina (latín, no cotejada en esta investigación); traducción inglesa de New Advent (Padres Dominicos, 1911)
+ubicacion: I, q. 2, a. 1, ad 1 (y respondeo, para la distinción entre lo evidente en sí y lo evidente para nosotros)
+edicion: traducción inglesa de New Advent; latín no cotejado en esta versión
 lengua: latín; inglés consultado
 url: https://www.newadvent.org/summa/1002.htm
 licencia: Dominio público (traducción de 1911)
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: A
-estado: Verificada
-original: Scire Deum esse quodammodo in communi et confuse homini est naturaliter inditum (latín de memoria; pendiente de cotejo con la Leonina)
-traduccion: «To know that God exists in a general and confused way is implanted in us by nature, inasmuch as God is man's beatitude.» (traducción inglesa, ad 1)
+estado: Verificada (inglés)
+original: sin cotejar
+traduccion: «To know that God exists in a general and confused way is implanted in us by nature, inasmuch as God is man's beatitude.»
 ---
-**Qué demuestra:** que Tomás distingue entre lo que es evidente en sí (en Dios, esencia y existencia coinciden) y lo que es evidente para nosotros (no conocemos la esencia divina), y que sostiene un conocimiento natural, general y confuso de que Dios existe, ligado a la aspiración a la bienaventuranza. **Qué no demuestra:** que todo ser humano tenga una creencia explícita de la existencia de Dios; el *confuse* permite leer ese conocimiento como débil, y el dossier lo usa con esa cautela.
+**Qué demuestra:** que Tomás distingue entre lo evidente en sí (en Dios, esencia y existencia coinciden) y lo evidente para nosotros, y que sostiene un conocimiento natural, general y confuso de que Dios existe, ligado a la aspiración a la bienaventuranza. **Qué no demuestra:** que toda persona tenga una creencia explícita de la existencia de Dios; el *confuse* permite leer ese conocimiento como débil, y el dossier lo usa con esa cautela.
 :::
 
 :::evidencia Tomás de Aquino, Summa theologiae II-II, q. 2, a. 1, ad 3 (la fe como asentimiento movido por la voluntad)
@@ -113,57 +112,77 @@ autor: Tomás de Aquino
 documento: Summa theologiae, II-II, q. 2, a. 1, respuesta a la objeción 3
 fecha: c. 1271-1272
 ubicacion: II-II, q. 2, a. 1, ad 3
-edicion: Leonina (latín, no cotejada); traducción inglesa de New Advent
-lengua: latín; inglés consultado
+edicion: Leonina, texto digital de Documenta Catholica Omnia (latín); traducción inglesa de New Advent
+lengua: latín
 url: https://www.newadvent.org/summa/3002.htm
-licencia: Dominio público (traducción de 1911)
-consulta: 2026-11-14
+licencia: Dominio público
+consulta: 2026-11-15
 clase: A
 estado: Verificada
-original: intellectus credentis determinatur ad unum obiectum non per rationem, sed per voluntatem (latín de memoria; pendiente de cotejo)
+original: «intellectus credentis determinatur ad unum non per rationem, sed per voluntatem»
 traduccion: «The intellect of the believer is determined to one object, not by the reason, but by the will.»
 ---
-**Qué demuestra:** que, para Tomás, el acto de fe es un acto del intelecto cuya determinación a un objeto procede de la voluntad movida por la gracia; la fe es asentimiento. Esto importa porque la creencia de que Dios existe, en el sentido de la fe, no es un registro neutral de datos, sino un acto que puede implicar la voluntad. **Qué no demuestra:** que la no creencia de quien no oyó nada de la fe sea siempre una ausencia de asentimiento en este sentido; el texto habla de la fe sobrenatural, no del conocimiento natural de Dios.
+**Qué demuestra:** que el acto de fe es un acto del intelecto cuya determinación a un objeto procede de la voluntad, de modo que la fe es asentimiento. Esto importa porque la creencia en la existencia de Dios, en sentido de fe, puede implicar la voluntad. **Qué no demuestra:** que la no creencia de quien no oyó nada de la fe sea siempre ausencia de asentimiento en ese sentido; el pasaje habla de la fe sobrenatural.
 :::
 
-:::evidencia Tomás de Aquino, Summa theologiae II-II, q. 2, aa. 5-7 (fe explícita e implícita)
+:::evidencia Tomás de Aquino, Summa theologiae II-II, q. 2, aa. 5, 6, 7 (ad 3) y 8 (ad 1) (explicitud de la fe)
 id: E-D35-03
 tipo: Obra teológica (suma)
 autor: Tomás de Aquino
-documento: Summa theologiae, II-II, q. 2, aa. 5, 6 y 7 (respondeo y ad 3)
+documento: Summa theologiae, II-II, q. 2, aa. 5, 6, 7 ad 3 y 8 ad 1
 fecha: c. 1271-1272
-ubicacion: II-II, q. 2, a. 5 (respondeo); a. 6 (respondeo); a. 7, ad 3
-edicion: Leonina (no cotejada); traducción inglesa de New Advent
-lengua: latín; inglés consultado
+ubicacion: II-II, q. 2, a. 5 (respondeo y ad 1); a. 6 (respondeo); a. 7 (ad 3); a. 8 (objeción 1 y ad 1)
+edicion: Leonina, texto digital de Documenta Catholica Omnia (latín); traducción inglesa de New Advent
+lengua: latín
 url: https://www.newadvent.org/summa/3002.htm
-licencia: Dominio público (traducción de 1911)
-consulta: 2026-11-14
+licencia: Dominio público
+consulta: 2026-11-15
 clase: A
-estado: Parcial
-original: no cotejado
-traduccion: a. 5: «The precepts of the Law, which man is bound to fulfil, concern acts of virtue which are the means of attaining salvation.» a. 6: «The unfolding of matters of faith is the result of Divine revelation: for matters of faith surpass natural reason.» a. 7, ad 3: la fe implícita de los gentiles se describe, en la traducción consultada, como creer en la providencia divina
+estado: Verificada
+original: a. 8, ad 1: «illa duo explicite credere de Deo omni tempore et quoad omnes necessarium fuit. Non tamen est sufficiens omni tempore et quoad omnes.» a. 7, ad 3: «habuerunt tamen fidem implicitam in divina providentia, credentes Deum esse liberatorem hominum secundum modos sibi placitos». a. 8, obj. 1: se cita Hb 11:6 sobre creer que Dios existe y remunera.
+traduccion: a. 8, ad 1 (inglés): «Explicit faith in those two things was necessary at all times and for all people: but it was not sufficient at all times and for all people.»
 ---
-**Qué demuestra:** que la explicitud de la fe no es igual para todos. Según a. 6, la explicitación de los artículos de fe depende de la revelación; según a. 7 ad 3, quienes no conocen el misterio de Cristo pueden tener una fe implícita que consiste en creer en la providencia divina. Es la base del argumento tomista de que la exigencia de creencia explícita no se aplica por igual. **Qué no demuestra:** que la fe implícita sea suficiente sin ninguna creencia de que Dios existe; de hecho, la fe en la providencia presupone que Dios existe y gobierna. Esta es la dificultad central del dossier (véase la cadena de debate 1 en la sección M). Las frases de a. 5-6 se leyeron como incipits; el ad 3 se leyó en una frase devuelta por la herramienta, por lo que debe cotejarse.
+**Qué demuestra:** (a) la fe explícita en esas dos cosas, que son que Dios existe y que remunera a quien lo busca (son las dos cosas de la objeción tomada de Hb 11:6), fue necesaria «en todo tiempo y para todos», pero no suficiente; (b) los artículos del misterio de Cristo se exigen de modo explícito a todos tras la revelación, y en otros tiempos según personas y tiempos (a. 5 y 7); (c) quien no ha recibido revelación puede tener fe implícita en la providencia divina (a. 7, ad 3), que consiste en creer que Dios es liberador de los hombres según modos que le plazcan. **Qué no demuestra:** que la fe implícita del a. 7 ad 3 baste sin creer que Dios existe: el texto la describe como creencia en Dios y en su providencia. Tampoco aclara cómo se compagina con la exigencia del a. 8 ad 1; es un punto abierto del propio texto.
+:::
+
+:::evidencia Tomás de Aquino, Summa theologiae II-II, q. 2, a. 5, ad 1 (la gracia de la fe no es debida)
+id: E-D35-13
+tipo: Obra teológica (suma)
+autor: Tomás de Aquino
+documento: Summa theologiae, II-II, q. 2, a. 5, respuesta a la objeción 1
+fecha: c. 1271-1272
+ubicacion: II-II, q. 2, a. 5, ad 1
+edicion: Leonina, texto digital de Documenta Catholica Omnia (latín); traducción inglesa de New Advent
+lengua: latín
+url: https://www.newadvent.org/summa/3002.htm
+licencia: Dominio público
+consulta: 2026-11-15
+clase: A
+estado: Verificada
+original: «Quod quidem auxilium quibuscumque divinitus datur, misericorditer datur; quibus autem non datur, ex iustitia non datur, in poenam praecedentis peccati, saltem originalis peccati»
+traduccion: «to whomsoever it is given from above it is mercifully given; and from whom it is withheld it is justly withheld, as a punishment of a previous, or at least of original, sin»
+---
+**Qué demuestra:** que, para Tomás, el auxilio de la gracia necesario para creer los artículos de fe se da por misericordia, y que su no concesión es justa, como pena del pecado original. Esto es la base interna de la negación de que el amor de Dios garantice a cada persona el don de la fe. **Qué no demuestra:** que la pena sea visible en cada caso ni que la distribución de la gracia se corresponda con diferencias de culpa personal. Es una tesis de teología, no de filosofía del teísmo.
 :::
 
 :::evidencia Tomás de Aquino, Summa theologiae II-II, q. 10, a. 1 (¿Es la infidelidad un pecado?)
 id: E-D35-04
 tipo: Obra teológica (suma)
 autor: Tomás de Aquino
-documento: Summa theologiae, II-II, q. 10, a. 1
+documento: Summa theologiae, II-II, q. 10, a. 1, respondeo y ad 3
 fecha: c. 1271-1272
 ubicacion: II-II, q. 10, a. 1 (respondeo)
-edicion: Leonina (no cotejada); traducción inglesa de New Advent
-lengua: latín; inglés consultado
+edicion: Leonina, texto digital de Documenta Catholica Omnia (latín); traducción inglesa de New Advent
+lengua: latín
 url: https://www.newadvent.org/summa/3010.htm
-licencia: Dominio público (traducción de 1911)
-consulta: 2026-11-14
+licencia: Dominio público
+consulta: 2026-11-15
 clase: A
 estado: Verificada
-original: no cotejado
-traduccion: «Unbelief may be taken in two ways: first, by way of pure negation, so that a man be called an unbeliever,» (inicio del respondeo)
+original: «Si autem accipiatur infidelitas secundum negationem puram, sicut in illis qui nihil audierunt de fide, non habet rationem peccati, sed magis poenae, quia talis ignorantia divinorum ex peccato primi parentis est consecuta. Qui autem sic sunt infideles damnantur quidem propter alia peccata, quae sine fide remitti non possunt»
+traduccion: Si la infidelidad se toma como pura negación, como en quienes nada han oído de la fe, no tiene razón de pecado sino de pena, pues esa ignorancia procede del pecado del primer padre. Quienes son infieles de este modo se condenan, en efecto, por otros pecados que no pueden remitirse sin la fe, pero no por el pecado de infidelidad.
 ---
-**Qué demuestra:** que Tomás distingue entre la infidelidad como pura negación, en quien nada ha oído de la fe, y la infidelidad que rechaza o desprecia la fe, y que solo la segunda tiene razón de pecado; la primera tiene razón de pena, que procede del pecado original. Es el texto más directo de la tradición sobre la no creencia no culpable. **Qué no demuestra:** que la no creencia de un agnóstico sincero o de una persona moderna que conoce la fe y no la acepta sea pura negación; esa clasificación no es automática. Tampoco concede que la pena sea un bien en sí. La distinción se leyó en un resumen de la herramienta y el inicio del respondeo; el resto, sin cotejar.
+**Qué demuestra:** que, para Tomás, la infidelidad de quien nunca oyó no es pecado sino pena, y que quienes así son infieles se condenan por otros pecados que no se remiten sin la fe. El texto no dice que esa situación sea inocua: lo que excluye es que la infidelidad misma sea culpa. **Qué no demuestra:** que la no creencia de un agnóstico sincero o de una persona que conoce la fe y no la acepta sea pura negación; esa clasificación no es automática.
 :::
 
 :::evidencia Tomás de Aquino, Summa theologiae I, q. 20, a. 2 (¿Ama Dios todas las cosas?)
@@ -173,17 +192,17 @@ autor: Tomás de Aquino
 documento: Summa theologiae, I, q. 20, a. 2
 fecha: c. 1266-1268
 ubicacion: I, q. 20, a. 2 (respondeo); títulos de aa. 1-4
-edicion: Leonina (no cotejada); traducción inglesa de New Advent
+edicion: traducción inglesa de New Advent; latín no cotejado en esta versión
 lengua: latín; inglés consultado
 url: https://www.newadvent.org/summa/1020.htm
 licencia: Dominio público (traducción de 1911)
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: A
-estado: Verificada
-original: amare nihil aliud est quam velle alicui bonum (latín de memoria; pendiente de cotejo)
+estado: Verificada (inglés)
+original: sin cotejar
 traduccion: «to love anything is nothing else than to will good to that thing»; «God loves all existing things.»
 ---
-**Qué demuestra:** la definición tomista de amor como querer el bien del amado, y que, con esa definición, Dios ama todo lo que existe. Es la base de la premisa que el dossier concede a Schellenberg: Dios quiere la unión y el bien de toda criatura capaz. **Qué no demuestra:** qué formas concretas tendrá ese bien en cada persona ni en cada momento. El concepto de amor como querer el bien no determina por sí mismo que el bien deba consistir en un estado cognitivo determinado. Los títulos de los aa. 3-4 en New Advent («Whether God loves all things equally?» y «Whether God always loves more the better things?») indican que Tomás plantea expresamente la cuestión de la desigualdad del amor divino; el dossier no ha leído el cuerpo de esos artículos y solo usa el planteamiento.
+**Qué demuestra:** la definición tomista de amor como querer el bien del amado y que, con esa definición, Dios ama todo lo que existe. Es la base de la premisa que el dossier concede: Dios quiere la unión final de toda criatura capaz. **Qué no demuestra:** qué formas concretas tendrá ese bien en cada persona ni en cada momento. Los títulos de los aa. 3-4 («Whether God loves all things equally?»; «Whether God always loves more the better things?») muestran que Tomás plantea la desigualdad del amor divino, pero el dossier no usa el cuerpo de esos artículos.
 :::
 
 :::evidencia Tomás de Aquino, Summa theologiae I, q. 13, a. 5 (¿Se predica lo mismo de Dios y de las criaturas unívocamente?)
@@ -193,17 +212,37 @@ autor: Tomás de Aquino
 documento: Summa theologiae, I, q. 13, a. 5
 fecha: c. 1266-1268
 ubicacion: I, q. 13, a. 5 (respondeo)
-edicion: Leonina (no cotejada); traducción inglesa de New Advent
+edicion: traducción inglesa de New Advent; latín no cotejado en esta versión
 lengua: latín; inglés consultado
 url: https://www.newadvent.org/summa/1013.htm
 licencia: Dominio público (traducción de 1911)
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: A
-estado: Verificada
-original: no cotejado
-traduccion: «Univocal predication is impossible between God and creatures.» (respondeo, primer enunciado); «some things are said of God and creatures analogically»
+estado: Verificada (inglés)
+original: sin cotejar
+traduccion: «Univocal predication is impossible between God and creatures.»
 ---
-**Qué demuestra:** que, para Tomás, la predicación unívoca de un nombre a Dios y a la criatura es imposible, y que algunos nombres se dicen de Dios y de las criaturas por analogía. Es el fundamento de la objeción a la premisa de que el amor divino es «amor» en el mismo sentido que el amor humano. **Qué no demuestra:** cuál es exactamente la proporción que vale para «amor». La analogía no dice que el amor divino sea distinto en contenido; dice que no se entiende como un predicado unívoco. Por eso el argumento tomista necesita explicar la proporción, y no solo afirmar la diferencia (véase el silogismo VI).
+**Qué demuestra:** que, para Tomás, la predicación unívoca entre Dios y la criatura es imposible, y que algunos nombres se dicen de Dios y de las criaturas por analogía. **Qué no demuestra:** cuál es la proporción que vale para «amor». La analogía no dice que el amor divino sea distinto en contenido; dice que no se entiende como predicado unívoco. Por eso la réplica necesita explicar la proporción (silogismo VI).
+:::
+
+:::evidencia Tomás de Aquino, Summa theologiae I, q. 13, a. 7 (las relaciones de Dios con las criaturas)
+id: E-D35-14
+tipo: Obra teológica (suma)
+autor: Tomás de Aquino
+documento: Summa theologiae, I, q. 13, a. 7
+fecha: c. 1266-1268
+ubicacion: I, q. 13, a. 7 (pasaje citado; la localización exacta dentro del artículo debe comprobarse en la Leonina)
+edicion: Leonina, texto digital de Documenta Catholica Omnia (latín)
+lengua: latín
+url: https://www.documentacatholicaomnia.eu/03d/1225-1274,_Thomas_Aquinas,_Summa_Theologiae,_LT.pdf
+licencia: Dominio público
+consulta: 2026-11-15
+clase: A
+estado: Verificada (latín)
+original: «Relatio autem qua aliquid de Deo dicitur relative ad creaturas, non est realiter in Deo, sed in creatura; in Deo vero secundum rationem»
+traduccion: La relación por la que algo se dice de Dios en relación con las criaturas no es real en Dios, sino en la criatura; en Dios está según la razón.
+---
+**Qué demuestra:** que, para Tomás, las relaciones que se predican de Dios respecto de las criaturas no son reales en Dios. **Qué no demuestra:** que Dios no ame ni quiera el bien de las criaturas; lo que queda afectado es la idea de una relación real de Dios con cada persona. El texto limita el alcance de la premisa de «apertura a una relación recíproca».
 :::
 
 :::evidencia Tomás de Aquino, Summa theologiae I, q. 22, a. 2 (¿Está todo sometido a la providencia de Dios?)
@@ -213,23 +252,43 @@ autor: Tomás de Aquino
 documento: Summa theologiae, I, q. 22, a. 2
 fecha: c. 1266-1268
 ubicacion: I, q. 22, a. 2 (respondeo)
-edicion: Leonina (no cotejada); traducción inglesa de New Advent
+edicion: traducción inglesa de New Advent; latín no cotejado en esta versión
 lengua: latín; inglés consultado
 url: https://www.newadvent.org/summa/1022.htm
 licencia: Dominio público (traducción de 1911)
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: A
-estado: Verificada
-original: no cotejado
+estado: Verificada (inglés)
+original: sin cotejar
 traduccion: «all things that exist in whatsoever manner are necessarily directed by God towards some end»
 ---
-**Qué demuestra:** que, para Tomás, todo lo que existe, de cualquier modo que exista, está dirigido por Dios a algún fin. **Qué no demuestra:** que la dirección de cada cosa a su fin determine los medios concretos de conocimiento que cada persona recibe. La formulación de la traducción consultada no dice «según su modo»; el dossier usa la idea del orden de la providencia, sin atribuir a Tomás una fórmula que no se leyó.
+**Qué demuestra:** que, para Tomás, todo lo que existe está dirigido por Dios a algún fin. **Qué no demuestra:** que la dirección de cada cosa a su fin determine los medios concretos de conocimiento que recibe cada persona. El dossier usa la idea del orden de la providencia sin atribuir a Tomás una fórmula que no está en el texto.
+:::
+
+:::evidencia Tomás de Aquino, Summa theologiae I, q. 12, a. 1 (la visión de la esencia divina)
+id: E-D35-15
+tipo: Obra teológica (suma)
+autor: Tomás de Aquino
+documento: Summa theologiae, I, q. 12, a. 1
+fecha: c. 1266-1268
+ubicacion: I, q. 12, a. 1 (conclusión)
+edicion: traducción inglesa de New Advent; latín no cotejado en esta versión
+lengua: latín; inglés consultado
+url: https://www.newadvent.org/summa/1012.htm
+licencia: Dominio público (traducción de 1911)
+consulta: 2026-11-15
+clase: A
+estado: Verificada (inglés)
+original: sin cotejar
+traduccion: «Hence it must be absolutely granted that the blessed see the essence of God.»
+---
+**Qué demuestra:** que la bienaventuranza consiste en la visión de la esencia divina. **Qué no demuestra:** nada sobre la forma de la relación con Dios en esta vida; es el fin, no el medio.
 :::
 
 @grupo Documentos
 ## Evidencia documental {#evidencia}
 
-Las fuentes siguientes son documentos del Magisterio. No prueban nada sobre la existencia de Dios frente a un no creyente, porque son textos de fe. Sirven para mostrar qué puede sostener el teólogo y qué no puede afirmar sin contradicción.
+Los documentos siguientes son textos del Magisterio. No prueban nada frente a un no creyente, porque son textos de fe. Sirven para mostrar qué puede sostener el teólogo y qué no puede afirmar sin contradicción.
 
 :::evidencia Concilio Vaticano II, Lumen gentium 16 (salvación de quienes no conocen el Evangelio sin culpa)
 id: E-D35-08
@@ -238,17 +297,17 @@ autor: Concilio Vaticano II
 documento: Lumen gentium, n. 16
 fecha: 21 de noviembre de 1964
 ubicacion: Cap. II, n. 16
-edicion: Texto oficial en vatican.va (versión inglesa); latín de memoria
-lengua: latín; inglés consultado
+edicion: texto oficial inglés en vatican.va; latín no cotejado
+lengua: inglés consultado
 url: https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html
 licencia: Texto de la Santa Sede; cita breve
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: C
-estado: Verificada
-original: Qui sine culpa sua Evangelium Christi eiusque Ecclesiam ignorantes (latín de memoria; pendiente de cotejo)
-traduccion: «Those also can attain to salvation who through no fault of their own do not know the Gospel of Christ or His Church» (versión inglesa de vatican.va). Además: «Nor is God far distant from those who in shadows and images seek the unknown God».
+estado: Verificada (inglés)
+original: sin cotejar
+traduccion: «Those also can attain to salvation who through no fault of their own do not know the Gospel of Christ or His Church, yet sincerely seek God»; «Nor does Divine Providence deny the helps necessary for salvation to those who, without blame on their part, have not yet arrived at an explicit knowledge of God»
 ---
-**Qué demuestra:** que la doctrina católica reconoce que quienes no conocen el Evangelio sin culpa pueden alcanzar la salvación, y que el texto habla de Dios que no está lejos de quienes buscan «en sombras e imágenes». Esto permite al teólogo aceptar que existen casos de no conocimiento inculpable sin admitir que Dios sea indiferente. **Qué no demuestra:** que Dios exista, ni que la no creencia en la existencia de Dios sea inculpable en cada caso. El texto trata del desconocimiento del Evangelio, no de la existencia de Dios; la relación entre ambos es precisamente lo que Schellenberg discute. Argumento interno solamente.
+**Qué demuestra:** que la doctrina católica reconoce la salvación de quienes, sin culpa, no conocen el Evangelio, y que el texto habla de personas que, sin culpa, «no han llegado todavía a un conocimiento explícito de Dios» y reciben los auxilios necesarios. **Qué no demuestra:** que la no creencia en la existencia de Dios sea inculpable en cada caso. El texto habla de conocimiento explícito de Dios, no de fe explícita en su existencia, y la relación entre ambos es precisamente lo que discute el adversario. Es argumento interno.
 :::
 
 :::evidencia Concilio Vaticano II, Gaudium et spes 19 (ateísmo y culpa)
@@ -258,17 +317,17 @@ autor: Concilio Vaticano II
 documento: Gaudium et spes, n. 19
 fecha: 7 de diciembre de 1965
 ubicacion: Cap. I, n. 19
-edicion: Texto oficial en vatican.va (versión inglesa); latín no cotejado
-lengua: latín; inglés consultado
+edicion: texto oficial inglés en vatican.va; latín no cotejado
+lengua: inglés consultado
 url: https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651207_gaudium-et-spes_en.html
 licencia: Texto de la Santa Sede; cita breve
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: C
-estado: Parcial
-original: no cotejado
-traduccion: fragmento devuelto: «are not following the dictates of their consciences, and hence are not free of blame»
+estado: Verificada (inglés)
+original: sin cotejar
+traduccion: «those who willfully shut out God from their hearts and try to dodge religious questions are not following the dictates of their consciences, and hence are not free of blame; yet believers themselves frequently bear some responsibility for this situation»
 ---
-**Qué demuestra:** que el n. 19 atribuye culpa a quienes, deliberadamente, excluyen a Dios de su corazón y no siguen el dictamen de su conciencia, lo que permite distinguir entre no creencia inculpable y culpable también en el magisterio. **Qué no demuestra:** nada sobre la proporción de casos. La herramienta devolvió solo un fragmento y el sujeto exacto de la frase no fue leído. Debe cotejarse antes de usarse como prueba de la distinción. Se cita aquí como apoyo de la distinción tomista, no como prueba autónoma.
+**Qué demuestra:** que el número atribuye culpa a quienes excluyen voluntariamente a Dios de su corazón y no siguen el dictamen de su conciencia, y que, en el mismo número, atribuye también responsabilidad a los creyentes por la extensión del ateísmo. **Qué no demuestra:** nada sobre la proporción de casos. Se cita como apoyo interno de la distinción entre no creencia culpable y no culpable, no como prueba autónoma.
 :::
 
 :::evidencia Concilio Vaticano I, Dei Filius, cap. II (conocimiento natural de Dios)
@@ -277,23 +336,23 @@ tipo: Constitución dogmática (Magisterio)
 autor: Concilio Vaticano I
 documento: Dei Filius, cap. II (De revelatione), párrafo inicial
 fecha: 24 de abril de 1870
-ubicacion: Cap. II, primer párrafo (numeración DH 3004 de memoria; no comprobada)
-edicion: Texto latino en vatican.va
+ubicacion: Cap. II, primer párrafo
+edicion: texto latino en vatican.va
 lengua: latín
 url: https://www.vatican.va/content/pius-ix/la/documents/constitutio-dogmatica-dei-filius-24-aprilis-1870.html
 licencia: Texto de la Santa Sede; cita breve
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: C
 estado: Verificada
-original: Deum, rerum omnium principium et finem, naturali humanae rationis lumine e rebus creatis certo cognosci posse
+original: «Deum, rerum omnium principium et finem, naturali humanae rationis lumine e rebus creatis certo cognosci posse»
 traduccion: Dios, principio y fin de todas las cosas, puede ser conocido con certeza por la luz natural de la razón humana a partir de las cosas creadas (traducción propia)
 ---
-**Qué demuestra:** que la doctrina católica afirma la **posibilidad** de conocer con certeza la existencia de Dios por la razón, a partir de las cosas creadas. **Qué no demuestra:** que ese conocimiento sea actual en todas las personas, ni que la falta de ese conocimiento sea culpable. Es una afirmación sobre lo que la razón puede, no sobre lo que de hecho alcanza. La distinción entre posibilidad y actualidad es clave en la réplica: el argumento de Schellenberg se refiere a la actualidad de la creencia.
+**Qué demuestra:** que la doctrina católica afirma la **posibilidad** de conocer con certeza la existencia de Dios por la razón. **Qué no demuestra:** que ese conocimiento sea actual en todas las personas, ni que su falta sea culpable. La distinción entre posibilidad y actualidad es clave en la réplica, porque el argumento de Schellenberg se refiere a la actualidad de la creencia.
 :::
 
 ## Análisis filológico {#filologia}
 
-El único texto bíblico que el dossier analiza de cerca es Isaías 45:15, porque el expediente lo usa como referencia del *Deus absconditus* (y no como prueba).
+El único texto bíblico que el dossier analiza de cerca es Isaías 45:15, porque se usa como referencia del *Deus absconditus* y no como prueba.
 
 :::evidencia Isaías 45:15, texto hebreo y traducción
 id: E-D35-11
@@ -302,359 +361,354 @@ autor: Profeta Isaías (Deuteroisaías)
 documento: Libro de Isaías, cap. 45, v. 15
 fecha: datación tradicional de Is 40-55: s. VI a.C.
 ubicacion: Is 45:15
-edicion: Texto masorético vía API de Sefaria; traducción JPS TANAKH 2023 (sin ser traducción propia)
+edicion: texto masorético vía API de Sefaria; traducción JPS TANAKH 2023 (traducción propia en el epígrafe)
 lengua: hebreo
-conservacion: Texto masorético (tradición); la forma impresa de la página no se verificó en manuscrito
+conservacion: texto masorético; no se ha cotejado con manuscrito
 url: https://www.sefaria.org/Isaiah.45.15?lang=bi
 licencia: Texto bíblico en dominio público en el original; traducción JPS 2023 con derechos (cita breve)
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: A
 estado: Verificada
 original: אָכֵן אַתָּה אֵל מִסְתַּתֵּר אֱלֹהֵי יִשְׂרָאֵל מוֹשִׁיעַ
 transliteracion: 'akhen 'attah 'el mistatter 'elohe yisra'el moshia'
-traduccion: «You are indeed a God who hides in concealment, O God of Israel, who brings victory!» (JPS 2023; traducción propia del epígrafe)
+traduccion: «You are indeed a God who hides in concealment, O God of Israel, who brings victory!» (JPS 2023)
 dir: rtl
 ---
-**Qué demuestra:** que el versículo afirma, en hebreo, que Dios es un Dios que se oculta, y que lo dice en el marco de la fe en el Dios de Israel como salvador. **Qué no demuestra:** que la ocultación sea una tesis general sobre la relación de Dios con cada persona; el texto se refiere a una actuación de Dios en la historia de Israel.
+**Qué demuestra:** que el versículo afirma, en hebreo, que Dios es un Dios que se oculta, y que lo dice en el marco de la fe en el Dios de Israel como salvador: el versículo termina con el participio de salvación (*moshia'*). **Qué no demuestra:** que la ocultación sea una tesis general sobre la relación de Dios con cada persona; el texto se refiere a la actuación de Dios en la historia de Israel.
 
-**Análisis filológico (preliminar).**
+**Análisis gramatical (preliminar).** La oración es de predicado nominal. *'akhen* es un adverbio de afirmación («en verdad»); *'attah* es el pronombre de segunda persona masculina singular; *'el* es el sustantivo divino sin artículo, en función de predicado; *mistatter* es un participio de la conjugación hitpael, de sentido reflexivo o medio («ocultarse»). El participio funciona como atributo: «tú eres un Dios que se oculta». La raíz *s-t-r* abarca «esconder» y «ocultarse»; con la forma hitpael el sentido natural es que Dios se oculta a sí mismo. La discusión técnica sobre matices de retirada voluntaria queda abierta.
 
-*Transliteración y gramática.* La oración es de predicado nominal. *'akhen* es un adverbio de afirmación («en verdad», «ciertamente»); *'attah* es el pronombre personal de segunda persona masculina singular; *'el* es el sustantivo divino sin artículo, en función de predicado; *mistatter* es un participio de la conjugación hitpael (forma de sentido reflexivo o medio: «ocultarse»). El participio funciona como atributo del sustantivo: «tú eres un Dios que se oculta».
-
-*Semántica.* La raíz *s-t-r* abarca «esconder» y «ocultarse». Con la forma hitpael, el sentido más natural es que Dios se oculta a sí mismo, no que alguien lo oculte. Esta lectura es la que recoge la traducción JPS consultada. No he consultado la discusión técnica sobre la forma exacta del participio ni sobre si hay en el texto un matiz de retirada voluntaria; esa parte queda abierta.
-
-*Contexto.* Por la estructura del capítulo (no leí el texto del v. 14 ni de los vv. 16-17 en la página consultada, que devolvió solo el encabezado y la carga), el versículo se sitúa en un oráculo sobre el reconocimiento de Dios por pueblos extranjeros y la salvación de Israel; este dato debe comprobarse en la edición hebrea completa. La presencia de la salvación en el contexto importa: el texto no presenta la ocultación como castigo ni como indiferencia, sino como forma de actuar de un Dios que salva. Esto no prueba nada sobre la premisa del amor, pero desmonta la lectura pascaliana fácil según la cual el Dios oculto es un Dios distante.
-
-*Variantes y versiones antiguas.* No he cotejado la Septuaginta ni la Vulgata en fuente abierta. La versión latina de la Vulgata («vere tu es Deus absconditus») se cita de memoria y debe comprobarse. No se inventan variantes.
-
-*Conclusión filológica.* El texto afirma la ocultación de Dios como rasgo de su actuación salvadora. No dice nada sobre la existencia de Dios frente a un no creyente, y no debe usarse como prueba filosófica. Su uso en el dossier es de contexto: muestra que la tradición bíblica reconoce el problema y lo sitúa en la historia de la salvación, no en un juicio abstracto sobre la creencia.
+**Límites.** El contexto inmediato del versículo (vv. 14 y 16-17) y las versiones antiguas (Septuaginta, Vulgata) no se han cotejado en fuente abierta. Por eso el uso del versículo en el dossier es de contexto: muestra que la tradición bíblica reconoce el problema y lo sitúa en la historia de la salvación, no en un juicio abstracto sobre la creencia.
 :::
 
-:::evidencia Hebreos 11:6 (quien se acerca a Dios debe creer que Dios existe)
+:::evidencia Hebreos 11:6 (quien se acerca a Dios debe creer que Dios existe y que remunera)
 id: E-D35-12
 tipo: Texto bíblico (Nuevo Testamento)
 autor: Autor de la carta a los Hebreos
 documento: Hebreos 11:6
 fecha: s. I
 ubicacion: Hb 11:6
-edicion: NA28 (griego; no cotejado en esta investigación)
-lengua: griego
-url: no disponible (las páginas consultadas dieron error o no contenían el texto)
+edicion: texto latino tal como lo cita la Summa (II-II, q. 2, a. 5, sed contra; a. 8, obj. 1); griego NA28 no cotejado
+lengua: latín (cita de la Summa); griego no cotejado
+url: no disponible en fuente abierta cotejada; cita a través de la Summa
 licencia: Dominio público
-consulta: 2026-11-14
+consulta: 2026-11-15
 clase: A
-estado: No verificada
-original: no cotejado (de memoria)
-traduccion: en el dossier se usa solo la idea de que quien se acerca a Dios debe creer que Dios es; no se cita el texto como cita literal
+estado: Parcial (latín cotejado a través de la Summa; griego no cotejado)
+original: «accedentem ad Deum oportet credere quia est, et quia inquirentibus se remunerator est»
+traduccion: quien se acerca a Dios debe creer que Dios existe y que es remunerador de quienes lo buscan
 ---
-**Qué demuestra:** (de memoria) que el texto asocia el acercamiento a Dios con la creencia en su existencia y con la fe en que recompensa a quienes lo buscan. **Qué no demuestra:** que todo acercamiento requiera una creencia explícita en cada momento. Es el texto que más pesa contra la respuesta tomista, y el dossier lo trata como una concesión inevitable (silogismo IV). Su texto debe cotejarse antes de la revisión documental (R02).
+**Qué demuestra:** que el texto asocia el acercamiento a Dios con la creencia en su existencia y en que remunera a quienes lo buscan, y que Tomás lo usa en ese sentido en la discusión de la fe explícita. **Qué no demuestra:** que el texto exija una creencia explícita en cada momento. Es el pasaje que más pesa contra la respuesta tomista, y el dossier lo trata como concesión (silogismo IV).
 :::
 
 @grupo Estado de la cuestión
 ## Estado de la cuestión {#estado}
 
-La discusión sobre la ocultación divina no tiene un consenso establecido. La bibliografía de referencia (Kraay, en Oxford Bibliographies, versión de 2013) organiza el debate en tres bloques: la discusión sobre la premisa de la no creencia no razonable o no resistente, las explicaciones teístas de la ocultación, y la relación con el problema del mal. La tabla resume la posición de cada sector. Las categorías siguen el estándar editorial del proyecto.
+La discusión sobre la ocultación divina no tiene un consenso establecido. La bibliografía de referencia (Kraay, en Oxford Bibliographies, versión de 2013) organiza el debate en bloques: la discusión sobre la premisa de la no creencia no resistente, las explicaciones teístas de la ocultación y la relación con el problema del mal. La tabla registra qué sostiene cada posición según fuentes identificadas; no atribuye mayorías, porque el dossier no ha verificado la distribución de la literatura.
 
-| Cuestión | Estado | Fundamento |
+| Cuestión | Posiciones identificadas | Fundamento |
 |---|---|---|
-| ¿Es válida la forma general del argumento? | Mayoría: sí, en su forma deductiva | Forma de modus tollens sobre premisas que el adversario puede formular; ningún crítico serio niega la validez de la forma (consulta a través de OBO) |
-| ¿Es necesaria la creencia de dicto plena en todo momento para la relación con Dios? | Mayoría crítica: no | Respuestas de Poston y Dougherty (2007), Jordan (2006), Cullison (2010), Cordry (2009); Schellenberg (2007a, 2007b, 2008) la mantiene |
-| ¿Existe la no creencia no resistente? | Debate abierto | Henry (2001) y Lehe (2004) dudan de que podamos saber que una no creencia es inculpable; Schellenberg (2005) responde |
-| ¿Puede Dios tener razones para ocultarse? | Debate abierto con varias líneas | Libertad moral (Swinburne 2004; Murray 2002); bienes de la investigación (Swinburne 1998; Garcia 2002); madurez de la fe y humildad (Dumsday 2010); silencio como modo de expresar lo divino (Rea 2018) |
-| ¿Es Dios perfectamente amoroso en un sentido univocal con el amor humano? | Minoría crítica en la literatura filosófica; tesis central del teísmo clásico | El tomismo (I q. 13 a. 5; I q. 20) la rechaza; la mayor parte de la literatura analítica la presupone sin discutirla |
-| ¿Basta la fe implícita para quien nunca oyó? | Posición confesional (católica) con apoyo de la tradición | *ST* II-II q. 2 a. 7 ad 3; *LG* 16; discusión con Schellenberg no resuelta |
-| ¿Es la ocultación prueba contra la existencia de Dios? | Mayoría filosófica: no concluyente; minoría: sí | Debate entre Schellenberg (y Drange) y sus críticos; la IEP presenta la cuestión como abierta |
+| ¿Es válida la forma del argumento? | La SEP lo presenta como deducción con premisas numeradas; la discusión se centra en las premisas | Entrada de la SEP («Hiddenness of God») |
+| ¿Hace falta creer que Dios existe para estar en relación con él? | Schellenberg sostiene que sí, y que un amor perfecto garantizaría esa creencia a todos los inculpables (2007a). Poston y Dougherty (2007) defienden que no hace falta la creencia de dicto plena: basta medio crédito o la creencia de re. Jordan (2006) y Aijaz y Weidler (2007) sostienen que basta la aceptación o la esperanza. Cullison (2010) rechaza que haga falta creencia explícita y que baste cualquier otro estado. Cordry (2009) acepta la tesis de Poston y Dougherty y sostiene que no basta para responder a Schellenberg | Kraay (OBO 2013); resumen del artículo de Cordry; resumen del artículo de Poston y Dougherty |
+| ¿Qué exige la fe en el tomismo? | Fe explícita en que Dios existe y remunera, necesaria para todos y en todo tiempo, pero no suficiente; fe implícita en la providencia para quien no recibió revelación; fe explícita en los artículos según el estado de cada uno | *ST* II-II, q. 2, aa. 5-8 |
+| ¿Existe la no creencia no resistente? | Henry (2001) sostiene que no es claro que existan no creyentes razonables; Lehe (2004) duda de que se pueda saber que la propia no creencia es inculpable; Schellenberg (2005) responde a ambos | Kraay (OBO 2013) |
+| ¿Puede Dios tener razones para ocultarse? | Libertad moral (Swinburne 2004; Murray 2002); bienes de la búsqueda (Garcia 2002); madurez y responsabilidad (Dumsday 2010); expectativas violadas y trascendencia (Rea 2018) | Kraay (OBO 2013); reseña de Anderson en NDPR (2019) |
+| ¿La distribución desigual del teísmo confirma la objeción? | Maitzen (2006) sostiene que no se explica por la culpa individual y que el naturalismo lo explica mejor; Marsh (2008) y Maitzen (2008) discuten después la cuestión | Maitzen (2006), resumen y texto del artículo |
+| ¿Es la ocultación prueba contra la existencia de Dios? | Schellenberg (y Drange) sostienen que sí en su versión de no creencia no resistente; los críticos (Leidenhag 2015, según la reseña) defienden que no hay razones filosóficas para excluir las explicaciones teológicas | Reseña de Leidenhag (JBTS); Kraay (OBO 2013) |
 
-La mayoría de los autores que escriben sobre el asunto aceptan que el argumento es serio y que obliga a precisar qué se entiende por creer, amar y resistir. Son menos los que concluyen que el argumento es decisivo en un sentido o en otro. El dossier se sitúa en el sector de quienes sostienen que la conclusión solo se sigue si se acepta una concepción univocal del amor y una exigencia fuerte de creencia; y que esa concepción no es la del teísmo clásico.
+La literatura consultada no permite afirmar cuál de estas posiciones es mayoritaria. La bibliografía de Oxford es de 2013 y no recoge los desarrollos posteriores; el dossier no usa la palabra «consenso» para ninguna de estas cuestiones.
 
-Hay un punto en el que la literatura muestra un desacuerdo de fondo. Algunos autores (Murray, Rea, Dumsday) sostienen que la ocultación puede explicarse por bienes que exigen cierta distancia epistémica, y que Dios no está obligado a darlos a todos en cada momento. Otros (Schellenberg) sostienen que un amor perfecto no tendría esa distancia, salvo en casos de resistencia culpable. El punto de disputa es, por tanto, qué exige el amor; y en ese punto el tomismo tiene recursos propios que la literatura analítica usa poco.
+Hay un punto en el que la literatura muestra un desacuerdo de fondo. Algunos autores sostienen que la ocultación puede explicarse por bienes que exigen cierta distancia epistémica y que Dios no está obligado a darlos a todos en cada momento; otros sostienen que un amor perfecto no tendría esa distancia, salvo en caso de resistencia. La disputa es, por tanto, qué exige el amor, y en ese punto el tomismo tiene recursos propios que la literatura analítica usa poco.
 
 ## Fuentes rivales analizadas {#rivales}
 
-El expediente señala dos artículos de referencia como punto de partida: la entrada de la Stanford Encyclopedia of Philosophy y la de la Internet Encyclopedia of Philosophy. Ambas son estados de la cuestión y no defienden una tesis propia en sentido estricto, aunque sí presentan la versión de Schellenberg con premisas numeradas. Se analizan por separado, con la advertencia de que solo se leyeron por resumen de herramienta y que las citas literales de los párrafos no están disponibles.
+Los dos artículos de referencia son estados de la cuestión y no defienden una tesis propia, aunque presentan la versión de Schellenberg con premisas numeradas. Se citan con sus propias palabras.
 
-:::rival «Divine Hiddenness», Stanford Encyclopedia of Philosophy
+:::rival «Hiddenness of God», Stanford Encyclopedia of Philosophy
 id: R-D35-01
-autor: Según expediente: Howard-Snyder y Green (autoría no confirmada en la lectura)
+autor: no indicado en la versión en línea consultada
 sitio: Stanford Encyclopedia of Philosophy
-fecha: versión en línea (sin fecha visible en la lectura)
+fecha: primera publicación 2016; revisión sustancial 2022
 url: https://plato.stanford.edu/entries/divine-hiddenness/
-estado: Pendiente de verificación (lectura por resumen de herramienta; sin texto literal)
-cita: (sin cita literal: la herramienta no devolvió párrafos completos; el análisis parafrasea)
+estado: Verificada (sección 2, premisas citadas)
+cita: «for any capable finite person S and time t, it is not the case that S is at t nonresistantly in a state of nonbelief in relation to the proposition that God exists»
 ---
-**Tesis central.** La entrada presenta el argumento de la no creencia no resistente en la forma de Schellenberg, con una secuencia de premisas numeradas que parte de un Dios perfectamente amoroso y concluye en la inexistencia de Dios. Distingue entre el problema de la ocultación y el problema del mal, y clasifica las respuestas en explicaciones teístas (con la libertad, la autonomía moral y el desarrollo del carácter entre las más citadas) y otras evaluaciones (trascendencia, tipos de amor divino, teodicea escéptica).
+**Tesis central.** La entrada presenta el argumento de la no creencia no resistente en la forma de Schellenberg. Su formulación de 1993 es: (1) hay personas capaces de relacionarse personalmente con Dios que, sin culpa, no creen; (2) si existe un Dios personal inmensamente grande, no hay tales personas; (3) luego Dios no existe. La defensa de (2) pasa por un subargumento: un Dios perfectamente amoroso hace que toda persona capaz tenga poder, en cada momento, para relacionarse con él, salvo que esté culpablemente en posición contraria; y quien se relaciona personalmente con Dios cree que Dios existe.
 
-**Reconstrucción lógica.** (1) Dios, si existe, es perfectamente amoroso. (2) Un Dios así está abierto a una relación consciente y recíproca con toda persona capaz de ella. (3) Si está abierto a esa relación, ninguna persona capaz y no resistente se halla en no creencia. (4) Hay personas capaces y no resistentes en no creencia. (5) Por tanto, Dios no existe. Según la lectura de resumen, la entrada recoge la idea de Schellenberg de que no se puede empezar una relación personal sin creer que el otro existe, y es esa idea la que sostiene la premisa (3).
+**Forma posterior.** La versión más reciente que recoge la entrada tiene ocho premisas. (4) Necesariamente, si Dios existe, ama perfectamente a las personas finitas que puedan existir. (5) Necesariamente, si Dios ama así, para toda persona capaz y todo momento, Dios está abierto a una relación consciente, recíproca y positivamente significativa. (6) Necesariamente, si Dios está abierto de ese modo, para toda persona capaz y todo momento, la persona no está en no creencia no resistente respecto de la proposición «Dios existe». (7) Hay al menos una persona capaz y un momento en que esa persona está o estuvo en no creencia no resistente. (8) Luego Dios no existe. La premisa (6) es la que el dossier debe examinar.
 
-**Qué tendría que demostrar para que funcione.** La entrada no demuestra nada; presenta el argumento. Lo que el argumento necesita demostrar es la premisa (3), en la versión que exige creencia de existencia y no algún otro estado cognitivo, y la premisa (4), en la versión que excluye no solo la creencia explícita, sino cualquier forma de creencia o aceptación relevante.
-
-**Qué hay de sólido en el argumento.** La entrada hace bien en separar la ocultación del problema del mal y en sostener que el argumento no depende de una teodicea concreta. Su formulación fuerza al adversario a precisar qué entiende por creer y por resistir, lo que es una exigencia legítima.
+**Lo que tendría que demostrar.** La entrada no demuestra nada; presenta el argumento. Para que la conclusión se siga, el adversario necesita que (6) se cumpla por la sola naturaleza del amor, y que (7) sea verdadera en un caso concreto, con «capaz» y «no resistente» en el sentido que la entrada da a esos términos.
 :::
 
 :::rival «Divine Hiddenness», Internet Encyclopedia of Philosophy
 id: R-D35-02
-autor: No identificado en la lectura
+autor: no indicado en la versión en línea consultada
 sitio: Internet Encyclopedia of Philosophy
 fecha: versión en línea (sin fecha visible en la lectura)
 url: https://iep.utm.edu/divine-hiddenness/
-estado: Pendiente de verificación (lectura por resumen de herramienta; una frase literal de la premisa de Schellenberg)
-cita: «not resisting God and (ii) capable of meaningful conscious relationship with God»
+estado: Verificada (pasajes citados)
+cita: «if God exists, then, necessarily, there will be no nonresistant nonbelief. But since nonresistant nonbelief exists, we must conclude that God does not.»
 ---
-**Tesis central.** La entrada presenta el argumento en una forma simple (si Dios existe, no hay no creencia; hay no creencia; luego Dios no existe) y después en la versión de Schellenberg (2007), con premisas más detalladas. Clasifica las respuestas en cuatro grupos: negar que haya no creencia del tipo relevante; negar que la relación exija creencia de existencia; ofrecer razones teístas para la ocultación; y otras respuestas (teodicea escéptica, trascendencia).
+**Tesis central.** La IEP presenta el argumento de Schellenberg como una tesis sobre la no creencia no resistente, en la forma: si Dios existe, necesariamente no hay no creencia no resistente; hay no creencia no resistente; luego Dios no existe. Define al no creyente no resistente como quien (i) no resiste a Dios, (ii) es capaz de una relación consciente y significativa con él y (iii) no cree. Clasifica las respuestas teístas en cuatro grupos: negar que haya no creencia del tipo relevante; negar que la relación exija creer que Dios existe; ofrecer razones teístas para la ocultación; y otras respuestas, como la teodicea escéptica.
 
-**Reconstrucción lógica.** (1) Necesariamente, si Dios existe, quien no resiste a Dios y es capaz de una relación consciente significativa con él está en posición de participar en ella. (2) Solo quien cree que Dios existe está en posición de participar en esa relación. (3) Por tanto, si Dios existe, quien cumple las dos condiciones cree que Dios existe. (4) Hay personas que cumplen las dos condiciones y no creen que Dios existe. (5) Por tanto, Dios no existe.
-
-**Qué tendría que demostrar para que funcione.** Lo que el argumento necesita establecer es (2) en su versión fuerte y (4) en la versión que excluye la creencia en el sentido amplio. La entrada no pretende que estas premisas sean evidentes; las presenta como el núcleo del debate.
-
-**Qué hay de sólido en el argumento.** La formulación es clara y permite ver que la conclusión depende de una premisa sobre la creencia. Esa claridad es lo que hace posible la réplica tomista: si la premisa (2) es falsa en su versión fuerte, el argumento pierde la conclusión sin necesidad de negar nada sobre el amor de Dios. La IEP presenta la premisa sobre el amor como parte de la explicación de Schellenberg, y en su lectura de resumen no la trata como evidente.
+**Lo que tendría que demostrar.** Según la propia IEP, el argumento necesita que la relación con Dios exija creencia de que existe y que haya personas en la situación descrita. La réplica tomista niega que la primera premisa se siga del amor sin una tesis sobre la gracia, y concede la segunda en la forma de pena.
 :::
 
 ## Argumentación principal {#argumentacion}
 
-La réplica del dossier tiene cuatro movimientos. Conviene exponerlos antes de los silogismos, porque cada silogismo corresponde a uno de ellos.
+La réplica del dossier tiene cuatro movimientos. Cada silogismo corresponde a uno de ellos.
 
-**Primer movimiento: formalizar el argumento.** El argumento de Schellenberg, en la forma que el dossier considera más fuerte, se compone de cuatro premisas y una conclusión. Con $D$ = «Dios existe», $A$ = «Dios es perfectamente amoroso», $Cap(x)$ = «x es capaz de relación personal con Dios», $Res(x)$ = «x resiste a Dios libremente», $Ab(x)$ = «Dios está abierto a una relación consciente con x», $Cr(x)$ = «x cree de modo explícito, de dicto, que Dios existe, en todo momento»:
+**Primer movimiento: formalizar el argumento.** Con $D$ = «Dios existe», $A$ = «Dios es perfectamente amoroso», $Cap(S,t)$ = «S es capaz en t de una relación personal con Dios», $Res(S,t)$ = «S resiste a Dios en t», $Ab(S,t)$ = «Dios está abierto en t a una relación consciente con S», $Cr(S,t)$ = «S cree en t que Dios existe», el argumento queda así, siguiendo la formulación (4)–(8) de la SEP:
 
-- P1. $D \rightarrow A$ (teísmo clásico: si Dios existe, es perfectamente amoroso).
-- P2. $A \rightarrow \forall x\,(Cap(x) \rightarrow Ab(x))$ (un amor perfecto está abierto a relación con toda persona capaz).
-- P3. $\forall x\,((Cap(x) \land Ab(x) \land \neg Res(x)) \rightarrow Cr(x))$ (la relación exige creencia explícita en todo momento).
-- P4. $\exists x\,(Cap(x) \land \neg Res(x) \land \neg Cr(x))$ (hay personas capaces, no resistentes, sin creencia explícita).
+- P1. $D \rightarrow A$.
+- P2. $A \rightarrow \forall S\,\forall t\,(Cap(S,t) \rightarrow Ab(S,t))$.
+- P3. $\forall S\,\forall t\,((Cap(S,t) \land Ab(S,t) \land \neg Res(S,t)) \rightarrow Cr(S,t))$.
+- P4. $\exists S\,\exists t\,(Cap(S,t) \land \neg Res(S,t) \land \neg Cr(S,t))$.
 - C. $\neg D$.
 
-La deducción es sencilla. Si se supone $D$, por P1 se tiene $A$; por P2, $\forall x\,(Cap(x) \rightarrow Ab(x))$; por P3, toda persona capaz y no resistente cree de modo explícito que Dios existe. P4 afirma que hay una persona así que no cree. Hay contradicción; luego $\neg D$. El argumento es válido. Su solidez depende de P2, P3 y P4.
+El argumento es válido. Su solidez depende de P2, P3 y P4. Dos observaciones sobre la formalización. La primera: P4 es existencial respecto del tiempo; basta un momento de no creencia no resistente, no una no creencia permanente. La segunda: la premisa de la SEP sobre el poder de relacionarse (2b) es más fuerte que P2 tal como aquí aparece, porque añade que, en cada momento, la persona capaz tiene al alcance la relación, salvo culpa.
 
-**Segundo movimiento: qué se concede.** El dossier concede P1 y P2. P1 es parte del teísmo clásico y del concepto de Dios que el tomismo defiende. P2 es, en lo esencial, la doctrina de que Dios quiere el bien y la unión de toda criatura capaz (*ST* I, q. 20, a. 2). El tomismo no tiene motivo para negarla. Lo que se niega es la forma de P3 y, con ella, la forma de P4 que se necesita para la conclusión.
+**Segundo movimiento: qué se concede.** El dossier concede P1 y la parte de P2 que dice que Dios quiere el bien último de toda criatura capaz, que es la unión con él (*ST* I, q. 20, a. 2 y I, q. 12, a. 1). Concede también la parte de P3 que el tomismo sostiene expresamente: la fe explícita en que Dios existe y remunera es necesaria para todos y en todo tiempo (*ST* II-II, q. 2, a. 8, ad 1). Lo que el tomismo concede es, en la práctica, la necesidad de la creencia, no su garantía.
 
-**Tercer movimiento: qué se niega y por qué.** La premisa vulnerable es P3 en su forma fuerte: la exigencia de creencia explícita de dicto en todo momento. Negarla no supone negar toda creencia relevante, porque la tradición distingue la fe explícita de la implícita (*ST* II-II, q. 2, aa. 5-7) y admite que la pura negación de quien nada ha oído no es pecado (*ST* II-II, q. 10, a. 1). Lo que se niega es que el amor de Dios exija, para cada persona y en cada momento, esa forma específica de creencia.
+**Tercer movimiento: qué se niega y por qué.** La premisa negada es la que une la capacidad con el poder garantizado: que el amor de Dios asegure, en cada persona capaz y en cada momento, el don de la fe. El tomismo ofrece dos razones internas. La primera: el auxilio de la gracia para creer no es debido; se da por misericordia y se niega con justicia, en pena del pecado original (*ST* II-II, q. 2, a. 5, ad 1). La segunda: la infidelidad de quien nada ha oído es pena y no pecado (*ST* II-II, q. 10, a. 1). De ahí resulta que la capacidad de relación de la que habla P2 no es, en el tomismo, una capacidad natural garantizada, sino una capacidad que depende de la gracia. Esa es la lectura reconstruida que sostiene el dossier; Tomás no la formula con estas palabras.
 
-**Cuarto movimiento: qué queda para el adversario.** Si P3 se debilita, el argumento necesita una P4 más fuerte: que existen personas capaces y no resistentes que no tienen ninguna forma de creencia relevante, ni explícita, ni implícita, ni de re, ni de aceptación. Esa premisa es mucho más difícil de establecer que la original, y su verificación desde fuera es problemática (silogismo V y cadena 1).
+**Cuarto movimiento: qué queda para el adversario.** Si el tomismo niega que la capacidad sea garantizada, el adversario debe mostrar que hay personas capaces en el sentido del tomismo, es decir con gracia, que no resisten y no creen. El tomismo no puede negar P4 en la forma que sostiene la pena, porque Tomás admite que quienes nada han oído están sin fe; lo que niega es que esa ausencia sea falta de capacidad garantizada por Dios o culpa de la persona. Por eso P4 se decide en el silogismo V y en la cadena 3.
 
-El dossier añade dos argumentos de apoyo. El primero es de analogía: la premisa P2 se lee como si el amor divino fuera unívoco con el amor humano, y en ese caso se sigue que Dios quiere presencia consciente en cada momento; pero Tomás niega la predicación unívoca de los nombres divinos (*ST* I, q. 13, a. 5), y por tanto la inferencia de P2 a P3 necesita una premisa de univocidad que el tomismo no concede (silogismo VI). El segundo es el dilema de la culpa: la no creencia no resistente es o bien culpable (y entonces no sirve al adversario) o bien pura negación sin culpa (y entonces es pena, no pecado, y la objeción pasa al problema de la distribución de los medios) (silogismo V).
-
-@grupo Silogismos
 ## Silogismos desarrollados {#silogismos}
 
-Los silogismos siguen la numeración del dossier. Cada uno lleva su forma, sus premisas, la fuerza que le asigno y la justificación de cada premisa.
+Los silogismos siguen la numeración del dossier. Cada uno lleva su forma, sus premisas, la fuerza asignada y la justificación de cada premisa.
 
-:::silogismo Silogismo I — El argumento de Schellenberg en su forma más fuerte
-forma: Modus tollens sobre una cadena de implicaciones (cuatro premisas)
-P1: Si Dios existe, entonces Dios es perfectamente amoroso.
-P2: Si Dios es perfectamente amoroso, entonces está abierto a una relación personal consciente con toda persona capaz de ella.
-P3: Si Dios está abierto a esa relación con una persona capaz que no resiste, entonces esa persona cree de modo explícito, de dicto, que Dios existe, en todo momento.
-P4: Hay al menos una persona capaz, no resistente, que no cree de modo explícito que Dios existe.
+:::silogismo Silogismo I — El argumento de Schellenberg en la formulación de la SEP
+forma: Modus tollens sobre una cadena de implicaciones (cuatro premisas, con índice temporal)
+P1: Si Dios existe, entonces es perfectamente amoroso.
+P2: Si Dios es perfectamente amoroso, entonces, para toda persona capaz y todo momento, está abierto a una relación consciente con ella.
+P3: Si una persona capaz, no resistente y con Dios abierto a ella en un momento, entonces cree en ese momento que Dios existe.
+P4: Hay al menos una persona capaz, no resistente, que no cree en algún momento que Dios existe.
 C: Dios no existe.
-fuerza: Válido. La solidez depende de P2 (concedida por el tomismo), de P3 (que el dossier niega en su forma fuerte) y de P4 (cuya verificación es difícil). Si P3 se debilita a «alguna creencia relevante», la conclusión solo se sigue con una P4 más exigente.
+fuerza: Válido. La solidez depende de P2 (en su lectura de garantía, que el tomismo niega), de P3 (cuya necesidad el tomismo concede) y de P4 (cuya capacidad se define en sentido tomista como dependiente de la gracia).
 ---
 #### Justificación de la premisa 1
-El teísmo clásico sostiene que Dios es sumamente bueno (*ST* I, q. 6, sobre la bondad de Dios) y que todo lo que existe depende de él (*ST* I, q. 2, a. 3, sobre las vías de demostración de la existencia de Dios). P1 es aceptable para el teísta; un ateo puede aceptarla como condicional sin asumir la verdad del antecedente, que es lo que se discute.
+El teísmo clásico sostiene que Dios es sumamente bueno (*ST* I, q. 6) y que todo lo que existe depende de él. P1 es aceptable para el teísta. Un ateo puede aceptarla como condicional sin asumir el antecedente, que es lo que se discute.
 
 #### Justificación de la premisa 2
-Tomás define el amor como querer el bien del amado (*ST* I, q. 20, a. 2): Dios ama todo lo que existe porque quiere el bien de cada cosa. El bien del hombre es la bienaventuranza, que consiste en la unión con Dios (*ST* I, q. 12, a. 1, en el sentido de la visión beatífica). Si Dios quiere el bien de toda persona capaz, quiere su unión con él. Es la parte de P2 que el tomismo concede. Lo que P2 añade, y que el tomismo no tiene por qué admitir, es que esa apertura se realice en forma de conciencia explícita y continua. Esa añadidura no sigue de la definición de amor.
+Tomás define el amor como querer el bien del amado (*ST* I, q. 20, a. 2). El bien último de la persona es la visión y la unión con Dios (*ST* I, q. 12, a. 1). Si Dios quiere el bien de toda persona capaz, quiere su unión con él. El tomismo concede esa parte. Lo que el adversario añade es que la apertura se realice como garantía: que Dios haga que la relación esté al alcance de la persona en cada momento. Esa lectura de la SEP (2b) no se sigue de la definición de amor, y el tomismo la niega por la vía de la gracia (*ST* II-II, q. 2, a. 5, ad 1).
 
 #### Justificación de la premisa 3
-Es la premisa central. Schellenberg la defiende porque una relación personal consciente exige creer que el otro existe: no se puede comenzar una relación con alguien sin creer que existe. La exigencia de creencia de existencia tiene apoyo intuitivo. Pero la versión que P3 necesita es más fuerte: creencia explícita, de dicto, y en todo momento. Esa versión no se deriva de la intuición, porque la relación puede sostenerse con otros estados (aceptación, esperanza, creencia de re), según la discusión de Poston y Dougherty (2007) y Jordan (2006). El punto se desarrolla en el silogismo III.
+Es la premisa central para el adversario y la que el tomismo concede en su forma de necesidad. Schellenberg la defiende porque una relación personal consciente exige creer que el otro existe. Tomás exige la fe explícita en que Dios existe y remunera a quien lo busca, para todos y en todo tiempo (*ST* II-II, q. 2, a. 8, ad 1), y añade que no basta por sí sola. La premisa no exige que la creencia esté presente en cada instante de la vida; el texto habla de necesidad en todo tiempo y para todos, sin precisar si se refiere a cada momento de cada vida o a las épocas y a las personas. Ese punto queda abierto en el texto.
 
 #### Justificación de la premisa 4
-Es empírica. Los ejemplos que la literatura cita son agnósticos sinceros, culturas sin concepto de un Dios personal y personas que han perdido la fe sin resistir (Schellenberg 2007, según la IEP). El dossier no niega que haya personas así. La objeción es que no se puede saber, desde fuera, que su no creencia no es resistente (Henry 2001; Lehe 2004). Ese punto se trata en la cadena 1 y en el silogismo V. La P4 que el argumento necesita es la versión fuerte (sin ningún estado cognitivo relevante), no la débil.
+Es empírica y depende de la noción de «capaz». En el sentido de la SEP, la capacidad es la posibilidad de una relación personal, de forma que la persona podría tenerla con solo elegirla. En el tomismo, la relación personal con Dios es una relación de caridad, que depende de la gracia (*ST* II-II, q. 2, a. 5, ad 1, sobre la capacidad de creer sin gracia). Quien no ha recibido la gracia no es capaz en el sentido de P4, y por eso el tomismo puede admitir la ausencia de fe sin admitir una persona capaz no resistente sin creencia. Esa es la reconstrucción del dossier. El caso de quien ha recibido la gracia, no resiste y, sin embargo, no cree no está cubierto por los textos citados: es el punto más débil de la réplica y se examina en el silogismo V, caso (c).
 
 #### Por qué se sigue la conclusión
-Si se acepta P1 a P4, la conclusión se sigue por modus tollens. Supongamos que Dios existe; entonces por P1 es perfectamente amoroso, por P2 está abierto a relación con toda persona capaz, por P3 cada persona capaz y no resistente cree explícitamente; P4 niega que todas lo hagan. La conclusión es, por tanto, la negación del antecedente. La validez es segura; la discusión está en las premisas.
+Si se aceptan P1 a P4, la conclusión se sigue. Supóngase que Dios existe. Entonces es perfectamente amoroso, está abierto a una relación con toda persona capaz, toda persona capaz no resistente cree. P4 afirma que alguna persona capaz y no resistente no cree en algún momento. La conclusión es la negación del antecedente.
 
 #### Objeciones y respuestas
-*Objeción 1: la premisa P3 es un supuesto de la teodicea de la libertad.* Respuesta: no lo es; P3 es una premisa sobre el amor. Pero el dossier sí acepta que la libertad puede ser un motivo para la ocultación (Swinburne, Murray), y esa es una de las vías de respuesta.
+*Objeción 1: P2 sin garantía no dice nada; el teísta vacía el concepto de amor.* Respuesta: el dossier no sostiene que Dios no ame, sino que el amor concebido como querer el bien (*ST* I, q. 20, a. 2) no implica por sí mismo garantizar el don de la fe. Es una tesis sobre el concepto de amor, que el adversario puede discutir.
 
-*Objeción 2: el dossier niega P3 y, con ello, la intuición de que una relación exige conocer a la otra parte.* Respuesta: el dossier concede esa intuición en su forma general (la relación exige alguna forma de asentimiento a la existencia de Dios, *Hb* 11:6, no verificado en el texto griego). Niega la forma explícita y perpetua. Es una concesión parcial, no una negación de la intuición.
+*Objeción 2: si P3 se concede, la fe explícita de Dios se vuelve obligatoria y el adversario gana en P4.* Respuesta: sí, la concesión de P3 desplaza la discusión a P4. Por eso el dossier debe decir qué es ser capaz (silogismo V).
 :::
 
-:::silogismo Silogismo II — El amor como querer el bien y la unión con Dios
+:::silogismo Silogismo II — El amor como querer el bien y la unión final
 forma: Modus ponens (silogismo del amor)
 P1: Amar a alguien es querer su bien.
-P2: El bien último de la persona capaz de Dios es la unión con él.
-P3: Dios ama a toda persona capaz (en el sentido de P1).
-C: Dios quiere la unión con toda persona capaz.
-fuerza: Alta para el teísta clásico. Es válido y las premisas son las del tomismo. Pero concluye solo P2 del argumento de Schellenberg, no P3; por tanto no basta para el adversario.
+P2: El bien último de la persona capaz es la unión con Dios, que consiste en la visión de su esencia (*ST* I, q. 12, a. 1).
+P3: Dios ama a toda criatura que existe, es decir, quiere el bien de cada una (*ST* I, q. 20, a. 2).
+C: Dios quiere la unión final con toda persona capaz.
+fuerza: Alta para el teísta clásico. Válido. Concluye la unión final, no la relación consciente en esta vida. No concluye la premisa de garantía de P2 en la SEP (2b).
 ---
 #### Justificación de la premisa 1
-Definición tomista (*ST* I, q. 20, a. 2): amar es querer el bien para alguien. La definición se distingue del sentimiento o de la sola aprobación, y es la base de la teología del amor en Tomás.
+Definición tomista (*ST* I, q. 20, a. 2): amar es querer el bien para alguien. Se distingue del sentimiento y de la mera aprobación.
 
 #### Justificación de la premisa 2
-La bienaventuranza es el fin último del hombre y consiste en la visión y la unión con Dios (*ST* I, q. 12, a. 1, en la conclusión que afirma que los bienaventurados ven la esencia de Dios). Un bien que se alcanza en la vida presente de modo imperfecto es el comienzo de ese mismo bien, no uno distinto.
+La bienaventuranza es el fin último y consiste en ver la esencia divina (*ST* I, q. 12, a. 1, conclusión). Es un fin, no un medio: el texto no dice qué forma toma la relación con Dios en la vida presente.
 
 #### Justificación de la premisa 3
-Por P1, si Dios ama a alguien, quiere su bien; y por la tradición, Dios ama a toda criatura en la medida en que existe (*ST* I, q. 20, a. 2: «God loves all existing things»). La premisa se sigue de la concepción tomista del amor y no es una premisa adicional.
+Tomás afirma que Dios ama todo lo que existe y quiere el bien de cada cosa (*ST* I, q. 20, a. 2). Los títulos de los aa. 3-4 indican que plantea la desigualdad del amor divino, cuestión que el dossier no desarrolla.
 
 #### Por qué se sigue la conclusión
-Por P1 y P3, Dios quiere el bien de cada persona; por P2, ese bien es la unión con Dios; luego quiere la unión con cada persona. Es un silogismo válido en su forma y no requiere premisas extrañas.
+Por P1 y P3, Dios quiere el bien de cada persona; por P2, ese bien es la unión final con él. La conclusión es válida y no requiere premisas extrañas.
 
 #### Objeciones y respuestas
-*Objeción: si Dios quiere la unión con cada persona, debería garantizar la creencia que la hace posible.* Respuesta: el silogismo no dice nada sobre garantizar creencias. Quiere el bien; la forma en que ese bien se realiza en la vida presente es materia de la providencia y no se deriva de la definición de amor. Esto es lo que el silogismo III intenta mostrar.
+*Objeción: si Dios quiere la unión con cada persona, debe garantizar la creencia que la hace posible.* Respuesta: el silogismo no dice nada sobre garantizar medios. Quiere el bien final; la forma en que ese bien se alcanza en la vida presente es materia de la providencia, y el texto de la *Summa* distingue entre el fin, que es visión, y los medios de la fe (*ST* II-II, q. 2, a. 5, ad 1). La conclusión es, por tanto, un enunciado sobre el fin, no sobre la vida presente.
 :::
 
-:::silogismo Silogismo III — Del querer la unión a la creencia explícita en todo momento
-forma: Modus tollens (sobre la exigencia de explicitud)
-P1: Si la unión con Dios exigiera creencia explícita, de dicto, en todo momento, entonces la fe implícita no bastaría para la salvación de quien nunca oyó del misterio de Cristo.
-P2: La tradición tomista admite que la fe implícita basta para quien no conoce el misterio de Cristo (*ST* II-II, q. 2, a. 7, ad 3, en la lectura consultada).
-C: La unión con Dios no exige creencia explícita, de dicto, en todo momento.
-fuerza: Media-alta. Válido. P2 depende de la interpretación de la fe implícita: si fe implícita en la providencia presupone que Dios existe, la conclusión niega solo la forma explícita, que es precisamente la que la tesis del dossier pretende negar.
+:::silogismo Silogismo III — De la explicitud del misterio de Cristo a la explicitud de la existencia de Dios
+forma: Modus tollens sobre la explicitud del misterio de Cristo; la conclusión no se transfiere a la existencia de Dios
+P1: Si la explicitud del misterio de Cristo fuera necesaria en todo tiempo y para todos, quien nunca oyó de ese misterio no podría salvarse por fe implícita.
+P2: Algunos que no recibieron revelación se salvaron mediante fe implícita en la providencia divina (*ST* II-II, q. 2, a. 7, ad 3).
+C: La explicitud del misterio de Cristo no es necesaria en todo tiempo y para todos.
+fuerza: Válido. Media-alta para su conclusión limitada; nula para la explicitud de la existencia de Dios, que el mismo texto exige en todo tiempo y para todos (*ST* II-II, q. 2, a. 8, ad 1).
 ---
 #### Justificación de la premisa 1
-La premisa describe lo que sigue de la hipótesis: si la relación con Dios exigiera creencia explícita y en todo momento, la fe implícita sería insuficiente. Es un condicional sin problema lógico; el problema es si es verdadero el antecedente.
+Es un condicional. Si la explicitud fuera exigida a todos en todo tiempo, la fe implícita no bastaría para quien nunca oyó. Esto es lo que el texto niega en el a. 7.
 
 #### Justificación de la premisa 2
-Tomás distingue la fe explícita, que es necesaria para quienes han recibido la revelación (*ST* II-II, q. 2, a. 6), de la fe implícita, que basta para quienes no la han recibido y que consiste en creer en la providencia divina (*ST* II-II, q. 2, a. 7, ad 3). Su texto trata de los gentiles, no de los agnósticos modernos; la extensión a estos es una inferencia, no una cita. El dossier sostiene que la inferencia es razonable, pero señala que el paso requiere cotejo con el latín y con la literatura tomista especializada, que no se ha consultado.
+El a. 7, ad 3, afirma que algunos que no recibieron revelación se salvaron sin fe explícita en el Mediador, con fe implícita «en la providencia divina», y que creían que Dios es liberador de los hombres según modos que le plazcan. La premisa describe lo que el texto dice; no extiende a los agnósticos modernos, cuya situación es otra.
 
 #### Por qué se sigue la conclusión
-Si la unión exigiera la forma explícita en todo momento, P1 implicaría que la fe implícita no basta. P2 dice que basta. Luego la forma explícita en todo momento no es necesaria. Es una inferencia por modus tollens. El resultado es la tesis del dossier: la premisa P3 en su forma fuerte no se sigue del amor, y el tomismo tiene una fuente propia para negarla.
+Si la explicitud del misterio de Cristo se exigiera en todo tiempo a todos, la fe implícita no bastaría; pero el texto dice que basta para algunos. Luego no se exige en todo tiempo a todos.
 
 #### Objeciones y respuestas
-*Objeción 1: la fe implícita en la providencia presupone que Dios existe y que gobierna el mundo; luego sigue siendo creencia de existencia, y el adversario gana P3 en su forma débil.* Respuesta: es verdad, y el dossier lo concede. El silogismo solo niega la forma explícita y perpetua. Si el adversario logra probar la forma débil, la conclusión del silogismo sigue en pie, pero entonces P4 debe ser más exigente (cadena 1).
+*Objeción 1: la fe implícita en la providencia presupone que Dios existe y gobierna; el adversario gana la existencia.* Respuesta: es correcto, y el dossier lo concede. Lo que el silogismo prueba es la explicitud del misterio de Cristo, no la de la existencia. Para la existencia, el a. 8, ad 1 exige la fe explícita en todo tiempo y para todos. El silogismo III, por tanto, no sostiene la tesis que se pretendía, y el dossier lo reconoce.
 
-*Objeción 2: Tomás habla de los gentiles, cuya situación no es la de las personas que hoy conocen la fe y la rechazan.* Respuesta: la distinción tomista entre quien nunca oyó y quien rechaza (silogismo V) es la que el dossier utiliza. Quien ha oído y rechaza no entra en el caso de la fe implícita: su no creencia puede ser resistente. Esta distinción es la que hace que la objeción no se aplique a todas las personas.
+*Objeción 2: el a. 7 ad 3 y el a. 8 ad 1 son incompatibles.* Respuesta: el texto no lo resuelve de forma explícita. Uno exige la explicitud de la existencia para todos; otro dice que los que no recibieron revelación tuvieron fe implícita en la providencia. La compatibilidad depende de cómo se entienda la creencia en la existencia de Dios que la providencia supone, y es un punto abierto que la bibliografía tomista especializada debe resolver.
 :::
 
+@grupo Silogismos
 ## Silogismos IV a VI {#silogismos-2}
 
-:::silogismo Silogismo IV — La concesión: quien se acerca a Dios cree que Dios es
+:::silogismo Silogismo IV — La concesión: quien se acerca a Dios cree que Dios existe y remunera
 forma: Modus ponens
-P1: Quien se acerca a Dios para entrar en relación con él debe creer que Dios existe (Hb 11:6, no cotejado en griego).
+P1: Quien se acerca a Dios para entrar en relación con él debe creer que Dios existe y que remunera a quienes lo buscan (Hb 11:6).
 P2: La relación personal con Dios que describe Schellenberg es un acercamiento a Dios en ese sentido.
-C: La relación personal con Dios exige alguna creencia de que Dios existe.
-fuerza: Alta para P1 en su sentido general; P2 es una identificación razonable. El silogismo es válido. Su importancia es que concede a Schellenberg la parte débil de P3: alguna creencia es necesaria. No concede la forma explícita y perpetua.
+C: La relación personal con Dios exige creer que Dios existe y que remunera a quienes lo buscan.
+fuerza: Alta para P1, que el tomismo sostiene en forma explícita (*ST* II-II, q. 2, a. 8, ad 1). P2 es una identificación razonable, no demostrada. El silogismo es válido. Concede a Schellenberg la premisa de creencia en su forma de necesidad, no solo una creencia mínima. Lo que no concede es la garantía (silogismo I, P2).
 ---
 #### Justificación de la premisa 1
-La lectura habitual de Hb 11:6 asocia el acercamiento a Dios con la fe de que existe y de que recompensa a quienes lo buscan. El texto no ha sido cotejado en esta investigación (véase F-D35-16 en `fuentes.json`); la premisa se formula en el sentido general de la lectura tradicional. La tradición tomista la recoge (la fe como fundamento de la vida sobrenatural); el lugar exacto en la Summa (II-II, q. 2–4) no se leyó y debe cotejarse.
+La cita de Hb 11:6 en latín consta en la *Summa* en dos lugares: como argumento contrario (II-II, q. 2, a. 5) y como objeción en el a. 8, que sostiene que puede creerse eso sin creer en la Trinidad. La respuesta del a. 8, ad 1, dice que creer explícitamente esas dos cosas fue necesario en todo tiempo y para todos, aunque no bastó. El texto griego de Hebreos no se ha cotejado, y la premisa descansa en la lectura latina de la *Summa*.
 
 #### Justificación de la premisa 2
-La relación que Schellenberg describe es personal y consciente. La tradición la identifica con la caridad o amistad con Dios, que es un acercamiento a Dios. La identificación no es evidente y podría discutirse (un adversario puede pensar que la caridad no exige ningún asentimiento de existencia en el sentido de la fe). El dossier la acepta como razonable, sin que esté demostrada.
+La relación que describe la SEP es personal y consciente. El tomismo la identifica con la caridad o amistad con Dios, que es un acercamiento a Dios. La identificación no es evidente: un adversario puede sostener que la caridad no exige asentimiento de existencia en el sentido de la fe. El dossier la acepta como razonable.
 
 #### Por qué se sigue la conclusión
-Si quien se acerca a Dios debe creer que Dios existe, y la relación personal es un acercamiento, la relación exige alguna creencia de existencia. Es un modus ponens sin dificultad lógica. Lo que el silogismo no dice es con qué grado de explicitud, ni en qué momentos.
+Si quien se acerca a Dios debe creer que Dios existe y remunera, y la relación personal es un acercamiento, la relación exige esa creencia. Es modus ponens sin dificultad lógica. Lo que el silogismo no dice es si esa creencia debe estar presente en cada momento de la vida; ese punto se trata en el silogismo I (índice temporal) y en el V.
 
 #### Objeciones y respuestas
-*Objeción 1: si se admite que la relación exige creencia, el tomismo queda atrapado en la conclusión de Schellenberg.* Respuesta: no; la conclusión de Schellenberg exige que faltan todas las formas de creencia relevantes en algunas personas capaces y no resistentes (P4 fuerte). La concesión de este silogismo no prueba que falten. Lo que hace es desplazar la discusión a P4.
+*Objeción 1: si se admite que la relación exige creencia, el tomismo queda atrapado en la conclusión de Schellenberg.* Respuesta: no. La conclusión exige además que falte esa creencia en alguna persona capaz y no resistente (P4). La concesión de este silogismo no prueba que falte; desplaza la discusión a la capacidad, que es el punto que el dossier niega.
 
-*Objeción 2: la creencia que exige la relación no puede ser implícita, porque la implícita sigue siendo creencia de que Dios existe.* Respuesta: el dossier concede que la fe implícita es creencia de existencia en un sentido mínimo. Lo que niega es la exigencia de conciencia explícita, de dicto, en todo momento. Si el adversario quiere la versión fuerte, debe probarla por separado (silogismo III).
+*Objeción 2: la fe implícita sigue siendo creencia de existencia y el adversario gana la forma débil.* Respuesta: el texto del a. 8, ad 1 exige la explicitud, no solo la implicitud. Por tanto, la concesión es mayor de lo que a menudo se supone, y el dossier no la reduce a la fe implícita.
 :::
 
-:::silogismo Silogismo V — El dilema de la culpa: la no creencia resistente y la no creencia sin culpa
-forma: Dilema (dos cuernos, destructivo en la conclusión de la objeción)
-P1: Toda no creencia de una persona capaz es o bien resistente, o bien no resistente.
-P2: Si es resistente, la no creencia no es una prueba contra el amor de Dios, sino contra la conducta de la persona (no cuenta como caso de P4).
-P3: Si es no resistente, es pura negación de quien nada ha oído (pena y no pecado, *ST* II-II, q. 10, a. 1); y que sea una prueba contra el amor de Dios exige P3 fuerte: que Dios debe impedirla en todo momento.
-C: La no creencia no resistente solo prueba contra el amor de Dios si se añade P3 fuerte, que es precisamente la premisa que el dossier niega.
-fuerza: Media. Válido. P1 es una distinción exhaustiva por definición. P2 depende de que el concepto de resistencia de Schellenberg sea el correcto; P3 es el punto donde el argumento se decide.
+:::silogismo Silogismo V — Análisis por casos de la no creencia: no es un dilema
+forma: Análisis por casos (tres casos, no dos)
+P1: Toda no creencia de una persona capaz es (a) resistente, o (b) no resistente y sin haber oído la fe, o (c) no resistente y habiendo oído la fe.
+P2: En el caso (a), la no creencia es rechazo o desprecio de la fe, que es pecado (*ST* II-II, q. 10, a. 1). Quien así no cree no es ejemplo de P4, porque resiste.
+P3: En el caso (b), la no creencia es pura negación, que no es pecado sino pena que procede del pecado original (*ST* II-II, q. 10, a. 1); el auxilio de la fe no se da, en esa situación, por justicia (*ST* II-II, q. 2, a. 5, ad 1). Este caso sí es ejemplo de P4, pero su capacidad depende de la gracia.
+P4: En el caso (c), los textos citados no determinan si la no creencia es rechazo; el tomismo no puede clasificarla sin una tesis adicional.
+C: La objeción de Schellenberg queda neutralizada por premisas internas en (a) y (b). En (c) queda abierta.
+fuerza: Media. El argumento es válido como análisis por casos. El dilema de la versión previa del dossier era falso: omitía (c). Los casos (a) y (b) se resuelven con premisas de la doctrina; (c) no.
 ---
 #### Justificación de la premisa 1
-La distinción es exhaustiva por construcción: la resistencia es un rechazo libre que cierra la relación, y la no resistencia es su ausencia. Schellenberg incluye en la resistencia también las omisiones. La distinción es sólida como clasificación; lo que queda en discusión es si puede aplicarse con certeza a un caso concreto (véase la cadena 3).
+La clasificación procede de la distinción de Tomás entre la infidelidad que rechaza o desprecia la fe, que es pecado, y la infidelidad por pura negación en quien nada ha oído. No es exhaustiva por sí misma: quien ha oído y no cree sinceramente no encaja en ninguna de las dos. Por eso se añade (c).
 
 #### Justificación de la premisa 2
-Si la no creencia es resistente, la persona no está en el caso de P4 y no cuenta contra el amor de Dios. Esto es lo que la doctrina de la culpa reconoce (*Gaudium et spes* 19, en el fragmento consultado: quienes no siguen el dictamen de su conciencia no están libres de culpa). Es un argumento interno y externo a la vez, porque la distinción entre resistencia y no resistencia es de la propia objeción.
+Tomás dice que la infidelidad que repugna al oír la fe o la desprecia tiene razón de pecado (*ST* II-II, q. 10, a. 1, respondeo). Quien resiste no está en el caso de P4. Esto es consistente con la definición de resistencia (no creencia que cierra la relación libremente).
 
 #### Justificación de la premisa 3
-Es el cuerno más delicado. Tomás afirma que la infidelidad de quien nada ha oído tiene razón de pena, no de pecado. Pero esa pena procede del pecado original, que es una premisa de teología, no de filosofía del teísmo. Desde fuera (argumento externo), la objeción puede responder que una pena sin culpa personal es precisamente lo que resulta incompatible con un amor perfecto, y la respuesta tomista se mueve dentro de una doctrina que el adversario no comparte. Por eso el dossier no usa esta premisa como prueba externa: la usa para mostrar que la objeción, para concluir, necesita P3 fuerte.
+Tomás dice que la pura negación en quienes nada han oído de la fe no tiene razón de pecado, sino de pena, y que esa ignorancia procede del pecado del primer padre (*ST* II-II, q. 10, a. 1). La premisa de que la pena sin culpa personal es incompatible con el amor es externa al tomismo y la sostiene el adversario, no el dossier. Por eso el caso (b) se resuelve solo con premisas internas.
+
+#### Justificación de la premisa 4
+Tomás no trata expresamente el caso de quien ha oído, es sincero y no cree. El a. 6 de la misma cuestión habla de la obligación de creer más explícitamente de quienes tienen la tarea de enseñar, y el a. 5 de los artículos que se hacen claros como parte de la doctrina de la fe. Ninguno clasifica la no creencia sincera de quien ha oído. Es un vacío del texto, y el dossier lo declara abierto.
 
 #### Por qué se sigue la conclusión
-La objeción de Schellenberg presupone P4, que es no resistente y no creyente. Si la no creencia es resistente, P4 no se verifica con ese caso. Si es no resistente, la objeción solo se sigue si, además, el amor de Dios exige impedir esa ausencia en todo momento. Esa exigencia es P3 fuerte. Luego la conclusión depende de P3 fuerte.
+La objeción de Schellenberg necesita P4 con una persona de caso (b) y, para ser una prueba contra el amor, que la pena sea incompatible con el amor. En el caso (a) no hay P4. En el caso (c) la objeción es fuerte, porque la premisa de que la no creencia es resistente no se sigue de los textos. Así, la objeción queda neutralizada en (a), con premisas internas en (b), y abierta en (c).
 
 #### Objeciones y respuestas
-*Objeción 1: la pena sin culpa es ya una señal de que Dios no es amoroso; el argumento interno no sirve al adversario externo.* Respuesta: es un argumento que el adversario puede usar, y el dossier lo reconoce como el punto donde la réplica interna pierde fuerza externa. Por eso el dossier no lo presenta como concluyente.
+*Objeción 1: la pena sin culpa ya es señal de que Dios no es amoroso; el argumento interno no sirve al adversario externo.* Respuesta: el dossier lo reconoce. El argumento que la pena se explica por el pecado original es interno; desde fuera, el tomismo no ofrece una respuesta concluyente.
 
-*Objeción 2: la no creencia sin culpa de quien nada ha oído no es un caso de P4 fuerte, porque esa persona podría tener alguna creencia implícita.* Respuesta: correcto. Es parte del argumento de la fe implícita (silogismo III). La cuestión queda abierta, porque no hay forma de saber desde fuera si existe esa creencia implícita en cada caso.
+*Objeción 2: quien ha oído y no cree es también de caso (b), porque no tuvo oportunidad.* Respuesta: no. El texto de q. 10, a. 1 distingue expresamente a quienes «nada han oído» de quienes oyen y rechazan o desprecian. Quien ha oído no entra en (b) por definición.
 :::
 
-:::silogismo Silogismo VI — La analogía del amor: la forma temporal no pertenece al concepto de amor
-forma: Modus tollens (sobre la univocidad)
-P1: Si la predicación de «amor» en Dios fuera unívoca con la predicación humana, entonces el amor divino exigiría la forma humana de presencia consciente y explícita en cada momento.
-P2: La predicación de los nombres divinos no es unívoca con la de las criaturas (*ST* I, q. 13, a. 5).
-C: El concepto de amor divino no exige por sí mismo la forma humana de presencia consciente en cada momento; la inferencia de P2 a P3 fuerte necesita una premisa de univocidad.
-fuerza: Media. El argumento es válido. Su peso depende de si la analogía puede bloquear la inferencia, o si el adversario puede reformular la premisa sobre el amor en términos analógicos sin perder la forma de presencia consciente.
+:::silogismo Silogismo VI — La analogía y la relación en Dios
+forma: Modus tollens sobre la univocidad y la realidad de la relación
+P1: Si «amor» y «relación» se predicaran de Dios unívocamente, y la relación de Dios con la criatura fuera real en Dios, el amor divino exigiría la forma humana de presencia consciente y recíproca en cada momento.
+P2: La predicación de los nombres divinos no es unívoca con la de las criaturas (*ST* I, q. 13, a. 5), y las relaciones que se predican de Dios respecto de las criaturas no son reales en Dios, sino en la criatura (*ST* I, q. 13, a. 7).
+C: El concepto de amor divino no exige por sí mismo la forma humana de presencia consciente y recíproca en cada momento. La inferencia de P2 a P3 necesita una premisa de univocidad o de realidad de la relación en Dios.
+fuerza: Media. El argumento es válido. Su peso depende de si la analogía bloquea la inferencia o si el adversario reformula la premisa sobre el amor en términos analógicos sin perder la presencia consciente.
 ---
 #### Justificación de la premisa 1
-Es una tesis condicional: si el concepto de amor se aplicara a Dios exactamente como se aplica al hombre, entonces el modo de amar humano (conciencia, presencia, reciprocidad sincrónica) pasaría a Dios. La condicional es correcta; su antecedente es lo que se discute.
+Es condicional: si el concepto de amor se aplicara a Dios exactamente como al hombre, el modo humano de amar (conciencia, presencia, reciprocidad sincrónica) pasaría a Dios. La condicional es correcta; su antecedente es lo que se discute.
 
 #### Justificación de la premisa 2
-La afirmación es de Tomás: algunos nombres se dicen de Dios y de las criaturas analógicamente, y la predicación unívoca es imposible (*ST* I, q. 13, a. 5, respondeo). El texto se leyó en la traducción consultada; el resto de la cuestión no.
+Tomás dice que la predicación unívoca es imposible entre Dios y la criatura y que algunos nombres se dicen de ambos por analogía (*ST* I, q. 13, a. 5). En *ST* I, q. 13, a. 7, dice que la relación por la que algo se dice de Dios respecto de las criaturas no es real en Dios, sino en la criatura (texto latino cotejado).
 
 #### Por qué se sigue la conclusión
-Si la predicación fuera unívoca, P1 valdría y el modo humano se seguiría para Dios; como no es unívoca, el modo humano no se sigue por el solo concepto de amor. La conclusión es que el paso de P2 a P3 fuerte no está garantizado por el concepto de amor.
+Si la predicación fuera unívoca y la relación fuera real en Dios, el modo humano se seguiría para Dios. Como no es unívoca, y la relación no es real en Dios, el modo humano no se sigue del solo concepto de amor. La conclusión no dice que Dios no ame: dice que el paso de P2 a P3 no está garantizado por el concepto de amor.
 
 #### Objeciones y respuestas
-*Objeción 1: la analogía es un recurso para no decir nada; si Dios ama, debe querer la relación consciente, porque la relación consciente es lo que el amor quiere para el amado.* Respuesta: el dossier no niega que el amor quiera la relación consciente con el amado en un sentido proporcional; lo que niega es que la forma temporal y explícita en cada momento sea un rasgo del concepto de amor. Tomás distingue entre la perfección significada (que se atribuye a Dios) y el modo de significar, que pertenece a la criatura (*ST* I, q. 13, a. 3, no leído en esta investigación). Si esa distinción se sostiene, la forma temporal es modo y no perfección. Esa es la línea de defensa, y su coste es que hay que probar que la presencia explícita en todo momento es modo y no perfección. El adversario dirá que es una afirmación ad hoc; el dossier concede que la carga de la prueba queda en el teísta.
+*Objeción 1: la analogía es un recurso para no decir nada; si Dios ama, quiere la relación consciente, porque es lo que el amor quiere para el amado.* Respuesta: el dossier no niega que el amor quiera la relación con el amado en sentido proporcional. Lo que niega es que la forma temporal y explícita en cada momento sea rasgo del concepto de amor. La distinción entre perfección significada y modo de significar, que el dossier atribuye al tomismo, da esa línea de defensa. Su coste es que hay que probar que la presencia explícita en cada momento es modo y no perfección.
 
-*Objeción 2: la distinción entre perfección y modo es demasiado cómoda; cualquier rasgo del amor humano podría reclasificarse como modo.* Respuesta: correcto, y el dossier no pretende que la clasificación sea automática. Lo que sí sostiene es que la presencia explícita en todo momento no es un atributo que el concepto de amor exija en su definición (querer el bien), y que el adversario tiene que mostrar que sí lo es. Este punto queda abierto en el sentido de que no hay criterio independiente que zanje la disputa entre modo y perfección.
+*Objeción 2: si la relación no es real en Dios, el amor divino se vacía; Dios no se relaciona con nadie.* Respuesta: el amor es, en Tomás, querer el bien (*ST* I, q. 20, a. 2), que es real como acto de la voluntad divina. La relación real está en la criatura. Es una respuesta coherente, pero el adversario la considerará insuficiente. Se trata en la cadena 4.
 :::
 
 ## La mejor versión de la posición contraria {#contraria}
 
-La objeción debe presentarse en su forma más fuerte, no como caricatura. Schellenberg no sostiene que Dios no existe porque haya mucha no creencia en el mundo; sostiene que un Dios perfectamente amoroso, si existiera, no permitiría que personas capaces y no resistentes queden sin creencia de su existencia, porque quien ama quiere la relación y la hace posible. La conclusión es que la no creencia, en la medida en que es no resistente, prueba que no hay tal Dios.
+La objeción debe presentarse en su forma más fuerte. Schellenberg no sostiene que Dios no existe porque haya mucha no creencia; sostiene que un Dios perfectamente amoroso, si existiera, no permitiría que personas capaces y no resistentes queden sin creencia de su existencia, porque quien ama quiere la relación y la hace posible.
 
-La versión más fuerte de esta objeción tiene cuatro componentes:
+La versión más fuerte de esta objeción tiene cuatro componentes.
 
-1. **Amor como búsqueda de relación.** El amor perfecto busca la relación por sí misma y no se contenta con la aceptación o la esperanza. Esta es la intuición central y la que el dossier concede en su forma general (P2).
+1. **Amor como búsqueda de relación.** El amor perfecto busca la relación y no se contenta con la aceptación o la esperanza. Es la intuición central, que el dossier concede en su forma general.
 
-2. **La relación exige creencia de existencia.** No se puede empezar una relación personal con alguien sin creer que existe. Esta es la tesis de la que depende P3. Su versión fuerte, la de creencia de dicto plena, es la que defienden Schellenberg (2007a) y, en parte, Drange (1998, con variantes contra el cristianismo evangélico).
+2. **La relación exige creencia de existencia, y Dios la garantiza.** Según la bibliografía de Kraay (2013), Schellenberg sostiene que un Dios amoroso garantizaría a todos los no resistentes la creencia de que Dios existe, precisamente para hacer posible la relación. Contra esta tesis, Poston y Dougherty (2007), Jordan (2006), Aijaz y Weidler (2007) y Cullison (2010) proponen otros estados, y Cordry (2009) sostiene que aun aceptando la tesis de Poston y Dougherty la objeción no queda neutralizada. El tomismo no puede adoptar la línea de Cullison, porque Tomás exige la fe explícita en la existencia (*ST* II-II, q. 2, a. 8, ad 1). Su respuesta es otra: la exigencia es real, la garantía no es debida.
 
-3. **Los bienes que justificarían la ocultación pueden obtenerse sin ella.** Este es el argumento más difícil de contestar: la libertad moral, la investigación autónoma y la cooperación en la búsqueda de la verdad (los bienes que Swinburne 1998 y 2004 y Garcia 2002 invocan) se darían también en un mundo donde la existencia de Dios fuera evidente, o donde las personas tuvieran creencia explícita sin que su libertad quedase coaccionada. La ocultación sería, por tanto, gratuita.
+3. **Los bienes que justificarían la ocultación pueden obtenerse sin ella.** La libertad moral, la búsqueda autónoma y la cooperación con la verdad se darían también en un mundo donde la presencia de Dios fuera más clara. La ocultación sería, por tanto, gratuita. Es la tesis que Schellenberg rechaza para las teodiceas (según la reseña de Leidenhag sobre su libro de 2015, Schellenberg pide que la discusión se mantenga en la evidencia y no en la teología).
 
-4. **La distribución de la creencia no se explica por la resistencia.** Maitzen (2006) sostiene que el teísmo se distribuye de modo desigual según la cultura en que nace la persona, de un modo que no se explica por la resistencia individual. Su argumento es de demografía, no de no creencia aislada, y no lo he leído directamente.
+4. **La distribución no se explica por la culpa.** Maitzen (2006) sostiene, en el resumen de su artículo, que «the demographics of theism confound any explanation of why non-belief is always blameworthy or of why God allows blameless non-belief». Es un argumento de demografía, no de no creencia aislada, y es el más difícil de contestar para el tomismo.
 
-La versión rival más fuerte no depende de tesis sobre la teodicea ni del problema del mal: se apoya en la intuición del amor y en la gratuidad de la ocultación. Por eso la réplica del dossier debe responder a (3) y (4) además de a (2).
-
-Hay un caso que el adversario puede usar contra el propio tomismo: la premisa de que quien nada ha oído tiene una infidelidad de pena y no de pecado (*ST* II-II, q. 10, a. 1) reconoce expresamente la existencia de no creencia no culpable. El adversario dirá que la Iglesia y Tomás admiten el hecho que el argumento necesita, y que la discusión se reduce a si ese hecho es compatible con un amor perfecto. La réplica del dossier es que sí es compatible, a condición de que el amor no exija creencia explícita en todo momento; la carga de la prueba queda en quien afirme lo contrario.
+La réplica del dossier debe responder a (2), (3) y (4). La versión rival más fuerte no depende de la teodicea del mal: se apoya en la intuición del amor y en la gratuidad de la ocultación.
 
 ## Refutación ordenada {#refutacion}
 
-La refutación del dossier avanza en seis pasos. Cada paso indica qué premisa se concede, cuál se niega y qué coste tiene la negación.
+La refutación avanza en seis pasos. Cada paso indica qué premisa se concede, cuál se niega y qué coste tiene.
 
-**Paso 1. Concesión de P1 y P2 en su forma general.** Se acepta que Dios, si existe, es perfectamente amoroso y que quiere la unión con toda persona capaz (*ST* I, q. 20, a. 2). No se niega nada de la intuición del amor. El coste de esta concesión es que el tomismo no puede refugiarse en una concepción de Dios que no quiera nada para las criaturas: debe mostrar que sus razones para la ocultación respetan ese querer.
+**Paso 1. Concesión de P1 y de la parte de P2 que dice que Dios quiere la unión final.** Se acepta que Dios, si existe, es perfectamente amoroso y quiere la bienaventuranza de toda criatura capaz (*ST* I, q. 20, a. 2; I, q. 12, a. 1). Coste: el tomismo no puede refugiarse en un Dios que no quiera nada para la criatura.
 
-**Paso 2. Negación de P3 en su forma fuerte.** La inferencia de P2 a P3 fuerte no está garantizada por el concepto de amor (silogismos II y III). Se niega que la unión exija creencia explícita de dicto en todo momento. Coste: hay que aceptar que la fe implícita (*ST* II-II, q. 2, a. 7 ad 3) es una vía legítima para quienes no han oído, y que esa vía no admite una verificación completa desde fuera. Coste adicional: la bibliografía de OBO consultada no presenta la distinción tomista entre fe explícita e implícita como tal; su aplicación a Schellenberg es una propuesta del dossier, y el adversario puede tacharla de ad hoc si no se muestra que responde a una distinción independiente en la teoría de la creencia.
+**Paso 2. Concesión de la necesidad de la fe explícita y de la pena de la pura negación.** Se concede que la fe explícita en que Dios existe y remunera es necesaria para todos y en todo tiempo (*ST* II-II, q. 2, a. 8, ad 1), y que la pura negación de quien nada ha oído es pena y no pecado (*ST* II-II, q. 10, a. 1). Coste: el tomismo pierde la posibilidad de decir que la creencia no es necesaria; no la pierde de decir que no es garantizada.
 
-**Paso 3. Concesión de alguna creencia mínima.** Se concede que la relación exige alguna creencia de existencia (silogismo IV, por Hb 11:6). Coste: el tomismo pierde la posibilidad de decir que la relación no requiere ninguna creencia. Lo que gana es la capacidad de decir que la exigencia no es explícita y perpetua.
+**Paso 3. Negación de la garantía.** Se niega que la unión final, o la capacidad de alcanzarla en esta vida, se siga del concepto de amor como garantía de la creencia en cada momento (silogismos II y III). El fundamento interno es que el auxilio de la gracia para creer no es debido (*ST* II-II, q. 2, a. 5, ad 1). Coste: hay que aceptar que el don de la fe depende de una misericordia que Dios no debe a todos, y que la razón de la falta de don es teológica (pecado original).
 
-**Paso 4. Analogía.** La predicación analógica de «amor» bloquea la inferencia de la univocidad (silogismo VI). Coste: la distinción entre perfección y modo es la pieza que sostiene la respuesta, y el adversario puede tacharla de ad hoc. El dossier concede que la carga de la prueba queda en el teísta.
+**Paso 4. Analogía y realidad de la relación.** La predicación analógica de «amor» bloquea la univocidad (silogismo VI), y la relación que se predica de Dios no es real en Dios (*ST* I, q. 13, a. 7). Coste: la distinción entre perfección y modo es la pieza que sostiene la respuesta, y el adversario puede tacharla de ad hoc.
 
-**Paso 5. Culpa y pena.** La no creencia resistente no prueba nada contra el amor de Dios (silogismo V, cuerno 1). La no creencia no resistente es pena y no pecado (silogismo V, cuerno 2), pero solo prueba contra el amor de Dios si se añade P3 fuerte. Coste: la pena sin culpa personal es una dificultad que el tomismo resuelve desde la doctrina del pecado original, que el adversario no comparte. El dossier no lo presenta como argumento externo concluyente.
+**Paso 5. Culpa y pena.** La no creencia resistente no prueba nada contra el amor de Dios (silogismo V, caso a). La pura negación de quien nada ha oído se resuelve con la doctrina de la pena (caso b). El caso de quien ha oído, es sincero y no cree (caso c) queda abierto. Coste: la pena sin culpa personal es una dificultad que el tomismo resuelve con el pecado original, que el adversario no comparte.
 
-**Paso 6. Distribución y gratuidad.** Las objeciones (3) y (4) de la sección anterior no se resuelven con las herramientas del silogismo V ni con la distinción de modo y perfección. La respuesta del dossier es que la ocultación puede tener razones que no pueden enumerarse caso por caso, y que la falta de una razón concreta para cada caso no prueba la falta de razón. Coste: es una respuesta de la teodicea escéptica, y el adversario la rechazará como evasiva (cadena 2). El dossier reconoce que no la resuelve del todo.
+**Paso 6. Distribución.** La objeción de Maitzen no se resuelve con la teodicea de la pena. La respuesta tomista es que el auxilio se da por misericordia y se niega en pena del pecado original (*ST* II-II, q. 2, a. 5, ad 1). Esto concede a Maitzen que la distribución no se corresponde con la culpa individual, y atribuye la distribución a la providencia. Coste: es una respuesta interna que el adversario puede rechazar como arbitraria. El dossier no la presenta como solución.
 
-El resultado de la refutación es que la conclusión de Schellenberg necesita una premisa P4 más fuerte de la que puede establecerse: que faltan todas las formas relevantes de creencia en personas capaces y no resistentes. Y necesita, además, que la gratuidad de la ocultación sea probada, no solo sugerida.
+El resultado es el siguiente. Para que la conclusión de Schellenberg se siga, el adversario necesita una premisa de capacidad en el sentido natural y garantizado, que no se deriva del concepto de amor y que el tomismo niega por la vía de la gracia. Necesita además que la falta de creencia de quien ha oído, no resiste y no cree (caso c) sea demostrable, lo que no se ha logrado. Y necesita que la distribución no tenga explicación en la providencia, lo que su propio argumento de distribución no ha mostrado.
 
 ## Cadenas de debate {#cadenas}
 
 :::cadena Cadena de debate 1 — ¿Basta la fe implícita o hace falta creer que Dios existe?
-A: Quien se acerca a Dios debe creer que Dios existe (Hb 11:6; *ST* II-II, q. 2). La relación con Dios exige alguna creencia de existencia.
-O: Luego, si Dios ama, debe garantizar esa creencia de modo explícito y en todo momento; si no lo hace, no ama (Schellenberg; P3 fuerte).
-R: La exigencia es de creer que Dios es, no de creerlo explícitamente en cada instante. Tomás admite la fe implícita para quien nunca oyó (*ST* II-II, q. 2, a. 7 ad 3), y la infidelidad de quien nada ha oído no es pecado (*ST* II-II, q. 10, a. 1).
-CO: La fe implícita en la providencia presupone que Dios existe y gobierna. Luego sigue siendo creencia de existencia. Si la aceptas, has concedido que la relación exige creencia, y la pregunta pasa a si todos la tienen.
-CR: Sí, y el dossier lo concede (silogismo IV). Lo que niega es la forma explícita y perpetua, que es la que el amor no exige por su concepto (silogismo II, III). El punto de la objeción queda en P4: ¿hay personas que no tienen ninguna forma de creencia?
-CO2: No se puede saber desde fuera que una persona no tenga creencia implícita. Si no puedes comprobarlo, tampoco puedes afirmar que el amor de Dios haya fallado en su caso. Y si lo afirmas, la premisa P4 queda sin prueba.
-CR2: Exacto, y por eso la conclusión de Schellenberg no se sigue con P4 en su forma fuerte. El argumento se sostiene solo si P4 se acepta en la versión que excluye toda forma de creencia; esa versión no es verificable (Henry 2001; Lehe 2004).
-E: Queda en pie: la premisa P3 en su forma fuerte es falsa o no está demostrada; la premisa P3 en su forma débil es sostenible pero no concluye, porque P4 fuerte es lo que faltaría probar.
+A: Quien se acerca a Dios debe creer que Dios existe y que remunera (Hb 11:6; *ST* II-II, q. 2, a. 8, ad 1, explícitamente).
+O: Luego, si Dios ama, debe garantizar esa creencia explícita en cada persona capaz y en todo momento (Schellenberg 2007a, según la bibliografía de Kraay).
+R: La exigencia es real; la garantía no es debida. Tomás admite la fe implícita en la providencia para quien no recibió revelación (*ST* II-II, q. 2, a. 7, ad 3), y niega que el auxilio para creer se dé por justicia (*ST* II-II, q. 2, a. 5, ad 1).
+CO: La fe implícita en la providencia presupone que Dios existe y gobierna. Y si el don no es debido, el amor de Dios es selectivo, lo que el adversario tiene por contradictorio con el amor.
+CR: La selectividad se presenta como misericordia en el orden de la providencia. Es una tesis interna; la acepta quien comparte la doctrina del pecado original.
+CO2: Desde fuera, una pena sin culpa personal no puede justificar que un amor perfecto deje sin don a alguien.
+CR2: Correcto. El argumento tomista es interno y no concluyente frente a quien no comparte la doctrina.
+E: Queda en pie: la exigencia de creer que Dios existe se concede; la garantía de esa creencia se niega con premisas internas. La conclusión de Schellenberg depende de que la garantía sea demostrable desde fuera.
 :::
 
-:::cadena Cadena de debate 2 — La desigualdad de los medios y el amor de Dios
+:::cadena Cadena de debate 2 — La distribución desigual de la fe y el amor de Dios
 A: Dios ama a todos; luego debería dar a todos medios iguales para conocerlo.
-O: La distribución desigual del teísmo (Maitzen 2006) muestra que Dios no ama a todos por igual, o que no ama en absoluto (Schellenberg).
-R: Tomás plantea expresamente si Dios ama más lo mejor (*ST* I, q. 20, a. 4; el cuerpo del artículo no se leyó, solo su título) y si ama a todos por igual (a. 3, igualmente solo por título). La desigualdad de medios no es prueba de falta de amor.
-CO: Si todo se justifica así, la palabra «amor» no dice nada. Un amor que no exige nada no es amor, y el teísta está vaciando el concepto para salvarlo.
-CR: La analogía no vacía el amor. Lo que se dice de Dios es el querer el bien (*ST* I, q. 20, a. 2); la desigualdad se justifica por la dirección de todo a un fin (*ST* I, q. 22, a. 2), no por indiferencia. El concepto conserva contenido: Dios quiere el bien de todos.
-CO2: Pero el orden de la providencia no puede justificar cualquier distribución. ¿Por qué una cultura entera queda sin acceso? La objeción es de teodicea, no de filosofía del amor.
-CR2: Es verdad que la respuesta del tomismo es de teodicea. La respuesta que el dossier sostiene es que la privación de medios no es un bien en sí, sino consecuencia de causas segundas y de la pena (*ST* II-II, q. 10, a. 1, para quien nada ha oído). El tomista no puede dar una razón concreta para cada caso (no afirmable), pero puede sostener que la falta de razón concreta no prueba la falta de razón.
-CO3: Entonces el argumento tomista es una defensa de la imposibilidad de probar lo contrario. Eso no es prueba de que Dios ama.
-CR3: Correcto. El dossier no pretende probar que Dios ama a cada persona desde la distribución. Pretende mostrar que la distribución, por sí sola, no basta para refutar el amor.
-E: La desigualdad de medios queda como dificultad abierta. No la resuelve la analogía; el tomismo responde con la teodicea de la pena y de la providencia, que tiene coste y que el adversario puede rechazar.
+O: La distribución desigual del teísmo (Maitzen 2006) no se explica por la culpa individual ni por la gratuidad de la ocultación, y muestra que el amor de Dios no alcanza a todos por igual.
+R: El auxilio se da por misericordia y se niega en pena del pecado original (*ST* II-II, q. 2, a. 5, ad 1). Según ese texto, la privación se justifica por un pecado común a todos, no por culpas individuales.
+CO: Entonces la misericordia es arbitraria. Maitzen sostiene que la geografía de la creencia no corresponde a diferencias de culpa, y lo ilustra con la comparación entre países como Arabia Saudí y Tailandia.
+CR: El tomismo no afirma que la distribución corresponda a culpa; la atribuye a la providencia, que no da razones caso por caso.
+CO2: Entonces la explicación consiste en decir que no hay razón, y eso no es una explicación.
+CR2: Es la carga que el dossier admite. La respuesta no explica el caso, pero sostiene que la falta de una razón visible no prueba la falta de razón.
+E: Abierto. Es el punto donde el tomismo paga el coste mayor; el dossier no lo resuelve.
 :::
 
-:::cadena Cadena de debate 3 — La no creencia sin culpa, ¿prueba contra el amor de Dios?
-A: Quien nada ha oído de la fe tiene una infidelidad que es pena, no pecado (*ST* II-II, q. 10, a. 1). La doctrina reconoce que quien ignora el Evangelio sin culpa puede salvarse (*Lumen gentium* 16).
-O: Eso confirma que hay no creencia no resistente. Si Dios permite una pena sin culpa personal, su amor no es perfecto; y si la pena no es sin culpa, la distinción no sirve.
-R: La pena no es arbitraria: procede del pecado original y no se impone a quien no tiene culpa personal para castigarle sin razón. El amor de Dios no se contradice con una pena que Él mismo ordena a un bien final.
-CO: La respuesta depende de la doctrina del pecado original, que el adversario no comparte. Desde fuera, una pena sin culpa personal es exactamente lo que el amor perfecto no hace.
-CR: Por eso el dossier distingue argumento interno y externo. En el interno, la respuesta vale; en el externo, la respuesta no es concluyente, y el dossier no pretende que lo sea.
-CO2: Entonces el argumento tomista no le sirve al que no comparte la doctrina. Si su utilidad se limita a los creyentes, no es una refutación del argumento de Schellenberg, sino un argumento dentro de la fe.
-CR2: Es correcto como crítica. El argumento externo solo puede llegar hasta la distinción entre resistencia y no resistencia, la premisa P2 y la negación de P3 fuerte (silogismos II y III). Desde ahí, la premisa P4 no está demostrada, pero el argumento tampoco queda refutado en el sentido de demostrar que Dios existe.
-E: La cadena es sólida como argumento interno y concluyente solo contra la versión del argumento que exige P3 fuerte. No es un argumento externo completo, y el dossier lo declara.
+:::cadena Cadena de debate 3 — La no creencia sin culpa y el amor de Dios
+A: Quien nada ha oído de la fe tiene una infidelidad que es pena, no pecado (*ST* II-II, q. 10, a. 1). La *Lumen gentium* 16 reconoce que quien, sin culpa, no ha llegado a un conocimiento explícito de Dios puede recibir los auxilios necesarios para la salvación.
+O: Eso confirma que hay no creencia no resistente. Si Dios permite una pena sin culpa personal, su amor no es perfecto.
+R: La pena procede del pecado original y no se impone a quien no tiene culpa personal como castigo arbitrario. *Lumen gentium* 16 concede que la ayuda no se niega a quien, sin culpa, no ha llegado al conocimiento explícito. El caso de quien ha oído queda aparte: la infidelidad de quien rechaza es pecado.
+CO: La respuesta depende de la doctrina del pecado original. Desde fuera, una pena sin culpa personal es exactamente lo que un amor perfecto no hace.
+CR: Por eso el dossier distingue argumento interno y externo. En el interno, la respuesta vale; en el externo, no es concluyente.
+CO2: ¿Qué ocurre con quien ha oído, es sincero y no cree? La taxonomía de Tomás no lo clasifica.
+CR2: Es el caso (c) del silogismo V, y el dossier lo declara abierto. No puede afirmarse que sea rechazo sin una premisa sobre la voluntad, que el texto (*ST* II-II, q. 2, a. 1, ad 3) sugiere pero no desarrolla.
+E: La cadena es sólida como argumento interno frente a la versión de Schellenberg que exige la creencia garantizada. No es un argumento externo completo, y el dossier lo declara.
+:::
+
+:::cadena Cadena de debate 4 — ¿Es real la relación que el amor de Dios quiere?
+A: Dios ama y quiere la relación recíproca y consciente con cada persona capaz (SEP, premisa 5; *ST* I, q. 20, a. 2).
+O: Si la relación no es real en Dios, el amor divino es un querer abstracto que no alcanza a la persona. La relación recíproca es lo que el amor quiere, y el tomismo la vacía.
+R: Tomás dice que la relación por la que algo se dice de Dios respecto de las criaturas no es real en Dios, sino en la criatura (*ST* I, q. 13, a. 7). El amor es querer el bien, y ese querer es real como acto de la voluntad divina (*ST* I, q. 20, a. 2). La relación real, la que el adversario llama reciprocidad, está en la criatura.
+CO: No es lo mismo que la reciprocidad: Dios no responde a la persona en el sentido en que la persona responde a Dios.
+CR: Es cierto, y el dossier lo concede. Para el tomismo la reciprocidad plena es un bien del fin (la visión, *ST* I, q. 12, a. 1) y no una garantía de la vida presente.
+CO2: Entonces la pregunta por la reciprocidad en esta vida queda sin respuesta.
+CR2: Correcto. Queda abierta, y la respuesta tomista no la cierra.
+E: Hay una discrepancia que el tomismo no resuelve: si la reciprocidad en esta vida es un bien que Dios quiere o solo un bien del fin. El dossier la deja como abierta.
 :::
 
 ## Tablas comparativas {#tablas}
@@ -663,38 +717,38 @@ La primera tabla compara las explicaciones que la literatura da para la ocultaci
 
 | Explicación de la ocultación | Qué exige | Evidencia a favor | Evidencia en contra o dificultad | Estado en el dossier |
 |---|---|---|---|---|
-| Libertad moral: una presencia evidente coaccionaría la respuesta (Swinburne 2004; Murray 2002) | Que la fe sea acto libre en sentido fuerte | *Dei Filius* distingue posibilidad de conocer y asentimiento libre; *ST* II-II, q. 2, a. 1 (fe como asentimiento movido por la voluntad) | Schellenberg (1993, cap. 5, según OBO) argumenta contra la tesis de que la libertad moral quedaría socavada si todos creyeran; los bienes podrían obtenerse de otro modo | Defendible, no demostrado |
-| Bienes de la investigación autónoma (Swinburne 1998; Garcia 2002) | Que la búsqueda y el aprendizaje sean un bien que se pierde si Dios se muestra | Experiencia de la investigación; la tradición de la búsqueda de Dios (Hch 17:27, no consultado) | La gratuidad de la ocultación: los mismos bienes podrían darse sin ocultación total (Schellenberg 2005, según OBO) | Defendible en su forma débil |
-| Pena y culpa: no creencia de quien nada ha oído es pena del pecado (*ST* II-II, q. 10, a. 1) | Premisas de teología (pecado original) | Doctrina tomista; *LG* 16 reconoce la salvación de quien no conoce el Evangelio sin culpa | Argumento interno; el adversario no la comparte; reconoce no creencia no culpable | Solo argumento interno |
-| Trascendencia y analogía del amor (*ST* I, q. 13, a. 5; Rea 2018) | Que el amor divino no sea univocal con el humano | Analogía tomista; reseña de Anderson (NDPR 2019) sobre la función de las expectativas | La analogía no dice qué forma toma el bien; el adversario la usa para vaciar el concepto | Defendible, con carga de prueba |
-| Desarrollo de la fe, humildad y testimonio (Dumsday 2010; Lehe 2004) | Que la ocultación favorezca la madurez y el testimonio de los creyentes | Experiencia de la comunidad creyente; *ST* II-II, q. 2, aa. 5-7 (fe explícita, obligación según la revelación) | Es una teodicea que no explica casos individuales; el adversario la considera ad hoc | Defendible, no concluyente |
-| Gratuidad y ausencia de razón concreta (teodicea escéptica) | Que la falta de razón visible no pruebe la falta de razón | Lógica de la carga de la prueba; *ST* I, q. 22, a. 2 (providencia como dirección de todo a un fin) | Maitzen (2006): la distribución desigual no encaja con la gratuidad; Schellenberg: la gratuidad es el punto central | Abierto en su aplicación |
-| Inexistencia de Dios (conclusión de Schellenberg) | Que P1–P4 sean verdaderas | Intuición del amor; la no creencia no resistente de algunas personas | P3 fuerte no se sigue del amor; P4 fuerte no es verificable desde fuera (Henry 2001; Lehe 2004) | No demostrado |
+| Libertad moral: una presencia evidente coaccionaría la respuesta (Swinburne 2004; Murray 2002, según Kraay 2013) | Que la fe sea acto libre en sentido fuerte | *ST* II-II, q. 2, a. 1, ad 3 (asentimiento movido por la voluntad); *Dei Filius* (posibilidad de conocer) | Schellenberg rechaza que los bienes de la libertad exijan la ocultación (según Kraay 2013) | Defendible, no demostrado |
+| Bienes de la búsqueda autónoma (Swinburne 1998; Garcia 2002, según Kraay 2013) | Que la búsqueda sea un bien que se perdería con la evidencia | Experiencia de la investigación | La gratuidad de la ocultación: los mismos bienes podrían darse sin ocultación total (argumento de Schellenberg) | Defendible en su forma débil |
+| Pena y pecado original: la pura negación de quien nada ha oído es pena (*ST* II-II, q. 10, a. 1) | Premisas de teología (pecado original y gracia no debida, *ST* II-II, q. 2, a. 5, ad 1) | La doctrina tomista; *Lumen gentium* 16 reconoce la salvación de quien, sin culpa, no ha llegado al conocimiento explícito de Dios | Argumento interno; el adversario no comparte la premisa del pecado original y Maitzen (2006) sostiene que la distribución de la fe no encaja con la culpa | Solo argumento interno |
+| Analogía del amor (*ST* I, q. 13, a. 5 y a. 7) | Que el amor divino no sea unívoco con el humano, y que la relación no sea real en Dios | Texto latino de I q. 13 a. 7 | La analogía no dice qué forma toma el bien; el adversario la considera vacía si la relación no es real | Defendible, con carga de prueba |
+| Desarrollo de la fe, humildad y responsabilidad (Dumsday 2010, según Kraay 2013) | Que la ocultación favorezca la madurez de la fe | Experiencia de la comunidad creyente | Es una teodicea que no explica casos individuales; el adversario la considera ad hoc | Defendible, no concluyente |
+| Gratuidad y ausencia de razón concreta (teodicea escéptica) | Que la falta de razón visible no pruebe la falta de razón | Lógica de la carga de la prueba; *ST* I, q. 22, a. 2 (providencia) | Maitzen (2006): la distribución desigual no encaja con una ocultación gratuita | Abierto en su aplicación |
+| Inexistencia de Dios (conclusión de Schellenberg) | Que P1–P4 sean verdaderas | Intuición del amor; no creencia no resistente de algunas personas | P2 en la versión de garantía no se sigue del amor; el caso de quien ha oído y no cree queda sin clasificar en el tomismo | No demostrado |
 
-La segunda tabla compara las dos formulaciones de la premisa sobre la creencia, con la posición del tomismo y del adversario en cada una.
+La segunda tabla compara las formas de la premisa sobre la creencia, con la posición identificada en cada una.
 
-| Forma de la premisa | Formulación | Tesis de Schellenberg | Posición del dossier | Literatura |
+| Forma de la premisa | Formulación | Posición de Schellenberg | Posición identificada en la literatura | Posición del dossier |
 |---|---|---|---|---|
-| P3 fuerte | Creencia explícita de dicto, en todo momento | Exigida por el amor | Falsa o no demostrada | Schellenberg 2007a; Poston y Dougherty 2007 (negación) |
-| P3 intermedia | Creencia de existencia en algún sentido (de re o implícita) | Compatible con la relación | Concedida (silogismo IV) | Cullison 2010; Cordry 2009; Jordan 2006 |
-| P3 mínima | Aceptación, esperanza o hacer posible la relación | No suficiente para Schellenberg | Pendiente de análisis | Ajaz y Weidler 2007 (aceptación) |
+| Creencia de dicto plena, en todo momento | Creer explícitamente que Dios existe | Exigida; un amor perfecto la garantizaría a todos los inculpables (2007a, según Kraay 2013) | Negada como necesaria por Poston y Dougherty (2007) | Exigida por Tomás en su forma de necesidad (*ST* II-II, q. 2, a. 8, ad 1); no garantizada (a. 5, ad 1) |
+| Creencia de re o media credencia | Estar relacionado cognitivamente con Dios, o creer a medias | No suficiente | Suficiente para Poston y Dougherty (2007); Cordry (2009) acepta eso, pero no basta para responder a Schellenberg | No sustituye a la fe explícita en la doctrina tomista |
+| Aceptación o esperanza | Asentir a Dios sin creencia de dicto | No suficiente | Suficiente para Jordan (2006) y Aijaz y Weidler (2007); Cullison (2010) rechaza que haga falta cualquier estado de este tipo | No admitida por el texto de Tomás |
 
 ## Conclusión graduada {#conclusion}
 
 :::certeza
-demostrado: La forma del argumento de Schellenberg es válida: si P1–P4 son verdaderas, Dios no existe. Y de «Dios quiere el bien de toda criatura capaz» no se sigue, sin premisas adicionales, que Dios garantice creencia explícita de dicto en todo momento: la inferencia de P2 a P3 fuerte está incompleta.
-probable: La premisa P3 en su forma fuerte (creencia explícita de dicto en todo momento) no se deriva del concepto de amor divino, y la tradición tomista ofrece una distinción (fe explícita e implícita, pena y pecado) que la hace innecesaria para la salvación de quien no ha oído.
-defendible: Que la ocultación puede tener razones compatibles con un amor perfecto, en particular libertad, búsqueda autónoma y pena por el pecado (en argumento interno); que la analogía bloquea la univocidad de P2 y P3; que la carga de la prueba en la inferencia de P2 a P3 recae en el adversario.
-abierto: Si existen personas capaces y no resistentes que carecen de toda forma de creencia relevante (P4 fuerte); si la distribución desigual del teísmo se explica por la gratuidad de la ocultación; si la fe implícita que Tomás admite para quien no oyó sigue siendo creencia de existencia en un sentido que el adversario pueda reconocer.
-no-afirmable: La razón concreta por la que Dios oculta en un caso particular; si una persona concreta que no cree es o no resistente; que la ocultación sea un bien en sí, y no solo una consecuencia de causas segundas y de la pena.
+demostrado: El argumento es válido en la formalización de la SEP: si P1–P4 son verdaderas, Dios no existe. Tomás exige la fe explícita en que Dios existe y remunera, para todos y en todo tiempo, pero no suficiente por sí sola (*ST* II-II, q. 2, a. 8, ad 1). Tomás afirma que el auxilio de la gracia para creer no es debido y que se niega en pena del pecado original (*ST* II-II, q. 2, a. 5, ad 1). La pura negación de quien nada ha oído es pena y no pecado (*ST* II-II, q. 10, a. 1).
+probable: La premisa de que un amor perfecto garantiza el don de la fe en cada persona capaz y en cada momento no se deriva del concepto de amor como querer el bien, sin premisas adicionales. La réplica tomista niega la garantía y concede la necesidad.
+defendible: La respuesta interna (don no debido, pena del pecado original, pura negación como pena) es coherente con los textos citados. Frente a quien acepta la doctrina, la negación de la garantía es una réplica válida al argumento en su forma de garantía.
+abierto: Si la fe implícita en la providencia (*ST* II-II, q. 2, a. 7, ad 3) es compatible con la fe explícita en la existencia que exige el a. 8, ad 1; si quien ha oído, no resiste y no cree resiste o no; si la distribución desigual de la fe (Maitzen 2006) tiene explicación en la providencia distinta de la culpa; si la reciprocidad consciente con Dios en esta vida es un bien que Dios quiere o solo un bien del fin (*ST* I, q. 12, a. 1).
+no-afirmable: La razón concreta por la que Dios no concede el don de la fe en un caso particular; si una persona concreta que no cree es o no resistente; que la pena del pecado original explique la distribución del teísmo en el mundo.
 :::
 
 :::veredicto Conclusión apologética
-La tesis del dossier se sostiene en su forma acotada: la premisa según la cual un Dios perfectamente amoroso garantizaría a toda persona no resistente una creencia explícita en cada momento es falsa o al menos no está demostrada, porque confunde la relación personal con Dios con la creencia proposicional y supone una concepción univocal del amor que el teísmo clásico rechaza. El tomismo puede conceder al adversario que la relación exige alguna creencia de que Dios existe (Hb 11:6; fe implícita en la providencia). Lo que no concede es que esa creencia deba darse en forma explícita y perpetua en todas las personas capaces, ni que la ausencia de toda forma de creencia sea demostrable desde fuera.
+La tesis del dossier se sostiene en su forma acotada. El tomismo no sostiene que baste la fe implícita en la existencia de Dios: exige la fe explícita en que Dios existe y remunera, a todos y en todo tiempo (*ST* II-II, q. 2, a. 8, ad 1). Lo que no concede es que el amor de Dios garantice ese don a cada persona capaz y no resistente en cada momento: el auxilio para creer no es debido (*ST* II-II, q. 2, a. 5, ad 1), y la falta de fe de quien nada ha oído es pena y no pecado (*ST* II-II, q. 10, a. 1).
 
-El argumento de Schellenberg no queda refutado en un sentido fuerte: sigue siendo válido, y su conclusión depende de una premisa empírica y de una premisa sobre el amor que el dossier no logra cerrar. Quien quiera rebatirlo con éxito debe demostrar P4 en su forma fuerte, o mostrar que la gratuidad de la ocultación es necesaria para algún bien que el teísmo pueda afirmar.
+El argumento de Schellenberg no queda refutado en un sentido fuerte. Sigue siendo válido, y su conclusión depende de una premisa de garantía que el dossier no encuentra en el concepto de amor, y de una premisa de capacidad que el tomismo define por la gracia. Quien quiera rebatirlo con éxito debe mostrar que la capacidad es natural y garantizada, o que el caso de quien ha oído, no resiste y no cree es un caso de resistencia.
 
-Para el apologeta católico, la conclusión tiene un límite claro: la distinción entre no creencia culpable y no culpable, y la de pena y pecado, son argumentos internos a la fe. Pueden usarse como respuesta a quien acepta la doctrina, pero no como prueba externa a quien no la acepta. Frente a quien no la acepta, el argumento que queda es el de la analogía del amor y la desmontaje de la forma fuerte de P3; ambos son defendibles, no demostrados.
+Para el apologeta católico, la conclusión tiene un límite claro: la distinción entre pecado y pena, y la doctrina del don no debido, son argumentos internos a la fe. Pueden usarse frente a quien acepta la doctrina, pero no como prueba externa frente a quien no la acepta. Frente a ese interlocutor, la réplica se reduce a la analogía del amor y a la negación de la garantía, ambas defendibles y ninguna demostrada.
 :::
 
 ## Herramientas para el debate {#herramientas}
@@ -703,91 +757,80 @@ Para el apologeta católico, la conclusión tiene un límite claro: la distinci�
 
 1. ¿Qué entiendes por creer? ¿La creencia en la existencia de Dios es un registro proposicional permanente o un asentimiento que puede darse de otras formas?
 2. ¿Qué entiendes por amor? ¿Amar exige la presencia consciente y explícita en cada momento, o querer el bien del amado?
-3. ¿Cuándo consideras que una no creencia es resistente? ¿Incluye las omisiones?
+3. ¿Cuándo consideras que una no creencia es resistente? ¿Incluye el rechazo activo y el descuido?
 4. ¿Cómo sabrías que una persona concreta no tiene ninguna forma de creencia de que Dios existe?
 5. ¿Qué bienes crees que se perderían si Dios se mostrara con evidencia? ¿Pueden obtenerse de otro modo?
 
 **Formulaciones breves.**
 
-- «Amar a alguien es querer su bien; no es lo mismo que querer que lo sepa en cada momento.»
-- «La no creencia puede ser una pena sin ser un pecado; el argumento necesita que sea una injusticia.»
-- «Lo que el argumento demuestra, si es sólido, es que la relación con Dios exige algo; falta probar que exige todo lo que pide Schellenberg.»
+- «Amar a alguien es querer su bien; no es lo mismo que garantizarle, en cada momento, la forma de conocimiento que la relación pide.»
+- «La no creencia de quien nada ha oído es pena según Tomás; el argumento necesita que sea injusticia.»
+- «Lo que el argumento demuestra, si es sólido, es que la relación con Dios exige creer que existe; falta probar que el amor garantiza esa creencia.»
 - «Dios es evidente en sí mismo, pero no para nosotros: esa es la distinción de Tomás (*ST* I, q. 2, a. 1).»
 
 **Objeciones frecuentes con respuesta rápida.**
 
-*«Si Dios existiera, sería evidente.»* Respuesta: evidente en sí, no necesariamente para nosotros (*ST* I, q. 2, a. 1). Dei Filius afirma que Dios puede ser conocido con certeza por la razón, no que lo sea de hecho para todos. La pregunta es qué exige el amor, no qué exige la evidencia.
+*«Si Dios existiera, sería evidente.»* Respuesta: evidente en sí, no necesariamente para nosotros (*ST* I, q. 2, a. 1). *Dei Filius* afirma que Dios puede ser conocido con certeza por la razón, no que lo sea de hecho para todos.
 
-*«Un padre que ama no se esconde de su hijo.»* Respuesta: la analogía del padre aplica el amor humano, y el dossier discute si su modo de presencia es constitutivo del amor o solo un modo de manifestarlo (*ST* I, q. 13, a. 5). Un padre que se ausenta por un tiempo puede querer el bien de su hijo; el problema es si el ausente debe estar presente en todo momento.
+*«Un padre que ama no se esconde de su hijo.»* Respuesta: la analogía del padre aplica el amor humano. El dossier discute si la presencia constante es constitutiva del amor o solo una manera de manifestarlo (*ST* I, q. 13, a. 5 y a. 7). Un padre que se ausenta puede querer el bien de su hijo; el problema es si el ausente debe estar presente en todo momento.
 
-*«Hay mucha gente que no cree y es buena.»* Respuesta: sí, y la doctrina lo reconoce (*LG* 16). Pero ser bueno no equivale a creer; el argumento necesita que la no creencia sea no resistente y sin ninguna forma de creencia relevante. Es un caso empírico que el adversario debe probar.
+*«Hay mucha gente que no cree y es buena.»* Respuesta: sí, y *Lumen gentium* 16 lo reconoce. Pero ser bueno no equivale a creer, y el tomismo sostiene que la fe explícita en que Dios existe es necesaria (*ST* II-II, q. 2, a. 8, ad 1).
 
-*«La fe implícita no es fe.»* Respuesta: la distinción es de Tomás (*ST* II-II, q. 2, aa. 5-7). El dossier admite que la fe implícita es una forma débil; lo que niega es que sea la única forma posible para quien nunca oyó, y que sea la única admisible desde el amor divino.
+*«La fe implícita no es fe.»* Respuesta: la fe implícita en la providencia es, para Tomás, la vía de quien no recibió revelación (*ST* II-II, q. 2, a. 7, ad 3). No basta por sí sola para todos, según el a. 8, ad 1. Su alcance exacto es un punto abierto del texto.
 
-*«Entonces Dios no tiene por qué darse a conocer nunca.»* Respuesta: el dossier no dice eso. Dice que el amor de Dios no exige por su concepto una forma determinada de conocimiento en todo momento. Esto no prueba que Dios no se dé a conocer, ni que lo haga de modo uniforme.
+*«Entonces Dios no tiene por qué darse a conocer nunca.»* Respuesta: el dossier no dice eso. Dice que el amor de Dios no exige por su concepto una forma determinada de conocimiento en cada momento. Esto no prueba que Dios no se dé a conocer ni que lo haga de modo uniforme.
 
 **Errores que el apologista católico debe evitar.**
 
-1. Presentar la no creencia como culpa personal. La doctrina de *LG* 16 y *ST* II-II, q. 10, a. 1 distingue, y el argumento de Schellenberg también.
-2. Mezclar argumento interno (doctrina del pecado original, *LG* 16) con argumento externo (teísmo filosófico) sin avisar del cambio.
-3. Confundir la no visibilidad de Dios con su inexistencia. Es la falacia que el argumento intenta explotar; no debe repetirse en el otro sentido.
-4. Decir que «todos saben que Dios existe» como si fuera un hecho empírico. Tomás lo presenta como conocimiento natural, general y confuso, no como creencia explícita universal.
-5. Citar *LG* 16 o *GS* 19 como prueba frente a un no creyente. Son textos de fe.
-6. Atribuir a Schellenberg una tesis más simple de la que defiende (por ejemplo, que «la existencia de no creyentes prueba que Dios no existe»). La tesis es más condicional y técnica; el dossier la presenta en su forma completa.
-7. Usar la analogía para evitar cualquier pregunta. Quien lo hace pierde la conversación con un adversario competente.
+1. Presentar la no creencia como culpa personal. *ST* II-II, q. 10, a. 1 distingue, y el argumento de Schellenberg también.
+2. Decir que la fe explícita en la existencia de Dios es prescindible: *ST* II-II, q. 2, a. 8, ad 1 dice lo contrario.
+3. Mezclar argumento interno (pecado original, gracia no debida) con argumento externo (teísmo filosófico) sin avisar del cambio.
+4. Confundir la no visibilidad de Dios con su inexistencia. Es la falacia que el argumento intenta explotar.
+5. Decir que «todos saben que Dios existe» como si fuera un hecho empírico. Tomás lo presenta como conocimiento natural, general y confuso (*ST* I, q. 2, a. 1), no como creencia explícita universal.
+6. Citar *Lumen gentium* 16 o *Gaudium et spes* 19 como prueba frente a un no creyente. Son textos de fe.
+7. Atribuir a Schellenberg una tesis más simple de la que defiende. La versión de la SEP es condicional y técnica; el dossier la presenta en su forma completa.
+8. Usar la analogía para evitar cualquier pregunta. Quien lo hace pierde la conversación con un adversario competente.
 
 ## Bibliografía clasificada {#bibliografia}
 
 **Fuentes primarias (textos y ediciones).**
 
-- Tomás de Aquino, *Summa theologiae* I, qq. 2, 6, 12, 13, 20, 22; II-II, qq. 2, 4, 10. Traducción inglesa de New Advent (Padres Dominicos ingleses, 1911), consultada por herramienta: qq. 2 a. 1; 12 a. 1; 13 a. 5; 20 aa. 1-4 (fragmentos y títulos); 22 a. 2; II-II, q. 2 aa. 1-10 (títulos y fragmentos), q. 4 a. 2 (inicio), q. 10 a. 1 (inicio). Edición latina Leonina: no consultada (pendiente).
-- Biblia hebrea masorética, Is 45:15, vía API de Sefaria (texto y traducción JPS TANAKH 2023, consultados).
-- Biblia griega, Hb 11:6 y Rom 1:19-20: no cotejadas en fuente abierta (pendiente de la edición NA28).
-- Pascal, *Pensées*: edición de Trotter (Project Gutenberg #18269) consultada sin localizar el fragmento del Dios oculto. Edición de Brunschvicg o Lafuma: no consultada (pendiente).
-
-**Documentos doctrinales.**
-
-- Concilio Vaticano I, constitución dogmática *Dei Filius*, cap. II (texto latino en vatican.va; numeración DH 3004 de memoria, no comprobada).
-- Concilio Vaticano II, constitución dogmática *Lumen gentium*, n. 16 (versión inglesa de vatican.va; latín de memoria).
-- Concilio Vaticano II, constitución pastoral *Gaudium et spes*, n. 19 (versión inglesa de vatican.va; fragmento consultado; sujeto completo no leído).
+- Tomás de Aquino, *Summa theologiae*. Latín de la edición Leonina en su versión digital de Documenta Catholica Omnia: I, q. 2, a. 1, ad 1 (inglés consultado); I, q. 12, a. 1; I, q. 13, aa. 5 y 7; I, q. 20, a. 2; I, q. 22, a. 2; II-II, q. 2, aa. 1, 5, 6, 7, 8; II-II, q. 4, a. 2; II-II, q. 10, a. 1. Traducción inglesa de New Advent (Padres Dominicos ingleses, 1911).
+- Biblia hebrea masorética, Is 45:15, vía API de Sefaria (texto y traducción JPS TANAKH 2023).
+- Biblia griega, Hb 11:6: no cotejada en fuente abierta; el latín se cita a través de la *Summa*.
+- Concilio Vaticano I, constitución dogmática *Dei Filius*, cap. II (texto latino en vatican.va).
+- Concilio Vaticano II, constitución dogmática *Lumen gentium*, n. 16, y constitución pastoral *Gaudium et spes*, n. 19 (versiones inglesas oficiales en vatican.va).
 
 **Monografías.**
 
-- J. L. Schellenberg, *Divine Hiddenness and Human Reason*, Cornell University Press, 1993 (no consultado directamente; descripción en OBO). Reed. 2006 con nuevo prefacio.
-- J. L. Schellenberg, *The Wisdom to Doubt: A Justification of Religious Skepticism*, Cornell University Press, 2007 (no consultado directamente).
-- J. L. Schellenberg, *The Hiddenness Argument: Philosophy's New Challenge to Belief in God*, Oxford University Press, 2015 (no consultado directamente; reseña de Leidenhag leída).
-- M. Rea, *The Hiddenness of God*, Oxford University Press, 2018 (no consultado directamente; reseña de Anderson, NDPR, leída).
-- D. Howard-Snyder y P. K. Moser (eds.), *Divine Hiddenness: New Essays*, Cambridge University Press, 2002 (no consultado directamente; descripción en OBO y reseña de búsqueda).
-- R. Swinburne, *The Existence of God*, 2.ª ed., Oxford University Press, 2004 (no consultado directamente; pp. 267-272 según OBO).
+- J. L. Schellenberg, *Divine Hiddenness and Human Reason*, Cornell University Press, 1993 (según Kraay 2013).
+- J. L. Schellenberg, *The Wisdom to Doubt*, 2007 (según Kraay 2013).
+- J. L. Schellenberg, *The Hiddenness Argument: Philosophy's New Challenge to Belief in God*, Oxford University Press, 2015 (según la reseña de Leidenhag).
+- M. Rea, *The Hiddenness of God*, Oxford University Press, 2018 (según la reseña de Anderson en NDPR, 2019).
+- D. Howard-Snyder y P. K. Moser (eds.), *Divine Hiddenness: New Essays*, Cambridge University Press, 2002 (según Kraay 2013).
+- R. Swinburne, *The Existence of God*, 2.ª ed., Oxford University Press, 2004 (según Kraay 2013).
 
 **Artículos y capítulos.**
 
-- M. J. Murray, «Deus absconditus», en Howard-Snyder y Moser (2002), pp. 62-82 (no consultado).
-- L. Garcia, «St. John of the Cross and the Necessity of Divine Hiddenness», en Howard-Snyder y Moser (2002), pp. 83-97 (no consultado).
-- W. J. Wainwright, «Jonathan Edwards and the Hiddenness of God», en Howard-Snyder y Moser (2002), pp. 98-119 (no consultado).
-- T. Poston y T. Dougherty, «Divine Hiddenness and the Nature of Belief», *Religious Studies* 43 (2007): 183-198 (no consultado).
-- A. Cullison, «Two Solutions to the Problem of Divine Hiddenness», *American Philosophical Quarterly* 47 (2010): 119-134 (no consultado).
-- J. Jordan, «Pragmatic Arguments and Belief in God», en *Pascal's Wager* (OUP, 2006), pp. 199-211 (no consultado).
-- B. Cordry, «Divine Hiddenness and Belief de Re», *Religious Studies* 45 (2009): 1-19 (no consultado).
-- D. V. Henry, «Does Reasonable Nonbelief Exist?», *Faith and Philosophy* 18 (2001): 75-92 (no consultado).
-- R. Lehe, «A Response to the Argument from the Reasonableness of Nonbelief», *Faith and Philosophy* 21 (2004): 159-174 (no consultado).
-- T. Dumsday, «Divine Hiddenness and the Responsibility Argument», *Philosophia Christi* 12 (2010): 357-371 (no consultado).
-- S. Maitzen, «Divine Hiddenness and the Demographics of Theism», *Religious Studies* 42 (2006): 177-191 (no consultado).
-- S. Maitzen, «Does Molinism Explain the Demographics of Theism?», *Religious Studies* 44 (2008): 473-477 (no consultado).
-- J. Marsh, «Do the Demographics of Theistic Belief Disconfirm Theism?», *Religious Studies* 44 (2008): 465-471 (no consultado).
-- I. Ajaz y M. Weidler, «Some Critical Reflections on the Hiddenness Argument», *International Journal for Philosophy of Religion* 61 (2007): 1-23 (no consultado).
+- S. Maitzen, «Divine Hiddenness and the Demographics of Theism», *Religious Studies* 42 (2006): 177–191, doi:10.1017/S0034412506008274.
+- T. Poston y T. Dougherty, «Divine Hiddenness and the Nature of Belief», *Religious Studies* 43 (2007): 183–198, doi:10.1017/S0034412507008943 (según su resumen y la bibliografía de Kraay 2013).
+- B. S. Cordry, «Divine Hiddenness and Belief de Re», *Religious Studies* 45 (2009): 1–19, doi:10.1017/S0034412508009633 (según su resumen y la bibliografía de Kraay 2013).
+- A. Cullison, «Two Solutions to the Problem of Divine Hiddenness», *American Philosophical Quarterly* 47 (2010): 119–134 (según Kraay 2013).
+- J. Jordan, «Pragmatic Arguments and Belief in God», en *Pascal's Wager* (Oxford University Press, 2006), pp. 199–211 (según Kraay 2013).
+- D. V. Henry, «Does Reasonable Nonbelief Exist?», *Faith and Philosophy* 18 (2001): 75–92 (según Kraay 2013).
+- R. Lehe, «A Response to the Argument from the Reasonableness of Nonbelief», *Faith and Philosophy* 21 (2004): 159–174 (según Kraay 2013).
+- J. L. Schellenberg, «On Reasonable Nonbelief and Perfect Love: Replies to Henry and Lehe», *Faith and Philosophy* 22 (2005) (según Kraay 2013).
+- J. L. Schellenberg, «On not Unnecessarily Darkening the Glass: A Reply to Poston and Dougherty», *Religious Studies* 43 (2007): 199–204 (según Kraay 2013).
+- I. Aijaz y M. Weidler, «Some Critical Reflections on the Hiddenness Argument», *International Journal for Philosophy of Religion* 61 (2007): 1–23 (según Kraay 2013).
+- T. Dumsday, «Divine Hiddenness and the Responsibility Argument», *Philosophia Christi* 12 (2010): 357–371 (según Kraay 2013).
+- T. M. Drange, «The Argument from Non-Belief», *Religious Studies* 29 (1993): 417–432 (según Kraay 2013); *Nonbelief and Evil*, Prometheus, 1998 (según Kraay 2013).
+- J. Marsh, «Do the Demographics of Theistic Belief Disconfirm Theism?», *Religious Studies* 44 (2008): 465–471 (según Kraay 2013).
+- S. Maitzen, «Does Molinism Explain the Demographics of Theism?», *Religious Studies* 44 (2008): 473–477 (según Kraay 2013).
 
-**Publicaciones rivales analizadas.**
+**Publicaciones rivales y reseñas.**
 
-- Stanford Encyclopedia of Philosophy, «Divine Hiddenness», https://plato.stanford.edu/entries/divine-hiddenness/ (lectura por resumen).
-- Internet Encyclopedia of Philosophy, «Divine Hiddenness», https://iep.utm.edu/divine-hiddenness/ (lectura por resumen).
-
-**Obras apologéticas y de teología católica.** No se han consultado en esta investigación; queda pendiente una búsqueda específica de la literatura católica contemporánea sobre la ocultación (no consultado).
-
-**Recursos digitales y bibliografía de referencia.**
-
-- K. J. Kraay, «The Problem of Divine Hiddenness», Oxford Bibliographies (2013), versión PDF en torontomu.ca (11 de 17 páginas leídas).
-- Reseña de M. Leidenhag del libro de Schellenberg (2015), *Journal of Biblical and Theological Studies* (jbtsonline.org).
-- Reseña de C. Anderson de la obra de Rea (2018), NDPR (ndpr.nd.edu).
-- Reseña de P. Richmond de la obra de Howard-Snyder y Moser (2002), *Themelios* (thegospelcoalition.org; solo resumen de búsqueda).
-- New Advent (Summa, traducción de 1911), vatican.va (documentos del Concilio), Sefaria (Is 45:15).
+- Stanford Encyclopedia of Philosophy, «Hiddenness of God», primera publicación 2016, revisión 2022, https://plato.stanford.edu/entries/divine-hiddenness/.
+- Internet Encyclopedia of Philosophy, «Divine Hiddenness», https://iep.utm.edu/divine-hiddenness/.
+- M. Leidenhag, reseña de Schellenberg 2015, *Journal of Biblical and Theological Studies*, https://jbtsonline.org/?p=742.
+- C. Anderson, reseña de Rea 2018, *NDPR*, https://ndpr.nd.edu/reviews/the-hiddenness-of-god/.
+- K. J. Kraay, «The Problem of Divine Hiddenness», Oxford Bibliographies (2013), https://www.torontomu.ca/content/dam/philosophy/Kraay/papers/2013OBO.pdf (versión de 2013, anterior a Rea 2018).

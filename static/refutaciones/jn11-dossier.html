@@ -5,393 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dossier Apologético · Juan 1:1</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
-
-:root {
-  --ink:       #1a1207;
-  --parchment: #f6efdf;
-  --aged:      #ece2cb;
-  --deep:      #0f1a2e;
-  --gold:      #8b7414;
-  --gold-lt:   #c4a228;
-  --crimson:   #7a1b1b;
-  --navy:      #1a2d4a;
-  --rule:      #7a9ab4;
-  --rule-lt:   #b8cfe0;
-  --margin:    #3a4a5a;
-  --nav-bg:    #0a1220;
-  --nav-w:     265px;
-}
-
+:root { --ink: var(--ds-text); --parchment: var(--ds-text); --aged: var(--ds-text); --deep: var(--ds-text); --gold: var(--ds-accent-text); --gold-lt: var(--ds-accent-text); --crimson: var(--ds-red-text); --navy: var(--ds-sky-text); --rule: var(--ds-sky-text); --rule-lt: var(--ds-text-2); --margin: var(--ds-text-2); --nav-bg: var(--ds-text); --nav-w: 265px; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
-body {
-  background: var(--deep);
-  font-family: 'EB Garamond', Georgia, serif;
-  color: var(--ink);
-}
-
-/* ═══ HAMBURGER ═══ */
-#toc-btn {
-  position: fixed;
-  top: 16px; left: 16px;
-  z-index: 400;
-  background: var(--nav-bg);
-  border: 1px solid var(--rule);
-  color: var(--rule-lt);
-  font-family: 'Cinzel', serif;
-  font-size: 9.5px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  padding: 8px 13px 8px 10px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  box-shadow: 0 2px 14px rgba(0,0,0,0.55);
-  transition: background 0.15s;
-  user-select: none;
-  line-height: 1;
-}
-#toc-btn:hover { background: #141f33; }
+body { background: var(--ds-bg); font-family: var(--ds-sans); color: var(--ds-text); }
+#toc-btn { position: fixed; top: 16px; left: 16px; z-index: 400; background: var(--ds-surface); border: 1px solid var(--ds-sky-line); color: var(--ds-text-2); font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 8px 13px 8px 10px; cursor: pointer; display: flex; align-items: center; gap: 9px; transition: background 0.15s; user-select: none; line-height: 1; }
+#toc-btn:hover { background: var(--ds-surface-2); }
 .hbars { display: flex; flex-direction: column; gap: 4px; }
-.hbars span {
-  display: block; width: 17px; height: 1.5px;
-  background: var(--rule-lt);
-  transition: transform 0.22s, opacity 0.22s;
-  transform-origin: center;
-}
+.hbars span { display: block; width: 17px; height: 1.5px; background: var(--ds-border-strong); transition: transform 0.22s, opacity 0.22s; transform-origin: center; }
 #toc-btn.is-open .hbars span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
 #toc-btn.is-open .hbars span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 #toc-btn.is-open .hbars span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
-
-/* ═══ OVERLAY ═══ */
-#toc-overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: 300;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s;
-}
+#toc-overlay { position: fixed; inset: 0; background: var(--ds-scrim); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
 #toc-overlay.is-open { opacity: 1; pointer-events: all; }
-
-/* ═══ SIDEBAR ═══ */
-#toc-panel {
-  position: fixed;
-  top: 0; left: 0; bottom: 0;
-  width: var(--nav-w);
-  background: var(--nav-bg);
-  border-right: 2px solid var(--rule);
-  z-index: 350;
-  overflow-y: auto;
-  padding: 0 0 48px;
-  transform: translateX(calc(-1 * var(--nav-w) - 8px));
-  transition: transform 0.28s cubic-bezier(.4,0,.2,1);
-  box-shadow: 6px 0 30px rgba(0,0,0,0.6);
-}
+#toc-panel { position: fixed; top: 0; left: 0; bottom: 0; width: var(--nav-w); background: var(--ds-surface); border-right: 2px solid var(--ds-sky-solid); z-index: 350; overflow-y: auto; padding: 0 0 48px; transform: translateX(calc(-1 * var(--nav-w) - 8px)); transition: transform 0.28s cubic-bezier(.4,0,.2,1); }
 #toc-panel.is-open { transform: translateX(0); }
 #toc-panel::-webkit-scrollbar { width: 3px; }
-#toc-panel::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
-
+#toc-panel::-webkit-scrollbar-thumb { background: var(--ds-sky-solid); border-radius: var(--ds-r-s); }
 .toc-spacer { height: 60px; }
-.toc-title {
-  font-family: 'Cinzel', serif;
-  font-size: 8.5px;
-  letter-spacing: 4px;
-  color: var(--rule-lt);
-  text-transform: uppercase;
-  padding: 0 18px 12px;
-  border-bottom: 1px solid rgba(122,154,180,0.2);
-  margin-bottom: 4px;
-}
-.toc-group {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 2.5px;
-  color: var(--rule);
-  text-transform: uppercase;
-  padding: 13px 18px 3px;
-}
-#toc-panel a {
-  display: block;
-  padding: 7px 14px 7px 22px;
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 11.5px;
-  color: rgba(184,207,224,0.7);
-  text-decoration: none;
-  line-height: 1.35;
-  border-left: 3px solid transparent;
-  transition: background 0.13s, color 0.13s, border-color 0.13s;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#toc-panel a:hover {
-  color: var(--rule-lt);
-  background: rgba(122,154,180,0.08);
-  border-left-color: rgba(122,154,180,0.4);
-}
-#toc-panel a.active {
-  color: #d4e8f4;
-  background: rgba(122,154,180,0.13);
-  border-left-color: var(--rule-lt);
-}
-
-/* ═══ MAIN ═══ */
-#main {
-  max-width: 860px;
-  margin: 0 auto;
-  background: var(--parchment);
-  min-height: 100vh;
-  box-shadow: 0 0 60px rgba(0,0,0,0.6);
-}
-
-/* ── COVER ── */
-.cover {
-  background: #080e1c;
-  padding: 64px 56px 54px;
-  text-align: center;
-  position: relative;
-  border-bottom: 6px double var(--rule);
-}
-.cover::before {
-  content: '';
-  position: absolute; inset: 12px;
-  border: 1px solid rgba(122,154,180,0.25);
-  pointer-events: none;
-}
-.cover-eyebrow {
-  font-family: 'Cinzel', serif;
-  font-size: 9px;
-  letter-spacing: 5px;
-  color: var(--rule-lt);
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-.cover-title {
-  font-family: 'Cinzel', serif;
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: #e8f0f8;
-  line-height: 1.16;
-  margin-bottom: 12px;
-}
-.cover-sub {
-  font-style: italic;
-  color: var(--rule);
-  font-size: 1.08rem;
-  margin-bottom: 32px;
-}
-.cover-verse {
-  display: inline-block;
-  font-style: italic;
-  color: rgba(232,240,248,0.85);
-  font-size: .95rem;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  padding: 10px 28px;
-  line-height: 1.75;
-}
-.gr-lg {
-  display: block;
-  font-size: 1.75rem;
-  color: var(--rule-lt);
-  margin-bottom: 8px;
-  letter-spacing: 1px;
-  font-style: normal;
-}
-
-/* ── SECTIONS ── */
-section {
-  padding: 48px 56px 44px;
-  border-bottom: 1px solid var(--rule-lt);
-}
+.toc-title { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; padding: 0 18px 12px; border-bottom: 1px solid var(--ds-sky-line); margin-bottom: 4px; }
+.toc-group { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-sky-text); text-transform: uppercase; padding: 13px 18px 3px; }
+#toc-panel a { display: block; padding: 7px 14px 7px 22px; font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-2); text-decoration: none; line-height: 1.35; border-left: 2px solid transparent; transition: background 0.13s, color 0.13s, border-color 0.13s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#toc-panel a:hover { color: var(--ds-text-2); background: var(--ds-sky-tint); border-left-color: var(--ds-sky-solid); }
+#toc-panel a.active { color: var(--ds-text); background: var(--ds-sky-tint); border-left-color: var(--ds-border); }
+#main { max-width: 860px; margin: 0 auto; background: var(--ds-bg); min-height: 100vh; }
+.cover { background: var(--ds-bg); padding: 64px 56px 54px; text-align: center; position: relative; border-bottom: 1px solid var(--ds-sky-line); }
+.cover::before { content: ''; position: absolute; inset: 12px; pointer-events: none; }
+.cover-eyebrow { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; margin-bottom: 20px; }
+.cover-title { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; color: var(--ds-text); line-height: 1.16; margin-bottom: 12px; }
+.cover-sub { font-style: italic; color: var(--ds-text-3); font-size: 1.08rem; margin-bottom: 32px; }
+.cover-verse { display: inline-block; font-style: italic; color: var(--ds-text); font-size: .95rem; border-top: 1px solid var(--ds-sky-line); border-bottom: 1px solid var(--ds-sky-line); padding: 10px 28px; line-height: 1.75; }
+.gr-lg { display: block; font-size: 1.75rem; color: var(--ds-text-2); margin-bottom: 8px; letter-spacing: .04em; font-style: normal; }
+section { padding: 48px 56px 44px; border-bottom: 1px solid var(--ds-border); }
 section:last-child { border-bottom: none; }
-
-.sec-label {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 4px;
-  color: var(--navy);
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-h2 {
-  font-family: 'Cinzel', serif;
-  font-size: 1.28rem;
-  font-weight: 600;
-  color: var(--navy);
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--rule-lt);
-}
-h3 {
-  font-family: 'EB Garamond', serif;
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: #1a2d4a;
-  margin: 24px 0 10px;
-}
+.sec-label { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-sky-text); text-transform: uppercase; margin-bottom: 6px; }
+h2 { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 600; color: var(--ds-text); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--ds-border); }
+h3 { font-family: var(--ds-sans); font-size: 1.06rem; font-weight: 650; color: var(--ds-text); margin: 24px 0 10px; }
 p { line-height: 1.78; margin-bottom: 14px; font-size: 1.01rem; }
 p:last-child { margin-bottom: 0; }
-
-/* ── BLOCKQUOTE ── */
-blockquote {
-  margin: 20px 0;
-  padding: 16px 20px 16px 30px;
-  background: var(--aged);
-  border-left: 4px solid var(--rule);
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.72;
-  color: #1a2a3a;
-  position: relative;
-}
-blockquote::before {
-  content: '\201C';
-  font-size: 3rem;
-  color: var(--rule-lt);
-  position: absolute;
-  top: -4px; left: 7px;
-  line-height: 1;
-  font-family: Georgia, serif;
-}
-.src {
-  display: block;
-  font-style: normal;
-  font-size: .78rem;
-  font-family: 'Source Sans 3', sans-serif;
-  color: var(--navy);
-  margin-top: 8px;
-  letter-spacing: .4px;
-}
-
-/* ── TABLE ── */
+blockquote { margin: 20px 0; padding: 16px 20px 16px 30px; background: var(--ds-surface); font-style: italic; font-size: 1rem; line-height: 1.72; color: var(--ds-text); position: relative; border: 1px solid var(--ds-sky-line); border-radius: var(--ds-r-m); }
+blockquote::before { content: '\201C'; font-size: 3rem; color: var(--ds-text-2); position: absolute; top: -4px; left: 7px; line-height: 1; font-family: var(--ds-serif); }
+.src { display: block; font-style: normal; font-size: .78rem; font-family: var(--ds-sans); color: var(--ds-sky-text); margin-top: 8px; letter-spacing: .4px; }
 table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .92rem; }
-thead tr { background: var(--navy); color: var(--aged); }
-thead th {
-  font-family: 'Cinzel', serif;
-  font-size: 8.5px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 10px 12px;
-  text-align: left;
-}
-tbody tr:nth-child(odd)  { background: var(--parchment); }
-tbody tr:nth-child(even) { background: var(--aged); }
+thead tr { background: var(--ds-surface-2); color: var(--ds-text); }
+thead th { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 10px 12px; text-align: left; }
+tbody tr:nth-child(odd) { background: var(--ds-surface); }
+tbody tr:nth-child(even) { background: var(--ds-surface); }
 td { padding: 9px 12px; line-height: 1.5; vertical-align: top; }
-td:first-child { font-family: 'Cinzel', serif; font-size: .82rem; color: var(--navy); font-weight: 600; }
-
-/* ── CARD ── */
-.card {
-  background: var(--aged);
-  border: 1px solid var(--rule-lt);
-  padding: 18px 22px;
-  margin: 18px 0;
-}
-.card-lbl {
-  font-family: 'Cinzel', serif;
-  font-size: 8.5px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--navy);
-  margin-bottom: 10px;
-}
-
-/* ── VERDICT ── */
-.verdict {
-  background: var(--navy);
-  color: var(--aged);
-  padding: 24px 28px;
-  margin: 24px 0 0;
-  border-left: 5px solid var(--rule-lt);
-}
-.verdict-lbl {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 4px;
-  color: var(--rule-lt);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-.verdict p { color: var(--aged); margin-bottom: 10px; }
+td:first-child { font-family: var(--ds-sans); font-size: .82rem; color: var(--ds-sky-text); font-weight: 600; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-border); padding: 18px 22px; margin: 18px 0; border-radius: var(--ds-r-m); }
+.card-lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-sky-text); margin-bottom: 10px; }
+.verdict { background: var(--ds-surface); color: var(--ds-text); padding: 24px 28px; margin: 24px 0 0; border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); }
+.verdict-lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; margin-bottom: 10px; }
+.verdict p { color: var(--ds-text); margin-bottom: 10px; }
 .verdict p:last-child { margin-bottom: 0; }
-.verdict .gr, .verdict em, .verdict i { color: #a8cce0; }
-.verdict .la { color: #c4d8a0; }
-.verdict strong { color: #e8f0f8; }
-
-/* ── OBJECTION ── */
+.verdict .gr, .verdict em, .verdict i { color: var(--ds-text-2); }
+.verdict .la { color: var(--ds-green-text); }
+.verdict strong { color: var(--ds-text); }
 .obj { margin: 22px 0; }
-.obj-q {
-  background: #e8eef5;
-  border-left: 4px solid var(--navy);
-  padding: 12px 18px;
-  font-style: italic;
-  color: var(--navy);
-  font-size: .97rem;
-  line-height: 1.6;
-}
-.obj-q::before { content: '✦ Objeción: '; font-style: normal; font-weight: 700; }
-.obj-r {
-  background: var(--aged);
-  border-left: 4px solid var(--rule);
-  padding: 12px 18px;
-  line-height: 1.72;
-  font-size: .97rem;
-  color: var(--ink);
-}
-.obj-r::before { content: '→ Respuesta: '; font-weight: 700; color: var(--navy); }
-
-/* ── SCHOLAR GRID ── */
+.obj-q { background: var(--ds-surface); padding: 12px 18px; font-style: italic; color: var(--ds-sky-text); font-size: .97rem; line-height: 1.6; border: 1px solid var(--ds-sky-line); border-radius: var(--ds-r-m); }
+.obj-q::before { content: '✦ Objeción: '; font-style: normal; font-weight: 600; }
+.obj-r { background: var(--ds-surface); padding: 12px 18px; line-height: 1.72; font-size: .97rem; color: var(--ds-text); border: 1px solid var(--ds-sky-line); border-radius: var(--ds-r-m); }
+.obj-r::before { content: '→ Respuesta: '; font-weight: 600; color: var(--ds-sky-text); }
 .sg { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 18px 0; }
-.sc { background: var(--aged); border: 1px solid var(--rule-lt); padding: 14px 16px; }
-.sc-name {
-  font-family: 'Cinzel', serif;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--navy);
-  margin-bottom: 6px;
-}
+.sc { background: var(--ds-surface); border: 1px solid var(--ds-border); padding: 14px 16px; border-radius: var(--ds-r-m); }
+.sc-name { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-sky-text); margin-bottom: 6px; }
 .sc p { font-size: .88rem; line-height: 1.56; margin: 0; }
-
-/* ── INLINE LANG ── */
-.gr { font-style: italic; color: #1a3a5a; font-size: 1.05em; }
-.la { font-style: italic; color: #3a4a1a; }
-.he { direction: rtl; font-size: 1.18rem; color: var(--crimson); font-weight: 600; display: inline-block; line-height: 1.7; }
-strong { font-weight: 700; color: #0f1a2e; }
-
-/* ── HIGHLIGHT ── */
-.hl {
-  border: 1.5px solid var(--rule);
-  padding: 14px 20px;
-  margin: 16px 0;
-  background: #eef3f8;
-  font-size: .96rem;
-  line-height: 1.72;
-}
-
-/* ── FOOTNOTE ── */
-.footnote {
-  border-top: 1px solid var(--rule-lt);
-  margin-top: 32px;
-  padding-top: 14px;
-  font-size: .79rem;
-  font-family: 'Source Sans 3', sans-serif;
-  color: var(--margin);
-  line-height: 1.65;
-}
-
+.gr { font-style: italic; color: var(--ds-sky-text); font-size: 1.05em; }
+.la { font-style: italic; color: var(--ds-green-text); }
+.he { direction: rtl; font-size: 1.18rem; color: var(--ds-red-text); font-weight: 600; display: inline-block; line-height: 1.7; }
+strong { font-weight: 600; color: var(--ds-text); }
+.hl { border: 1px solid var(--ds-sky-line); padding: 14px 20px; margin: 16px 0; background: var(--ds-surface); font-size: .96rem; line-height: 1.72; border-radius: var(--ds-r-m); }
+.footnote { border-top: 1px solid var(--ds-border); margin-top: 32px; padding-top: 14px; font-size: .79rem; font-family: var(--ds-sans); color: var(--ds-text-2); line-height: 1.65; }
 @media (max-width: 680px) {
   .cover { padding: 40px 22px 32px; }
-  .cover-title { font-size: 1.45rem; }
+  .cover-title { font-size: var(--ds-h2); }
   section { padding: 32px 20px 28px; }
   .sg { grid-template-columns: 1fr; }
   h2 { font-size: 1.08rem; }
   #main { max-width: 100%; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -450,7 +148,7 @@ strong { font-weight: 700; color: #0f1a2e; }
   <div class="cover-verse">
     <span class="gr-lg">Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος</span>
     <em>«En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios»</em><br>
-    <span style="font-size:.78rem;color:var(--rule);">Juan 1:1 — Novum Testamentum Graece (NA28)</span>
+    <span style="font-size:.78rem;color:var(--ds-sky-text)">Juan 1:1 — Novum Testamentum Graece (NA28)</span>
   </div>
 </div>
 
@@ -461,12 +159,12 @@ strong { font-weight: 700; color: #0f1a2e; }
 
   <div class="card">
     <div class="card-lbl">Juan 1:1 — Texto griego (NA28) con transliteración</div>
-    <p style="font-size:1.45rem;line-height:2.2;color:#0f1a2e;text-align:center;">
-      <span class="gr" style="font-size:1.45rem;">Ἐν ἀρχῇ ἦν <strong>ὁ λόγος</strong>,<br>
+    <p style="font-size:1.45rem;line-height:2.2;color:var(--ds-text);text-align:center">
+      <span class="gr" style="font-size:1.45rem">Ἐν ἀρχῇ ἦν <strong>ὁ λόγος</strong>,<br>
       καὶ <strong>ὁ λόγος</strong> ἦν <strong>πρὸς τὸν θεόν</strong>,<br>
-      καὶ <strong style="color:var(--crimson);">θεὸς ἦν ὁ λόγος</strong></span>
+      καὶ <strong style="color:var(--ds-red-text)">θεὸς ἦν ὁ λόγος</strong></span>
     </p>
-    <p style="margin-top:14px;font-style:italic;color:var(--margin);text-align:center;font-size:.9rem;">
+    <p style="margin-top:14px;font-style:italic;color:var(--ds-text-2);text-align:center;font-size:.9rem">
       <em>En archē ēn ho lógos, kaì ho lógos ēn pròs tòn theón, kaì theòs ēn ho lógos</em>
     </p>
   </div>
@@ -516,7 +214,7 @@ strong { font-weight: 700; color: #0f1a2e; }
     <div class="card-lbl">Heráclito — Fragmentos DK 22 B1 y B2</div>
     <p>«De este Logos que existe siempre los hombres resultan ignorantes… pues aunque todo ocurre conforme a este Logos, parecen no tener ninguna experiencia de él.»<br><br>
     «Por eso es necesario seguir lo que es común [a todos]; y aunque el Logos es común [a todos], la mayoría vive como si tuviera una inteligencia propia.»</p>
-    <p style="margin-top:10px;font-style:italic;color:var(--margin);font-size:.88rem;">— Heráclito, fr. B1 y B2 (Diels-Kranz), citados en Sexto Empírico, <em>Adversus Mathematicos</em> VII.132</p>
+    <p style="margin-top:10px;font-style:italic;color:var(--ds-text-2);font-size:.88rem">— Heráclito, fr. B1 y B2 (Diels-Kranz), citados en Sexto Empírico, <em>Adversus Mathematicos</em> VII.132</p>
   </div>
 
   <p>Para Heráclito el Logos es: (1) <strong>eterno</strong> («siempre existe»); (2) <strong>universal</strong> (común a todos); (3) <strong>principio ordenador</strong> del cosmos en constante flujo; (4) <strong>racionalmente cognoscible</strong> aunque ignorado por la mayoría. No es una persona, sino una fuerza impersonal.</p>
@@ -558,11 +256,11 @@ strong { font-weight: 700; color: #0f1a2e; }
     <div class="card-lbl">Filón — Citas verificadas de sus tratados</div>
     <p><strong>1. El Logos como «primogénito de Dios»:</strong><br>
     «El Logos del Dios eterno es el más antiguo de los seres y el más cercano a Él, sin mezcla de tiempo, el primogénito de las cosas que son.» (<em>De Agricultura</em> 51)</p>
-    <p style="margin-top:10px;"><strong>2. El Logos como intermediario creador:</strong><br>
+    <p style="margin-top:10px"><strong>2. El Logos como intermediario creador:</strong><br>
     «Dios creó el mundo usando el Logos como instrumento.» (<em>De Cherubim</em> 127)</p>
-    <p style="margin-top:10px;"><strong>3. El Logos como «segundo Dios»:</strong><br>
+    <p style="margin-top:10px"><strong>3. El Logos como «segundo Dios»:</strong><br>
     «El Logos de Dios… es llamado no sin razón segundo Dios [<span class="gr">δεύτερος θεός</span>].» (<em>Quaestiones in Genesim</em> II.62)</p>
-    <p style="margin-top:10px;"><strong>4. El Logos como «imagen de Dios»:</strong><br>
+    <p style="margin-top:10px"><strong>4. El Logos como «imagen de Dios»:</strong><br>
     «El Logos más antiguo es la imagen de Dios.» (<em>De Confusione Linguarum</em> 147)</p>
   </div>
 
@@ -609,7 +307,7 @@ strong { font-weight: 700; color: #0f1a2e; }
 
   <div class="card">
     <div class="card-lbl">Las tres posibilidades gramaticales para un sustantivo anartro</div>
-    <table style="margin:0;">
+    <table style="margin:0">
       <thead><tr><th>Lectura</th><th>Significado</th><th>Ejemplo</th><th>¿Aplica aquí?</th></tr></thead>
       <tbody>
         <tr><td>Definida</td><td>«el Dios» — identificación con una persona específica</td><td>«El perro ladra»</td><td>Problemática: confundiría Logos con el Padre</td></tr>
@@ -642,8 +340,8 @@ strong { font-weight: 700; color: #0f1a2e; }
   <div class="card">
     <div class="card-lbl">Precisión sobre la Regla de Colwell</div>
     <p><strong>Lo que Colwell afirmó:</strong> los predicados nominativos <em>definidos</em> que preceden al verbo tienden a carecer del artículo. Es una observación estadística sobre predicados ya identificados como definidos.</p>
-    <p style="margin-top:10px;"><strong>Lo que Colwell NO afirmó:</strong> que todo predicado nominativo anartro preverbal sea definido. Esta inversión lógica (conocida como «abuso del converso de Colwell») es una falacia. Daniel B. Wallace lo señala con precisión: «No se puede usar la regla de Colwell para deducir si el predicado es definido o no. Muchos eruditos han malentendido la regla.» (<em>Greek Grammar Beyond the Basics</em>, p. 257)</p>
-    <p style="margin-top:10px;"><strong>Aplicación correcta a Jn 1:1c:</strong> el propio Colwell declaró que el contexto de Juan 1:1c no demanda lectura indefinida. Su regla, aplicada con sus propias restricciones, es compatible con una lectura cualitativa o definida, no con «un dios».</p>
+    <p style="margin-top:10px"><strong>Lo que Colwell NO afirmó:</strong> que todo predicado nominativo anartro preverbal sea definido. Esta inversión lógica (conocida como «abuso del converso de Colwell») es una falacia. Daniel B. Wallace lo señala con precisión: «No se puede usar la regla de Colwell para deducir si el predicado es definido o no. Muchos eruditos han malentendido la regla.» (<em>Greek Grammar Beyond the Basics</em>, p. 257)</p>
+    <p style="margin-top:10px"><strong>Aplicación correcta a Jn 1:1c:</strong> el propio Colwell declaró que el contexto de Juan 1:1c no demanda lectura indefinida. Su regla, aplicada con sus propias restricciones, es compatible con una lectura cualitativa o definida, no con «un dios».</p>
   </div>
 
   <blockquote>

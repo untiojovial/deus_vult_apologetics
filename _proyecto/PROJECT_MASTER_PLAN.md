@@ -20,7 +20,7 @@
 
 ## 2. Reglas inviolables (del propietario)
 
-1. No renombrar apartados, subapartados ni dossieres. No eliminar, reescribir, resumir ni alterar dossieres antiguos (texto, citas, imágenes, conclusiones, **diseño interno**). No romper rutas ni funcionalidades.
+1. No renombrar apartados, subapartados ni dossieres. No eliminar, reescribir, resumir ni alterar dossieres antiguos (texto, citas, imágenes, conclusiones). No romper rutas ni funcionalidades. *Excepción autorizada por el propietario el 2026-12-30:* su **presentación** sí puede cambiar, solo mediante `scripts/redisenar_dossieres.py`.
 2. Errores hallados en dossieres antiguos → solo a `RECOMENDACIONES_DOSSIERES_ANTIGUOS.md`. No se corrigen sin permiso.
 3. Los 50 dossieres nuevos usan el **mismo lenguaje visual** que los antiguos (familia dominante, ver §5). Componentes nuevos solo aditivos.
 4. Nada inventado: ni citas, ni páginas, ni DOI, ni manuscritos, ni consensos, ni artículos rivales, ni publicaciones de X. Lo no verificado se marca como tal y no se usa como prueba.
@@ -31,7 +31,7 @@
 ## 3. Sistema de protección
 
 - `scripts/manifest.py build` → `EXISTING_CONTENT_MANIFEST.json` (263 archivos, sha256, palabras, títulos, rutas) y `PROTECTED_FILES.json` (241 **ESTRICTO**, 22 **ADITIVO**), calculados sobre los blobs del commit base.
-- `scripts/manifest.py verify` → falla si cualquier archivo ESTRICTO difiere del commit base (árbol de trabajo y HEAD). **Ejecutar antes de cada commit y al final de cada lote.**
+- `scripts/manifest.py verify` → falla si cualquier archivo ESTRICTO difiere del commit base (árbol de trabajo y HEAD). En los dossieres HTML ignora la presentación (`<style>`, `style=""`, colores de SVG, fuentes) y exige que texto, marcado, id, clases, enlaces y scripts sean idénticos. **Ejecutar antes de cada commit y al final de cada lote.**
 - ESTRICTO = `static/refutaciones/*.html` + todo `content/**/*.md` que no sea `_index.md`. ADITIVO = `_index.md`, `hugo.toml`, `layouts/`, `assets/`, `archetypes/` (pueden evolucionar para el rediseño, sin renombrar ni romper rutas).
 - Los investigadores (subagentes) solo escriben en `_proyecto/investigadores/Rxx/` y `_proyecto/dossieres/Dxx/`. La integración en `static/` y `content/` la hace únicamente el director.
 

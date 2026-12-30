@@ -5,331 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>El Ángel del Señor es Yahvé</title>
   <style>
-    /* ── Reset & base ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --ink:        #1a1a2e;
-      --ink-mid:    #2d2d5e;
-      --ink-light:  #4a4a6a;
-      --ink-muted:  #666677;
-      --accent:     #6b5ce7;
-      --accent-soft:#e8e5ff;
-      --gold:       #b5860d;
-      --gold-soft:  #fdf6e3;
-      --green-dark: #1a3a1a;
-      --green-soft: #eaf5ea;
-      --border:     #d0ceee;
-      --bg:         #fafafa;
-      --white:      #ffffff;
-      --serif: 'Georgia', 'Times New Roman', serif;
-      --sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.75;
-      color: var(--ink);
-      background: var(--bg);
-    }
-
-    /* ── Layout ── */
-    .page-wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 2rem 6rem;
-    }
-
-    /* ── Cover ── */
-    .cover {
-      text-align: center;
-      padding: 7rem 2rem 5rem;
-      background: linear-gradient(160deg, #1a1a2e 0%, #2d2d5e 60%, #4a4a6a 100%);
-      color: var(--white);
-      margin-bottom: 0;
-    }
-    .cover h1 {
-      font-family: var(--serif);
-      font-size: 2.6rem;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: 0.02em;
-      margin-bottom: 1.4rem;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
-    }
-    .cover-rule {
-      width: 120px;
-      border: none;
-      border-top: 2px solid rgba(255,255,255,0.45);
-      margin: 0 auto 1.5rem;
-    }
-    .cover-sub {
-      font-size: 1.15rem;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.85);
-      margin-bottom: 0.5rem;
-    }
-    .cover-auth {
-      font-size: 0.95rem;
-      color: rgba(255,255,255,0.55);
-      font-style: italic;
-      margin-top: 0.3rem;
-    }
-
-    /* ── Table of contents ── */
-    .toc {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem 2.5rem;
-      margin: 3rem 0;
-    }
-    .toc h2 {
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-light);
-      margin-bottom: 1.2rem;
-      font-family: var(--sans);
-    }
-    .toc ol { padding-left: 1.4rem; }
-    .toc li { margin-bottom: 0.4rem; }
-    .toc a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.97rem;
-      font-family: var(--sans);
-    }
-    .toc a:hover { text-decoration: underline; }
-    .toc .toc-sub { padding-left: 1.2rem; list-style-type: lower-alpha; }
-    .toc .toc-sub li { margin-bottom: 0.25rem; }
-
-    /* ── Part divider ── */
-    .part-divider {
-      background: linear-gradient(135deg, var(--ink) 0%, var(--ink-mid) 100%);
-      color: var(--white);
-      padding: 2.5rem 2.5rem;
-      border-radius: 10px;
-      margin: 4rem 0 2.5rem;
-    }
-    .part-divider h2 {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: 0.01em;
-    }
-
-    /* ── Section headings ── */
-    h2.section-h2 {
-      font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--ink-mid);
-      margin: 3rem 0 1rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 2px solid var(--border);
-    }
-    h3.section-h3 {
-      font-family: var(--sans);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink-light);
-      margin: 2.2rem 0 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* ── Body text ── */
-    p {
-      margin-bottom: 1rem;
-      text-align: justify;
-      hyphens: auto;
-    }
-
-    /* ── Block quote / cited passage ── */
-    blockquote {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 0 6px 6px 0;
-      padding: 1rem 1.4rem;
-      margin: 1.4rem 0;
-      color: var(--ink-mid);
-      font-size: 0.97rem;
-      line-height: 1.7;
-    }
-    blockquote p { margin-bottom: 0; text-align: left; }
-
-    /* ── Verse reference ── */
-    .verse {
-      background: var(--gold-soft);
-      border-left: 3px solid var(--gold);
-      padding: 0.6rem 1.2rem;
-      margin: 0.8rem 0;
-      font-style: italic;
-      color: #5a4a00;
-      font-size: 0.96rem;
-      border-radius: 0 4px 4px 0;
-    }
-
-    /* ── Syllogism box ── */
-    .syllogism {
-      background: var(--green-soft);
-      border: 1px solid #b8d8b8;
-      border-left: 4px solid #4a8a4a;
-      border-radius: 0 8px 8px 0;
-      padding: 1.2rem 1.5rem;
-      margin: 1.5rem 0;
-    }
-    .syllogism p { margin-bottom: 0.5rem; text-align: left; }
-    .syllogism .s-premise { color: var(--green-dark); }
-    .syllogism .s-conc {
-      color: var(--green-dark);
-      font-weight: 700;
-      border-top: 1px solid #b8d8b8;
-      margin-top: 0.7rem;
-      padding-top: 0.7rem;
-    }
-
-    /* ── Bullet lists ── */
-    ul.content-list {
-      list-style: none;
-      padding: 0;
-      margin: 0.8rem 0 1rem 0;
-    }
-    ul.content-list li {
-      padding: 0.3rem 0 0.3rem 1.6rem;
-      position: relative;
-      line-height: 1.6;
-    }
-    ul.content-list li::before {
-      content: '◆';
-      position: absolute;
-      left: 0;
-      top: 0.35rem;
-      color: var(--accent);
-      font-size: 0.6rem;
-    }
-
-    /* ── Step list ── */
-    .steps { counter-reset: step; margin: 1rem 0; }
-    .step {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.2rem 1rem 3.8rem;
-      margin-bottom: 0.9rem;
-      position: relative;
-    }
-    .step::before {
-      counter-increment: step;
-      content: counter(step);
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      background: var(--accent);
-      color: var(--white);
-      font-family: var(--sans);
-      font-weight: 700;
-      font-size: 0.9rem;
-      width: 1.8rem;
-      height: 1.8rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ── Three-model table ── */
-    .model-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin: 1.5rem 0;
-    }
-    .model-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.2rem;
-    }
-    .model-card .model-letter {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--accent);
-      font-family: var(--sans);
-    }
-    .model-card h4 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink-mid);
-      margin: 0.3rem 0 0.6rem;
-      font-family: var(--sans);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .model-card p { font-size: 0.92rem; line-height: 1.6; text-align: left; }
-
-    /* ── Conclusion box ── */
-    .conclusion-box {
-      background: linear-gradient(135deg, #1a1a2e 0%, #2d2d5e 100%);
-      color: var(--white);
-      border-radius: 10px;
-      padding: 2rem 2.2rem;
-      margin: 2.5rem 0;
-    }
-    .conclusion-box p { color: rgba(255,255,255,0.92); text-align: left; }
-    .conclusion-box strong { color: var(--white); }
-
-    /* ── Horizontal rule ── */
-    hr.section-rule {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 2.5rem 0;
-    }
-    hr.heavy-rule {
-      border: none;
-      border-top: 2px solid var(--border);
-      margin: 3.5rem 0;
-    }
-
-    /* ── Greek / Hebrew inline ── */
-    .gk, .hb {
-      font-style: italic;
-      color: var(--ink-mid);
-    }
-
-    /* ── Inline bold emphasis ── */
-    strong { color: var(--ink); }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 2.5rem 0 1rem;
-      color: var(--ink-muted);
-      font-size: 0.88rem;
-      font-style: italic;
-      border-top: 1px solid var(--border);
-      margin-top: 4rem;
-    }
-
-    /* ── Print ── */
-    @media print {
-      .cover { background: #1a1a2e !important; -webkit-print-color-adjust: exact; }
-      .part-divider { background: #1a1a2e !important; -webkit-print-color-adjust: exact; }
-      body { font-size: 13px; }
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .cover h1 { font-size: 1.8rem; }
-      .page-wrap { padding: 0 1rem 4rem; }
-      .model-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink: var(--ds-text); --ink-mid: var(--ds-accent-text); --ink-light: var(--ds-accent-text); --ink-muted: var(--ds-text-3); --accent: var(--ds-accent-text); --accent-soft: var(--ds-text); --gold: var(--ds-amber-text); --gold-soft: var(--ds-text); --green-dark: var(--ds-green-text); --green-soft: var(--ds-text); --border: var(--ds-text); --bg: var(--ds-text); --white: var(--ds-text); --serif: var(--ds-sans); --sans: var(--ds-sans); }
+html { scroll-behavior: smooth; }
+body { font-family: var(--ds-sans); font-size: 17px; line-height: 1.75; color: var(--ds-text); background: var(--ds-bg); }
+.page-wrap { max-width: 860px; margin: 0 auto; padding: 0 2rem 6rem; }
+.cover { text-align: center; padding: 7rem 2rem 5rem; background: var(--ds-bg); color: var(--ds-text); margin-bottom: 0; }
+.cover h1 { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; line-height: 1.25; letter-spacing: -.018em; margin-bottom: 1.4rem; }
+.cover-rule { width: 120px; border: none; border-top: 1px solid var(--ds-border); margin: 0 auto 1.5rem; }
+.cover-sub { font-size: 1.15rem; line-height: 1.6; color: var(--ds-text); margin-bottom: 0.5rem; }
+.cover-auth { font-size: 0.95rem; color: var(--ds-text-2); font-style: italic; margin-top: 0.3rem; }
+.toc { background: var(--ds-bg); border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); padding: 2rem 2.5rem; margin: 3rem 0; }
+.toc h2 { font-size: 1rem; text-transform: none; letter-spacing: .04em; color: var(--ds-text-2); margin-bottom: 1.2rem; font-family: var(--ds-sans); }
+.toc ol { padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.4rem; }
+.toc a { color: var(--ds-text-2); text-decoration: none; font-size: 0.97rem; font-family: var(--ds-sans); }
+.toc a:hover { text-decoration: underline; }
+.toc .toc-sub { padding-left: 1.2rem; list-style-type: lower-alpha; }
+.toc .toc-sub li { margin-bottom: 0.25rem; }
+.part-divider { background: var(--ds-accent-tint); color: var(--ds-text); padding: 2.5rem 2.5rem; border-radius: var(--ds-r-m); margin: 4rem 0 2.5rem; }
+.part-divider h2 { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 650; line-height: 1.3; letter-spacing: -.018em; }
+h2.section-h2 { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 650; color: var(--ds-text); margin: 3rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--ds-border); }
+h3.section-h3 { font-family: var(--ds-sans); font-size: 1.05rem; font-weight: 650; color: var(--ds-text); margin: 2.2rem 0 0.7rem; text-transform: none; letter-spacing: -.018em; }
+p { margin-bottom: 1rem; text-align: start; hyphens: auto; }
+blockquote { background: var(--ds-surface); border-radius: var(--ds-r-m); padding: 1rem 1.4rem; margin: 1.4rem 0; color: var(--ds-accent-text); font-size: 0.97rem; line-height: 1.7; border: 1px solid var(--ds-accent-line); }
+blockquote p { margin-bottom: 0; text-align: left; }
+.verse { background: var(--ds-surface); padding: 0.6rem 1.2rem; margin: 0.8rem 0; font-style: italic; color: var(--ds-amber-text); font-size: 0.96rem; border-radius: var(--ds-r-m); border: 1px solid var(--ds-amber-line); }
+.syllogism { background: var(--ds-surface); border-radius: var(--ds-r-m); padding: 1.2rem 1.5rem; margin: 1.5rem 0; border: 1px solid var(--ds-green-line); }
+.syllogism p { margin-bottom: 0.5rem; text-align: left; }
+.syllogism .s-premise { color: var(--ds-green-text); }
+.syllogism .s-conc { color: var(--ds-green-text); font-weight: 600; border-top: 1px solid var(--ds-border); margin-top: 0.7rem; padding-top: 0.7rem; }
+ul.content-list { list-style: none; padding: 0; margin: 0.8rem 0 1rem 0; }
+ul.content-list li { padding: 0.3rem 0 0.3rem 1.6rem; position: relative; line-height: 1.6; }
+ul.content-list li::before { content: '◆'; position: absolute; left: 0; top: 0.35rem; color: var(--ds-accent-text); font-size: 0.6rem; }
+.steps { counter-reset: step; margin: 1rem 0; }
+.step { background: var(--ds-bg); border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); padding: 1rem 1.2rem 1rem 3.8rem; margin-bottom: 0.9rem; position: relative; }
+.step::before { counter-increment: step; content: counter(step); position: absolute; left: 1rem; top: 1rem; background: var(--ds-accent-tint); color: var(--ds-text); font-family: var(--ds-sans); font-weight: 600; font-size: 0.9rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.model-card { background: var(--ds-bg); border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); padding: 1.2rem; }
+.model-card .model-letter { font-size: 1.5rem; font-weight: 600; color: var(--ds-accent-text); font-family: var(--ds-sans); }
+.model-card h4 { font-size: 0.9rem; font-weight: 650; color: var(--ds-text); margin: 0.3rem 0 0.6rem; font-family: var(--ds-sans); text-transform: none; letter-spacing: -.018em; }
+.model-card p { font-size: 0.92rem; line-height: 1.6; text-align: left; }
+.conclusion-box { background: var(--ds-accent-tint); color: var(--ds-text); border-radius: var(--ds-r-m); padding: 2rem 2.2rem; margin: 2.5rem 0; }
+.conclusion-box p { color: var(--ds-text); text-align: left; }
+.conclusion-box strong { color: var(--ds-text); }
+hr.section-rule { border: none; border-top: 1px solid var(--ds-border); margin: 2.5rem 0; }
+hr.heavy-rule { border: none; border-top: 1px solid var(--ds-border); margin: 3.5rem 0; }
+.gk, .hb { font-style: italic; color: var(--ds-accent-text); }
+strong { color: var(--ds-text); }
+footer { text-align: center; padding: 2.5rem 0 1rem; color: var(--ds-text-3); font-size: 0.88rem; font-style: italic; border-top: 1px solid var(--ds-border); margin-top: 4rem; }
+@media print {
+  .cover { background: var(--ds-bg) !important; -webkit-print-color-adjust: exact; }
+  .part-divider { background: var(--ds-surface) !important; -webkit-print-color-adjust: exact; }
+  body { font-size: 13px; }
+}
+@media (max-width: 600px) {
+  .cover h1 { font-size: var(--ds-h1); }
+  .page-wrap { padding: 0 1rem 4rem; }
+  .model-grid { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -793,7 +532,7 @@
 
 <div class="part-divider" id="segunda">
   <h2>SEGUNDA PARTE</h2>
-  <p style="margin-top:0.7rem; color:rgba(255,255,255,0.8); font-size:1.05rem;">LA OBJECIÓN METODOLÓGICA: ¿ES ARBITRARIO RAZONAR DESDE EL CONTEXTO?</p>
+  <p style="margin-top:0.7rem;color:var(--ds-text);font-size:1.05rem">LA OBJECIÓN METODOLÓGICA: ¿ES ARBITRARIO RAZONAR DESDE EL CONTEXTO?</p>
 </div>
 
 <h3 class="section-h3">El problema que se plantea, formulado con precisión</h3>
@@ -889,7 +628,7 @@
 
 <footer>
   <p><em>Fin del documento</em></p>
-  <p style="margin-top:0.5rem;">Apologética Católica · Junio de 2026</p>
+  <p style="margin-top:0.5rem">Apologética Católica · Junio de 2026</p>
 </footer>
 
 </body>

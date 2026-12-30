@@ -37,6 +37,12 @@ Guarda en tu carpeta `fuentes.json` (array). Un objeto por fuente:
 ```
 Mínimo orientativo: 25 fuentes, de las cuales ≥ 8 primarias verificadas y ≥ 6 estudios académicos.
 
+### Lectura literal de fuentes (autorizada por el propietario el 2026-11-15)
+Para leer el TEXTO EXACTO de una página o PDF público usa, desde la raíz del repositorio:
+`python _proyecto/scripts/leer_fuente.py "<URL>" "_proyecto/dossieres/<Dxx-slug>" --buscar "palabra o frase"`
+Guarda una copia de trabajo en `fuentes_raw\` y muestra los pasajes con contexto. Es la vía preferente para verificar citas:
+una fuente es `VERIFICADA` cuando has visto así su texto. Si el sitio bloquea (403, captcha, texto vacío), no insistas.
+
 ### Aviso sobre citas literales (importante)
 La herramienta WebFetch suele devolver **resúmenes o paráfrasis**, no el texto de la página. Para obtener texto literal, pídeselo
 expresamente en la instrucción («Copia literalmente, sin resumir ni traducir, el párrafo que contiene…; si no puedes devolver el

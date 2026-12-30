@@ -6,238 +6,100 @@
 <title>Josías y el Libro de la Ley — Refutación Apologética</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --navy:      #1B2A4A;
-  --navy-mid:  #243660;
-  --gold:      #C9A84C;
-  --gold-lt:   #E2C97A;
-  --gold-dim:  rgba(201,168,76,0.13);
-  --cream:     #F7F3ED;
-  --text:      #1E1E2E;
-  --text-mid:  #3A3A50;
-  --text-lt:   #6A6A80;
-  --crimson:   #8B1A1A;
-  --cbg:       rgba(139,26,26,0.07);
-  --green:     #1A5C2E;
-  --gbg:       rgba(26,92,46,0.07);
-  --sw:        272px;
-  --hh:        52px;   /* header height */
-}
-
+:root { --navy: var(--ds-accent-text); --navy-mid: var(--ds-accent-text); --gold: var(--ds-amber-text); --gold-lt: var(--ds-amber-text); --gold-dim: var(--ds-ghost); --cream: var(--ds-text); --text: var(--ds-text); --text-mid: var(--ds-text); --text-lt: var(--ds-text-3); --crimson: var(--ds-red-text); --cbg: var(--ds-ghost); --green: var(--ds-green-text); --gbg: var(--ds-ghost); --sw: 272px; --hh: 52px; }
 html { scroll-behavior: smooth; }
-body { font-family: Georgia,'Times New Roman',serif; background: var(--cream); color: var(--text); font-size: 16px; line-height: 1.75; }
-
-/* ── TOP BAR ── */
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--hh);
-  background: var(--navy); z-index: 500;
-  display: flex; align-items: center; gap: 14px;
-  padding: 0 20px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
-}
-
-.hamburger {
-  width: 38px; height: 38px;
-  background: rgba(201,168,76,0.15);
-  border: 1px solid rgba(201,168,76,0.35);
-  border-radius: 6px;
-  cursor: pointer;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 5px;
-  flex-shrink: 0;
-  transition: background 0.2s;
-}
-.hamburger:hover { background: rgba(201,168,76,0.28); }
-.hamburger span {
-  display: block; width: 18px; height: 2px;
-  background: var(--gold); border-radius: 2px;
-  transition: all 0.28s ease;
-  transform-origin: center;
-}
-/* X state */
+body { font-family: var(--ds-sans); background: var(--ds-bg); color: var(--ds-text); font-size: 16px; line-height: 1.75; }
+.topbar { position: fixed; top: 0; left: 0; right: 0; height: var(--hh); background: var(--ds-surface); z-index: 500; display: flex; align-items: center; gap: 14px; padding: 0 20px; }
+.hamburger { width: 38px; height: 38px; background: var(--ds-amber-tint); border: 1px solid var(--ds-amber-line); border-radius: var(--ds-r-s); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; transition: background 0.2s; }
+.hamburger:hover { background: var(--ds-amber-tint); }
+.hamburger span { display: block; width: 18px; height: 2px; background: var(--ds-amber-solid); border-radius: var(--ds-r-s); transition: all 0.28s ease; transform-origin: center; }
 .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-.topbar-title {
-  font-family: system-ui, sans-serif;
-  font-size: 11px; letter-spacing: 2px;
-  text-transform: uppercase; color: rgba(247,243,237,0.6);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+.topbar-title { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-badge { margin-left: auto; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); border: 1px solid var(--ds-accent-line); padding: 3px 9px; border-radius: var(--ds-r-s); white-space: nowrap; display: none; }
+@media (min-width: 600px) {
+  .topbar-badge { display: block; }
 }
-.topbar-badge {
-  margin-left: auto;
-  font-family: system-ui, sans-serif; font-size: 9px;
-  letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--gold); border: 1px solid rgba(201,168,76,0.3);
-  padding: 3px 9px; border-radius: 3px; white-space: nowrap;
-  display: none;
-}
-@media (min-width: 600px) { .topbar-badge { display: block; } }
-
-/* ── OVERLAY ── */
-.overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.48);
-  z-index: 390; opacity: 0; pointer-events: none;
-  transition: opacity 0.3s;
-}
+.overlay { position: fixed; inset: 0; background: var(--ds-scrim); z-index: 390; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .overlay.show { opacity: 1; pointer-events: auto; }
-
-/* ── SIDEBAR ── */
-.sidebar {
-  position: fixed; top: 0; left: 0; bottom: 0;
-  width: var(--sw);
-  background: var(--navy);
-  z-index: 400;
-  display: flex; flex-direction: column;
-  transform: translateX(-100%);
-  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
-  overflow-y: auto;
-  padding-top: var(--hh);
-}
+.sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: var(--sw); background: var(--ds-surface); z-index: 400; display: flex; flex-direction: column; transform: translateX(-100%); transition: transform 0.3s cubic-bezier(.4,0,.2,1); overflow-y: auto; padding-top: var(--hh); }
 .sidebar.open { transform: translateX(0); }
 .sidebar::-webkit-scrollbar { width: 4px; }
-.sidebar::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.25); border-radius: 2px; }
-
-.sb-brand {
-  padding: 20px 20px 16px;
-  border-bottom: 1px solid rgba(201,168,76,0.18);
-}
-.sb-lbl {
-  font-family: system-ui,sans-serif; font-size: 9px;
-  letter-spacing: 2.5px; text-transform: uppercase;
-  color: var(--gold); display: block; margin-bottom: 5px;
-}
-.sb-title {
-  font-size: 12.5px; color: rgba(247,243,237,0.8);
-  font-family: Georgia,serif; font-style: italic; line-height: 1.45;
-}
-
+.sidebar::-webkit-scrollbar-thumb { background: var(--ds-accent-tint); border-radius: var(--ds-r-s); }
+.sb-brand { padding: 20px 20px 16px; border-bottom: 1px solid var(--ds-accent-line); }
+.sb-lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); display: block; margin-bottom: 5px; }
+.sb-title { font-size: 12.5px; color: var(--ds-text); font-family: var(--ds-sans); font-style: italic; line-height: 1.45; }
 .toc-wrap { padding: 10px 0 28px; flex: 1; }
-.toc-cat {
-  font-family: system-ui,sans-serif; font-size: 9px;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: rgba(201,168,76,0.45); padding: 12px 20px 4px;
-}
-.toc-a {
-  display: flex; align-items: flex-start; gap: 8px;
-  padding: 7px 20px; text-decoration: none;
-  color: rgba(247,243,237,0.55); font-family: system-ui,sans-serif;
-  font-size: 12px; line-height: 1.4;
-  border-left: 2px solid transparent; transition: all 0.18s;
-}
-.toc-a:hover { color: var(--gold-lt); background: rgba(201,168,76,0.07); }
-.toc-a.active { color: var(--gold); border-left-color: var(--gold); background: rgba(201,168,76,0.1); }
-.toc-n { color: var(--gold); font-size: 9.5px; min-width: 20px; padding-top: 2px; opacity: 0.7; }
-
-/* ── MAIN ── */
+.toc-cat { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); padding: 12px 20px 4px; }
+.toc-a { display: flex; align-items: flex-start; gap: 8px; padding: 7px 20px; text-decoration: none; color: var(--ds-text-2); font-family: var(--ds-sans); font-size: 12px; line-height: 1.4; border-left: 2px solid transparent; transition: all 0.18s; }
+.toc-a:hover { color: var(--ds-accent-text); background: var(--ds-accent-tint); }
+.toc-a.active { color: var(--ds-accent-text); border-left-color: var(--ds-accent-solid); background: var(--ds-accent-tint); }
+.toc-n { color: var(--ds-accent-text); font-size: 12px; min-width: 20px; padding-top: 2px; opacity: 1; }
 .main { padding-top: var(--hh); }
-
-/* ── HERO ── */
-.hero {
-  background: var(--navy);
-  padding: 60px 64px 52px;
-  position: relative; overflow: hidden;
-}
-.hero-wm {
-  position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
-  font-size: 120px; color: rgba(201,168,76,0.05);
-  font-family: Georgia,serif; pointer-events: none; user-select: none;
-}
-.hero-ey {
-  font-family: system-ui,sans-serif; font-size: 9.5px;
-  letter-spacing: 3px; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 16px; display: block;
-}
-.hero-h1 {
-  font-size: 28px; color: var(--cream); line-height: 1.28;
-  margin-bottom: 12px; max-width: 660px; font-weight: normal;
-}
-.hero-h1 em { color: var(--gold); font-style: italic; }
-.hero-sub {
-  font-family: system-ui,sans-serif; font-size: 13px;
-  color: rgba(247,243,237,0.5); max-width: 540px; line-height: 1.65;
-}
-.hero-pills {
-  display: flex; flex-wrap: wrap; gap: 9px;
-  margin-top: 28px; padding-top: 26px;
-  border-top: 1px solid rgba(201,168,76,0.18);
-}
-.pill {
-  background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
-  border-radius: 3px; padding: 4px 11px;
-  font-family: system-ui,sans-serif; font-size: 11px; color: rgba(247,243,237,0.65);
-}
-.pill strong { color: var(--gold-lt); }
-
-/* ── CONTENT ── */
+.hero { background: var(--ds-surface); padding: 60px 64px 52px; position: relative; overflow: hidden; }
+.hero-wm { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); font-size: clamp(2.25rem, 5vw, 3.5rem); color: var(--ds-ghost); font-family: var(--ds-sans); pointer-events: none; user-select: none; }
+.hero-ey { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 16px; display: block; }
+.hero-h1 { font-size: var(--ds-h1); color: var(--ds-text); line-height: 1.28; margin-bottom: 12px; max-width: 660px; font-weight: normal; }
+.hero-h1 em { color: var(--ds-text); font-style: italic; }
+.hero-sub { font-family: var(--ds-sans); font-size: 13px; color: var(--ds-text-3); max-width: 540px; line-height: 1.65; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--ds-accent-line); }
+.pill { background: var(--ds-accent-tint); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); padding: 4px 11px; font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-2); }
+.pill strong { color: var(--ds-text); }
 .content { padding: 0 64px 96px; max-width: 920px; }
-@media (max-width: 700px) { .hero, .content { padding-left: 20px; padding-right: 20px; } }
-
-/* ── SECTION ── */
-.sec { padding: 54px 0 22px; border-bottom: 1px solid rgba(27,42,74,0.1); }
+@media (max-width: 700px) {
+  .hero, .content { padding-left: 20px; padding-right: 20px; }
+}
+.sec { padding: 54px 0 22px; border-bottom: 1px solid var(--ds-accent-line); }
 .sec:last-child { border-bottom: none; }
 .sec-hd { display: flex; align-items: baseline; gap: 13px; margin-bottom: 22px; }
-.sec-num { font-family: system-ui,sans-serif; font-size: 11px; color: var(--gold); letter-spacing: 1px; min-width: 24px; opacity: 0.85; }
-.sec-t { font-size: 20px; color: var(--navy); font-weight: normal; line-height: 1.3; border-bottom: 2px solid var(--gold); padding-bottom: 7px; flex: 1; }
-.sec-intro { color: var(--text-mid); font-size: 15.5px; margin-bottom: 20px; max-width: 730px; }
-
-/* ── PROSE ── */
-p { margin-bottom: 14px; font-size: 15.5px; color: var(--text-mid); max-width: 730px; }
-h4 { font-family: system-ui,sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); margin: 26px 0 9px; }
-
-/* ── BIBLE BLOCK ── */
-.bible { background: var(--navy); border-radius: 6px; padding: 20px 24px; margin: 20px 0; }
-.b-ref { font-family: system-ui,sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 9px; display: block; }
-.b-heb { font-size: 17px; direction: rtl; color: rgba(247,243,237,0.62); line-height: 1.9; margin-bottom: 11px; display: block; font-family: 'Times New Roman',serif; }
-.b-es { font-size: 14px; color: rgba(247,243,237,0.82); font-style: italic; line-height: 1.65; }
-
-/* ── ARABIC ── */
-.arab { background: rgba(27,42,74,0.05); border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 16px 0; }
-.arab-t { font-size: 20px; direction: rtl; color: var(--navy); line-height: 2; display: block; margin-bottom: 7px; font-family: 'Times New Roman',serif; }
-.arab-r { font-family: system-ui,sans-serif; font-size: 11px; color: var(--text-lt); font-style: italic; }
-
-/* ── SYLLOGISM ── */
-.syl { background: var(--navy); border-radius: 8px; padding: 24px 28px; margin: 24px 0; position: relative; overflow: hidden; }
-.syl::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); }
-.syl-t { font-family: system-ui,sans-serif; font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-.syl-t::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2); }
+.sec-num { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-amber-text); letter-spacing: .04em; min-width: 24px; opacity: 1; }
+.sec-t { font-size: 20px; color: var(--ds-accent-text); font-weight: normal; line-height: 1.3; border-bottom: 1px solid var(--ds-amber-line); padding-bottom: 7px; flex: 1; }
+.sec-intro { color: var(--ds-text); font-size: 15.5px; margin-bottom: 20px; max-width: 730px; }
+p { margin-bottom: 14px; font-size: 15.5px; color: var(--ds-text); max-width: 730px; }
+h4 { font-family: var(--ds-sans); font-size: 12px; letter-spacing: -.018em; text-transform: none; color: var(--ds-text); margin: 26px 0 9px; }
+.bible { background: var(--ds-surface); border-radius: var(--ds-r-s); padding: 20px 24px; margin: 20px 0; }
+.b-ref { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-amber-text); margin-bottom: 9px; display: block; }
+.b-heb { font-size: 17px; direction: rtl; color: var(--ds-text-2); line-height: 1.9; margin-bottom: 11px; display: block; font-family: var(--ds-sans); }
+.b-es { font-size: 14px; color: var(--ds-text); font-style: italic; line-height: 1.65; }
+.arab { background: var(--ds-surface); border-radius: var(--ds-r-m); padding: 16px 20px; margin: 16px 0; border: 1px solid var(--ds-amber-line); }
+.arab-t { font-size: 20px; direction: rtl; color: var(--ds-accent-text); line-height: 2; display: block; margin-bottom: 7px; font-family: var(--ds-sans); }
+.arab-r { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-3); font-style: normal; }
+.syl { background: var(--ds-surface); border-radius: var(--ds-r-m); padding: 24px 28px; margin: 24px 0; position: relative; overflow: hidden; }
+.syl::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--ds-amber-solid); }
+.syl-t { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-amber-text); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.syl-t::after { content: ''; flex: 1; height: 1px; background: var(--ds-amber-solid); }
 .syl-r { display: flex; gap: 11px; margin-bottom: 10px; align-items: flex-start; }
-.syl-l { font-family: system-ui,sans-serif; font-size: 10.5px; font-weight: 700; color: var(--gold); min-width: 24px; padding-top: 2px; }
-.syl-txt { font-size: 14px; color: rgba(247,243,237,0.82); line-height: 1.6; flex: 1; }
-.syl-c { border-top: 1px solid rgba(201,168,76,0.22); padding-top: 12px; margin-top: 12px; }
-.syl-c .syl-l { font-size: 16px; font-weight: normal; color: var(--gold-lt); }
-.syl-c .syl-txt { color: var(--cream); font-style: italic; font-size: 14.5px; }
-
-/* ── EVIDENCE CARD ── */
-.ev { background: #fff; border: 1px solid rgba(27,42,74,0.11); border-radius: 7px; padding: 18px 22px; margin: 14px 0; }
-.ev-h { font-size: 14px; font-weight: bold; color: var(--navy); margin-bottom: 7px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.badge { font-family: system-ui,sans-serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; border: 1px solid; }
-.b-gld { background: var(--gold-dim); color: #8B6914; border-color: rgba(201,168,76,0.35); }
-.b-arc { background: rgba(26,92,46,0.08); color: #1A5C2E; border-color: rgba(26,92,46,0.28); }
-.b-txt { background: rgba(27,42,74,0.06); color: var(--navy); border-color: rgba(27,42,74,0.2); }
-.ev-p { font-size: 14px; color: var(--text-mid); line-height: 1.65; max-width: none; margin: 0; }
-
-/* ── DEBATE PAIR ── */
-.obj { background: var(--cbg); border-left: 3px solid var(--crimson); padding: 14px 18px; border-radius: 0 6px 0 0; margin-bottom: 2px; }
-.ref { background: var(--gbg); border-left: 3px solid var(--green); padding: 14px 18px; border-radius: 0 0 6px 6px; margin-bottom: 16px; }
-.db-l { font-family: system-ui,sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--crimson); margin-bottom: 5px; display: block; }
-.ref .db-l { color: var(--green); }
-.db-p { font-size: 14px; line-height: 1.6; color: var(--text-mid); max-width: none; margin: 0; }
-
-/* ── TABLE ── */
-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; font-family: system-ui,sans-serif; }
-th { background: var(--navy); color: var(--gold); padding: 8px 12px; text-align: left; font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; font-weight: normal; }
-td { padding: 9px 12px; border-bottom: 1px solid rgba(27,42,74,0.08); color: var(--text-mid); line-height: 1.5; vertical-align: top; }
-tr:nth-child(even) td { background: rgba(27,42,74,0.025); }
-
-/* ── CONCLUSION ── */
-.concl { background: var(--navy); border-radius: 8px; padding: 32px 36px; margin: 28px 0; }
-.concl h3 { color: var(--gold); font-size: 17px; font-weight: normal; margin-bottom: 14px; }
-.concl p { color: rgba(247,243,237,0.78); max-width: none; font-size: 14.5px; margin-bottom: 10px; }
+.syl-l { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; color: var(--ds-amber-text); min-width: 24px; padding-top: 2px; }
+.syl-txt { font-size: 14px; color: var(--ds-text); line-height: 1.6; flex: 1; }
+.syl-c { border-top: 1px solid var(--ds-amber-line); padding-top: 12px; margin-top: 12px; }
+.syl-c .syl-l { font-size: 16px; font-weight: normal; color: var(--ds-amber-text); }
+.syl-c .syl-txt { color: var(--ds-text); font-style: italic; font-size: 14.5px; }
+.ev { background: var(--ds-bg); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); padding: 18px 22px; margin: 14px 0; }
+.ev-h { font-size: 14px; font-weight: 600; color: var(--ds-accent-text); margin-bottom: 7px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: var(--ds-r-s); border: 1px solid; }
+.b-gld { background: var(--ds-amber-tint); color: var(--ds-amber-text); border-color: var(--ds-amber-line); }
+.b-arc { background: var(--ds-green-tint); color: var(--ds-green-text); border-color: var(--ds-green-line); }
+.b-txt { background: var(--ds-surface); color: var(--ds-text-2); border-color: var(--ds-accent-line); }
+.ev-p { font-size: 14px; color: var(--ds-text); line-height: 1.65; max-width: none; margin: 0; }
+.obj { background: var(--ds-red-tint); padding: 14px 18px; border-radius: var(--ds-r-m); margin-bottom: 2px; border: 1px solid var(--ds-red-line); }
+.ref { background: var(--ds-green-tint); padding: 14px 18px; border-radius: var(--ds-r-m); margin-bottom: 16px; border: 1px solid var(--ds-green-line); }
+.db-l { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-red-text); margin-bottom: 5px; display: block; }
+.ref .db-l { color: var(--ds-green-text); }
+.db-p { font-size: 14px; line-height: 1.6; color: var(--ds-text); max-width: none; margin: 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; font-family: var(--ds-sans); }
+th { background: var(--ds-surface-2); color: var(--ds-amber-text); padding: 8px 12px; text-align: left; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: normal; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--ds-accent-line); color: var(--ds-text); line-height: 1.5; vertical-align: top; }
+tr:nth-child(even) td { background: var(--ds-surface); }
+.concl { background: var(--ds-surface); border-radius: var(--ds-r-m); padding: 32px 36px; margin: 28px 0; }
+.concl h3 { color: var(--ds-text); font-size: 17px; font-weight: normal; margin-bottom: 14px; }
+.concl p { color: var(--ds-text-2); max-width: none; font-size: 14.5px; margin-bottom: 10px; }
 .concl p:last-child { margin-bottom: 0; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -409,7 +271,7 @@ tr:nth-child(even) td { background: rgba(27,42,74,0.025); }
       <div class="ev">
         <div class="ev-h"><span class="badge b-arc">Arqueología</span>Los Rollos de Plata de Ketef Hinnom — Jerusalén, 1979</div>
         <p class="ev-p">El arqueólogo Gabriel Barkay descubrió en Ketef Hinnom (Jerusalén) dos pequeños rollos de plata enrollados, usados como amuletos funerarios. Tras un delicadísimo proceso de desenrollado en el Israel Museum, el texto reveló la <strong>Bendición Aarónica de Números 6:24-26</strong>:</p><br>
-        <p class="ev-p" style="font-style:italic;color:var(--navy);direction:rtl;font-size:17px;font-family:'Times New Roman',serif;">יְבָרֶכְךָ יְהוָה וְיִשְׁמְרֶֽךָ יָאֵר יְהוָה פָּנָיו אֵלֶיךָ וִיחֻנֶּֽךָּ יִשָּׂא יְהוָה פָּנָיו אֵלֶיךָ וְיָשֵׂם לְךָ שָׁלֽוֹם׃</p><br>
+        <p class="ev-p" style="font-style:normal;color:var(--ds-accent-text);direction:rtl;font-size:17px;font-family:var(--ds-sans)">יְבָרֶכְךָ יְהוָה וְיִשְׁמְרֶֽךָ יָאֵר יְהוָה פָּנָיו אֵלֶיךָ וִיחֻנֶּֽךָּ יִשָּׂא יְהוָה פָּנָיו אֵלֶיךָ וְיָשֵׂם לְךָ שָׁלֽוֹם׃</p><br>
         <p class="ev-p">La datación paleográfica y estratigráfica sitúa estos rollos en el <strong>siglo VII a.C.</strong> — exactamente el período de Josías. Son los <strong>manuscritos bíblicos más antiguos jamás hallados</strong>, anteriores a los Rollos del Mar Muerto por más de cuatro siglos, y su texto coincide sustancialmente con el texto masorético.</p>
       </div>
       <div class="syl">
@@ -597,9 +459,9 @@ tr:nth-child(even) td { background: rgba(27,42,74,0.025); }
       <div class="concl">
         <h3>El Episodio de Josías: Un Argumento Refutado en Ocho Frentes Independientes</h3>
         <p>El argumento islámico del tahríf basado en el hallazgo del Libro de la Ley bajo Josías falla simultáneamente en ocho niveles distintos e independientes entre sí.</p>
-        <p><strong style="color:var(--gold-lt)">1. Filológico —</strong> El verbo מָצָא no implica pérdida universal; el argumento introduce una premisa extraña al texto. <strong style="color:var(--gold-lt)">2. Textual externo —</strong> El Pentateuco Samaritano preserva el mismo Deuteronomio en tradición independiente de antes de Josías. <strong style="color:var(--gold-lt)">3. Arqueológico —</strong> Ketef Hinnom prueba uso activo del texto bíblico en ese período mediante los manuscritos más antiguos jamás hallados.</p>
-        <p><strong style="color:var(--gold-lt)">4. Profético —</strong> Los profetas del siglo VIII a.C. conocían y citaban la Torah más de un siglo antes de Josías. <strong style="color:var(--gold-lt)">5. Interno —</strong> El hallazgo en el Templo cumple exactamente el mandato de Dt 31:26, confirmando la autenticidad. <strong style="color:var(--gold-lt)">6. Psicológico —</strong> La reacción de terror de Josías es incompatible con un texto fabricado para su beneficio.</p>
-        <p><strong style="color:var(--gold-lt)">7. Epistemológico —</strong> La consulta a Hulda como verificación independiente es comportamiento diametralmente opuesto al de un conspirador. <strong style="color:var(--gold-lt)">8. Coránico —</strong> El propio Corán trata la Torah como Palabra de Allah con guía y luz, destruyendo el tahríf retroactivo con la autoridad que el propio apologista islámico invoca.</p>
+        <p><strong style="color:var(--ds-amber-text)">1. Filológico —</strong> El verbo מָצָא no implica pérdida universal; el argumento introduce una premisa extraña al texto. <strong style="color:var(--ds-amber-text)">2. Textual externo —</strong> El Pentateuco Samaritano preserva el mismo Deuteronomio en tradición independiente de antes de Josías. <strong style="color:var(--ds-amber-text)">3. Arqueológico —</strong> Ketef Hinnom prueba uso activo del texto bíblico en ese período mediante los manuscritos más antiguos jamás hallados.</p>
+        <p><strong style="color:var(--ds-amber-text)">4. Profético —</strong> Los profetas del siglo VIII a.C. conocían y citaban la Torah más de un siglo antes de Josías. <strong style="color:var(--ds-amber-text)">5. Interno —</strong> El hallazgo en el Templo cumple exactamente el mandato de Dt 31:26, confirmando la autenticidad. <strong style="color:var(--ds-amber-text)">6. Psicológico —</strong> La reacción de terror de Josías es incompatible con un texto fabricado para su beneficio.</p>
+        <p><strong style="color:var(--ds-amber-text)">7. Epistemológico —</strong> La consulta a Hulda como verificación independiente es comportamiento diametralmente opuesto al de un conspirador. <strong style="color:var(--ds-amber-text)">8. Coránico —</strong> El propio Corán trata la Torah como Palabra de Allah con guía y luz, destruyendo el tahríf retroactivo con la autoridad que el propio apologista islámico invoca.</p>
         <p>Un argumento que falla en cada uno de sus frentes posibles no es simplemente débil: es insostenible. El episodio de Josías, leído en su contexto bíblico, filológico, histórico, arqueológico y comparativo, es plenamente coherente con una Torah auténtica, antigua y fielmente transmitida.</p>
       </div>
     </div>
