@@ -5,210 +5,131 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Concilios de Constantinopla I, II y III — Historia Completa</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;400;600&display=swap');
-
-  :root {
-    --negro: #0a0a0a;
-    --negro-panel: #1a1a1a;
-    --negro-card: #222222;
-    --amarillo-oro: #F5C518;
-    --amarillo-tenue: #c9a227;
-    --amarillo-brillante: #ffe566;
-    --blanco: #ffffff;
-    --blanco-hueso: #f5f5f0;
-    --blanco-gris: #e0e0d8;
-    --gris-texto: #b0b0a0;
-    --borde: #2a2a2a;
-    --borde-oro: rgba(245,197,24,0.3);
-    --cp1-color: #F5C518;
-    --cp2-color: #E8A020;
-    --cp3-color: #D4881A;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--negro); color: var(--blanco-hueso); font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.8; }
-
-  /* ── NAV ── */
-  #nav-toggle {
-    position: fixed; top: 18px; left: 18px; z-index: 999;
-    background: var(--amarillo-oro); color: var(--negro); border: none;
-    padding: 10px 16px; font-family: 'Oswald', sans-serif; font-size: 14px;
-    font-weight: 600; cursor: pointer; border-radius: 3px; letter-spacing: 1px;
-    box-shadow: 0 2px 12px rgba(245,197,24,0.4); transition: background 0.2s;
-  }
-  #nav-toggle:hover { background: var(--amarillo-brillante); }
-  #sidebar {
-    position: fixed; top: 0; left: -360px; width: 360px; height: 100vh;
-    background: var(--negro-panel); border-right: 2px solid var(--amarillo-oro);
-    z-index: 998; overflow-y: auto; transition: left 0.35s cubic-bezier(.4,0,.2,1);
-    padding: 68px 0 30px;
-  }
-  #sidebar.open { left: 0; }
-  #sidebar h3 {
-    font-family: 'Cinzel', serif; color: var(--amarillo-oro); font-size: 10px;
-    letter-spacing: 3px; text-transform: uppercase; padding: 0 24px 10px;
-    border-bottom: 1px solid var(--borde-oro); margin-bottom: 6px;
-  }
-  .nav-lbl {
-    display: block; font-family: 'Cinzel', serif; font-size: 11px;
-    letter-spacing: 2px; text-transform: uppercase; padding: 12px 24px 5px;
-  }
-  .nav-cp1 { color: var(--cp1-color); border-left: 3px solid var(--cp1-color); }
-  .nav-cp2 { color: var(--cp2-color); border-left: 3px solid var(--cp2-color); }
-  .nav-cp3 { color: var(--cp3-color); border-left: 3px solid var(--cp3-color); }
-  #sidebar ul { list-style: none; }
-  #sidebar ul li a {
-    display: block; padding: 8px 24px; color: var(--blanco-gris); text-decoration: none;
-    font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 300;
-    letter-spacing: 0.5px; border-left: 3px solid transparent; transition: all 0.2s;
-  }
-  #sidebar ul li a:hover { color: var(--amarillo-oro); background: rgba(245,197,24,0.07); border-left-color: var(--amarillo-oro); }
-  #sidebar ul li.sub a { padding-left: 40px; font-size: 12px; }
-  #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 997; }
-  #overlay.active { display: block; }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; text-align: center;
-    padding: 80px 40px;
-    background: radial-gradient(ellipse at 20% 0%, rgba(245,197,24,0.1) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 100%, rgba(212,136,26,0.08) 0%, transparent 50%),
-                var(--negro);
-    position: relative; overflow: hidden;
-  }
-  .hero::before {
-    content: 'Κ'; position: absolute; font-family: 'Cinzel', serif;
-    font-size: 600px; color: rgba(245,197,24,0.025);
-    top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
-  }
-  .hero-eyebrow { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 5px; color: var(--amarillo-tenue); text-transform: uppercase; margin-bottom: 20px; }
-  .hero-trio { display: flex; gap: 50px; align-items: center; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
-  .hero-c { text-align: center; }
-  .hero-c h1 { font-family: 'Cinzel', serif; font-size: clamp(24px, 3.8vw, 54px); font-weight: 900; line-height: 1.1; margin-bottom: 4px; }
-  .hero-c.cp1 h1 { color: var(--cp1-color); }
-  .hero-c.cp2 h1 { color: var(--cp2-color); }
-  .hero-c.cp3 h1 { color: var(--cp3-color); }
-  .hero-c .yr { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 3px; color: var(--gris-texto); text-transform: uppercase; }
-  .hero-sep { font-family: 'Cinzel', serif; font-size: 36px; color: rgba(255,255,255,0.07); font-weight: 900; }
-  .hero-sub { font-family: 'EB Garamond', serif; font-size: clamp(15px, 2vw, 21px); color: var(--blanco-gris); font-style: italic; max-width: 800px; line-height: 1.9; margin-bottom: 46px; }
-  .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; justify-content: center; }
-  .hero-stat { text-align: center; padding: 14px 24px; border: 1px solid var(--borde-oro); background: rgba(245,197,24,0.04); }
-  .hero-stat .num { font-family: 'Cinzel', serif; font-size: 30px; font-weight: 900; color: var(--amarillo-oro); display: block; }
-  .hero-stat .lbl { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 2px; color: var(--gris-texto); text-transform: uppercase; }
-
-  /* ── CABECERA DE CONCILIO ── */
-  .ch-wrap { max-width: 980px; margin: 0 auto; padding: 56px 40px 24px; display: flex; align-items: center; gap: 28px; }
-  .ch-bar { width: 6px; height: 80px; flex-shrink: 0; }
-  .ch-bar.cp1 { background: var(--cp1-color); }
-  .ch-bar.cp2 { background: var(--cp2-color); }
-  .ch-bar.cp3 { background: var(--cp3-color); }
-  .ch-num { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 4px; }
-  .ch-num.cp1 { color: var(--cp1-color); }
-  .ch-num.cp2 { color: var(--cp2-color); }
-  .ch-num.cp3 { color: var(--cp3-color); }
-  .ch-title { font-family: 'Cinzel', serif; font-size: clamp(24px, 3.8vw, 50px); font-weight: 900; color: var(--blanco); line-height: 1.1; }
-  .ch-sub { font-family: 'EB Garamond', serif; font-size: 17px; color: var(--gris-texto); font-style: italic; margin-top: 5px; }
-
-  /* ── SECCIONES ── */
-  section { max-width: 980px; margin: 0 auto; padding: 56px 40px; }
-  .section-divider { border: none; border-top: 1px solid var(--borde-oro); margin: 0 auto; max-width: 980px; }
-  .section-divider-thick { border: none; border-top: 3px solid var(--amarillo-oro); margin: 0 auto; max-width: 980px; }
-
-  h2 { font-family: 'Cinzel', serif; font-size: clamp(20px, 2.8vw, 36px); font-weight: 700; color: var(--blanco); margin-bottom: 8px; line-height: 1.2; }
-  h2 .h2-num { color: var(--amarillo-oro); font-size: 0.45em; letter-spacing: 3px; display: block; font-family: 'Oswald', sans-serif; font-weight: 300; margin-bottom: 4px; text-transform: uppercase; }
-  h3 { font-family: 'Cinzel', serif; font-size: clamp(15px, 1.8vw, 21px); color: var(--amarillo-oro); margin: 32px 0 12px; font-weight: 700; border-left: 3px solid var(--amarillo-oro); padding-left: 14px; }
-  h4 { font-family: 'Oswald', sans-serif; font-size: 14px; color: var(--amarillo-tenue); letter-spacing: 1px; text-transform: uppercase; margin: 20px 0 8px; }
-  p { margin-bottom: 16px; color: var(--blanco-gris); }
-
-  /* ── CITA ── */
-  .quote { background: var(--negro-card); border-left: 4px solid var(--amarillo-oro); padding: 20px 26px; margin: 22px 0; border-radius: 0 4px 4px 0; position: relative; }
-  .quote::before { content: '\201C'; font-family: 'Cinzel', serif; font-size: 72px; color: rgba(245,197,24,0.12); position: absolute; top: -8px; left: 8px; line-height: 1; }
-  .quote-text { font-style: italic; color: var(--blanco-hueso); font-size: 16px; line-height: 1.85; margin-bottom: 10px; }
-  .quote-source { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 1.5px; color: var(--amarillo-tenue); text-transform: uppercase; }
-
-  /* ── CARDS ── */
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; margin: 20px 0; }
-  .card { background: var(--negro-card); border: 1px solid var(--borde); padding: 20px; border-top: 3px solid var(--amarillo-oro); transition: transform 0.2s; }
-  .card:hover { transform: translateY(-2px); }
-  .card-name { font-family: 'Cinzel', serif; font-size: 14px; color: var(--blanco); margin-bottom: 4px; font-weight: 700; }
-  .card-role { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 2px; color: var(--amarillo-tenue); text-transform: uppercase; margin-bottom: 8px; }
-  .card-desc { font-size: 13.5px; color: var(--gris-texto); line-height: 1.7; }
-
-  /* ── TIMELINE ── */
-  .timeline { position: relative; padding: 8px 0; margin: 20px 0; }
-  .timeline::before { content: ''; position: absolute; left: 26px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--amarillo-oro), transparent); }
-  .tl-item { display: flex; gap: 26px; margin-bottom: 28px; padding-left: 64px; position: relative; }
-  .tl-dot { position: absolute; left: 16px; top: 4px; width: 20px; height: 20px; background: var(--amarillo-oro); border-radius: 50%; border: 3px solid var(--negro); box-shadow: 0 0 0 2px var(--amarillo-oro); }
-  .tl-content { flex: 1; }
-  .tl-year { font-family: 'Cinzel', serif; font-size: 12px; color: var(--amarillo-oro); font-weight: 700; margin-bottom: 3px; }
-  .tl-title { font-family: 'Oswald', sans-serif; font-size: 15px; color: var(--blanco); font-weight: 600; margin-bottom: 4px; }
-  .tl-body { font-size: 14px; color: var(--gris-texto); }
-
-  /* ── TABLA ── */
-  .table-wrap { overflow-x: auto; margin: 18px 0; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  thead th { background: var(--amarillo-oro); color: var(--negro); font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 11px 13px; text-align: left; font-size: 11px; }
-  tbody tr { border-bottom: 1px solid var(--borde); }
-  tbody tr:hover { background: rgba(245,197,24,0.05); }
-  tbody td { padding: 10px 13px; color: var(--blanco-gris); vertical-align: top; }
-  tbody td:first-child { color: var(--amarillo-tenue); font-family: 'Oswald', sans-serif; font-size: 12px; }
-
-  /* ── HIGHLIGHT ── */
-  .highlight { background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(245,197,24,0.03)); border: 1px solid var(--borde-oro); padding: 24px 28px; margin: 22px 0; border-radius: 4px; }
-  .highlight.danger { background: linear-gradient(135deg, rgba(200,50,50,0.1), rgba(200,50,50,0.04)); border-color: rgba(200,80,80,0.4); }
-  .highlight.success { background: linear-gradient(135deg, rgba(50,180,100,0.08), rgba(50,180,100,0.03)); border-color: rgba(50,180,100,0.3); }
-  .highlight-title { font-family: 'Cinzel', serif; font-size: 12px; color: var(--amarillo-oro); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; font-weight: 700; }
-  .highlight.danger .highlight-title { color: #e06060; }
-  .highlight.success .highlight-title { color: #50c878; }
-
-  /* ── HEREJÍA CARDS ── */
-  .heresy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; margin: 20px 0; }
-  .heresy-card { background: var(--negro-panel); border: 1px solid var(--borde); border-left: 4px solid; padding: 16px 18px; }
-  .heresy-card.bad { border-left-color: #cc4444; }
-  .heresy-card.good { border-left-color: #50c878; }
-  .heresy-card.neutral { border-left-color: var(--amarillo-oro); }
-  .heresy-name { font-family: 'Cinzel', serif; color: var(--blanco); font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-  .heresy-label { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
-  .heresy-card.bad .heresy-label { color: #cc4444; }
-  .heresy-card.good .heresy-label { color: #50c878; }
-  .heresy-card.neutral .heresy-label { color: var(--amarillo-tenue); }
-  .heresy-desc { font-size: 13.5px; color: var(--gris-texto); line-height: 1.7; }
-
-  /* ── TABS ── */
-  .sesion-tabs { display: flex; gap: 5px; flex-wrap: wrap; border-bottom: 2px solid var(--borde-oro); margin-bottom: 0; }
-  .sesion-tab { background: var(--negro-card); color: var(--gris-texto); border: 1px solid var(--borde); border-bottom: none; padding: 8px 14px; font-family: 'Oswald', sans-serif; font-size: 12px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; }
-  .sesion-tab:hover, .sesion-tab.active { background: var(--amarillo-oro); color: var(--negro); border-color: var(--amarillo-oro); font-weight: 600; }
-  .sesion-content { display: none; background: var(--negro-card); border: 1px solid var(--borde-oro); border-top: none; padding: 22px; }
-  .sesion-content.active { display: block; }
-
-  /* ── DOGMA BOX ── */
-  .dogma-box { border: 2px solid var(--amarillo-oro); padding: 32px 36px; margin: 28px 0; background: rgba(245,197,24,0.04); position: relative; }
-  .dogma-box::before { content: 'DEFINITIO FIDEI'; position: absolute; top: -13px; left: 26px; background: var(--negro); padding: 0 10px; font-family: 'Cinzel', serif; font-size: 10px; color: var(--amarillo-oro); letter-spacing: 3px; }
-  .dogma-text { font-size: 16.5px; line-height: 1.95; color: var(--blanco-hueso); font-style: italic; }
-
-  /* ── PERSONA ── */
-  .persona-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
-  .persona-card { background: var(--negro-panel); border: 1px solid var(--borde); border-left: 4px solid var(--amarillo-oro); padding: 16px 18px; }
-  .persona-name { font-family: 'Cinzel', serif; color: var(--blanco); font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-  .persona-dates { font-family: 'Oswald', sans-serif; font-size: 10px; color: var(--amarillo-tenue); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 7px; }
-  .persona-quote { font-style: italic; font-size: 13.5px; color: var(--blanco-gris); line-height: 1.7; margin-bottom: 6px; border-left: 2px solid rgba(245,197,24,0.3); padding-left: 10px; }
-  .persona-ref { font-family: 'Oswald', sans-serif; font-size: 10px; color: var(--gris-texto); }
-
-  .lead { font-size: 18px; color: var(--blanco-gris); line-height: 1.9; font-style: italic; margin-bottom: 26px; border-left: 3px solid var(--amarillo-oro); padding-left: 18px; }
-  .gold { color: var(--amarillo-oro); }
-
-  footer { background: var(--negro-panel); border-top: 2px solid var(--amarillo-oro); text-align: center; padding: 46px 40px; }
-  footer p { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--gris-texto); text-transform: uppercase; }
-
-  @media (max-width: 640px) {
-    section { padding: 36px 18px; }
-    #sidebar { width: 88vw; }
-    .hero-trio { gap: 24px; }
-    .ch-wrap { padding: 36px 18px 16px; }
-  }
+:root { --negro: var(--ds-text); --negro-panel: var(--ds-text); --negro-card: var(--ds-text); --amarillo-oro: var(--ds-accent-text); --amarillo-tenue: var(--ds-accent-text); --amarillo-brillante: var(--ds-accent-text); --blanco: var(--ds-text); --blanco-hueso: var(--ds-text); --blanco-gris: var(--ds-text); --gris-texto: var(--ds-text-2); --borde: var(--ds-text); --borde-oro: var(--ds-accent-text); --cp1-color: var(--ds-accent-text); --cp2-color: var(--ds-accent-text); --cp3-color: var(--ds-accent-text); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-sans); font-size: 17px; line-height: 1.8; }
+#nav-toggle { position: fixed; top: 18px; left: 18px; z-index: 999; background: var(--ds-accent-tint); color: var(--ds-text); border: none; padding: 10px 16px; font-family: var(--ds-sans); font-size: 14px; font-weight: 600; cursor: pointer; border-radius: var(--ds-r-s); letter-spacing: .04em; box-shadow: var(--ds-shadow); transition: background 0.2s; }
+#nav-toggle:hover { background: var(--ds-accent-tint); }
+#sidebar { position: fixed; top: 0; left: -360px; width: 360px; height: 100vh; background: var(--ds-surface); border-right: 2px solid var(--ds-accent-solid); z-index: 998; overflow-y: auto; transition: left 0.35s cubic-bezier(.4,0,.2,1); padding: 68px 0 30px; }
+#sidebar.open { left: 0; }
+#sidebar h3 { font-family: var(--ds-sans); color: var(--ds-text-2); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 0 24px 10px; border-bottom: 1px solid var(--ds-accent-line); margin-bottom: 6px; }
+.nav-lbl { display: block; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 12px 24px 5px; }
+.nav-cp1 { color: var(--ds-accent-text); border-left: 2px solid var(--ds-accent-solid); }
+.nav-cp2 { color: var(--ds-accent-text); border-left: 2px solid var(--ds-accent-solid); }
+.nav-cp3 { color: var(--ds-accent-text); border-left: 2px solid var(--ds-accent-solid); }
+#sidebar ul { list-style: none; }
+#sidebar ul li a { display: block; padding: 8px 24px; color: var(--ds-text-2); text-decoration: none; font-family: var(--ds-sans); font-size: 13px; font-weight: 400; letter-spacing: 0.5px; border-left: 2px solid transparent; transition: all 0.2s; }
+#sidebar ul li a:hover { color: var(--ds-accent-text); background: var(--ds-accent-tint); border-left-color: var(--ds-accent-solid); }
+#sidebar ul li.sub a { padding-left: 40px; font-size: 12px; }
+#overlay { display: none; position: fixed; inset: 0; background: var(--ds-scrim); z-index: 997; }
+#overlay.active { display: block; }
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 40px; background: var(--ds-surface); position: relative; overflow: hidden; }
+.hero::before { content: 'Κ'; position: absolute; font-family: var(--ds-sans); font-size: 600px; color: var(--ds-ghost); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+.hero-eyebrow { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 20px; }
+.hero-trio { display: flex; gap: 50px; align-items: center; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
+.hero-c { text-align: center; }
+.hero-c h1 { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; line-height: 1.1; margin-bottom: 4px; }
+.hero-c.cp1 h1 { color: var(--ds-text); }
+.hero-c.cp2 h1 { color: var(--ds-text); }
+.hero-c.cp3 h1 { color: var(--ds-text); }
+.hero-c .yr { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; }
+.hero-sep { font-family: var(--ds-sans); font-size: 36px; color: var(--ds-ghost); font-weight: 600; }
+.hero-sub { font-family: var(--ds-sans); font-size: clamp(15px, 2vw, 21px); color: var(--ds-text); font-style: italic; max-width: 800px; line-height: 1.9; margin-bottom: 46px; }
+.hero-stats { display: flex; gap: 36px; flex-wrap: wrap; justify-content: center; }
+.hero-stat { text-align: center; padding: 14px 24px; border: 1px solid var(--ds-accent-line); background: var(--ds-surface); }
+.hero-stat .num { font-family: var(--ds-sans); font-size: 30px; font-weight: 600; color: var(--ds-accent-text); display: block; }
+.hero-stat .lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; }
+.ch-wrap { max-width: 980px; margin: 0 auto; padding: 56px 40px 24px; display: flex; align-items: center; gap: 28px; }
+.ch-bar { width: 6px; height: 80px; flex-shrink: 0; }
+.ch-bar.cp1 { background: var(--ds-accent-tint); }
+.ch-bar.cp2 { background: var(--ds-accent-tint); }
+.ch-bar.cp3 { background: var(--ds-accent-tint); }
+.ch-num { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.ch-num.cp1 { color: var(--ds-accent-text); }
+.ch-num.cp2 { color: var(--ds-accent-text); }
+.ch-num.cp3 { color: var(--ds-accent-text); }
+.ch-title { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 650; color: var(--ds-text); line-height: 1.1; }
+.ch-sub { font-family: var(--ds-sans); font-size: 17px; color: var(--ds-text-2); font-style: italic; margin-top: 5px; }
+section { max-width: 980px; margin: 0 auto; padding: 56px 40px; }
+.section-divider { border: none; border-top: 1px solid var(--ds-accent-line); margin: 0 auto; max-width: 980px; }
+.section-divider-thick { border: none; border-top: 1px solid var(--ds-accent-line); margin: 0 auto; max-width: 980px; }
+h2 { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 650; color: var(--ds-text); margin-bottom: 8px; line-height: 1.2; }
+h2 .h2-num { color: var(--ds-accent-text); font-size: 0.45em; letter-spacing: .04em; display: block; font-family: var(--ds-sans); font-weight: 400; margin-bottom: 4px; text-transform: uppercase; }
+h3 { font-family: var(--ds-sans); font-size: var(--ds-h3); color: var(--ds-text); margin: 32px 0 12px; font-weight: 650; border-left: 2px solid var(--ds-accent-solid); padding-left: 14px; }
+h4 { font-family: var(--ds-sans); font-size: 14px; color: var(--ds-text); letter-spacing: -.018em; text-transform: none; margin: 20px 0 8px; }
+p { margin-bottom: 16px; color: var(--ds-text); }
+.quote { background: var(--ds-surface); padding: 20px 26px; margin: 22px 0; border-radius: var(--ds-r-m); position: relative; border: 1px solid var(--ds-accent-line); }
+.quote::before { content: '\201C'; font-family: var(--ds-serif); font-size: 72px; color: var(--ds-ghost); position: absolute; top: -8px; left: 8px; line-height: 1; }
+.quote-text { font-style: italic; color: var(--ds-text); font-size: 16px; line-height: 1.85; margin-bottom: 10px; }
+.quote-source { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-border); padding: 20px; border-top: 1px solid var(--ds-accent-line); transition: transform 0.2s; border-radius: var(--ds-r-m); }
+.card:hover { transform: translateY(-2px); }
+.card-name { font-family: var(--ds-sans); font-size: 14px; color: var(--ds-text); margin-bottom: 4px; font-weight: 600; }
+.card-role { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 8px; }
+.card-desc { font-size: 13.5px; color: var(--ds-text-2); line-height: 1.7; }
+.timeline { position: relative; padding: 8px 0; margin: 20px 0; }
+.timeline::before { content: ''; position: absolute; left: 26px; top: 0; bottom: 0; width: 2px; background: none; }
+.tl-item { display: flex; gap: 26px; margin-bottom: 28px; padding-left: 64px; position: relative; }
+.tl-dot { position: absolute; left: 16px; top: 4px; width: 20px; height: 20px; background: var(--ds-accent-solid); border-radius: 50%; border: 1px solid var(--ds-border); }
+.tl-content { flex: 1; }
+.tl-year { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); font-weight: 600; margin-bottom: 3px; }
+.tl-title { font-family: var(--ds-sans); font-size: 15px; color: var(--ds-text); font-weight: 600; margin-bottom: 4px; }
+.tl-body { font-size: 14px; color: var(--ds-text-2); }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th { background: var(--ds-surface-2); color: var(--ds-text); font-family: var(--ds-sans); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 11px 13px; text-align: left; font-size: 12px; }
+tbody tr { border-bottom: 1px solid var(--ds-border); }
+tbody tr:hover { background: var(--ds-accent-tint); }
+tbody td { padding: 10px 13px; color: var(--ds-text); vertical-align: top; }
+tbody td:first-child { color: var(--ds-accent-text); font-family: var(--ds-sans); font-size: 12px; }
+.highlight { background: var(--ds-accent-tint); border: 1px solid var(--ds-accent-line); padding: 24px 28px; margin: 22px 0; border-radius: var(--ds-r-s); }
+.highlight.danger { background: none; border-color: var(--ds-red-line); }
+.highlight.success { background: none; border-color: var(--ds-green-line); }
+.highlight-title { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text); letter-spacing: -.018em; text-transform: none; margin-bottom: 12px; font-weight: 650; }
+.highlight.danger .highlight-title { color: var(--ds-text); }
+.highlight.success .highlight-title { color: var(--ds-text); }
+.heresy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; margin: 20px 0; }
+.heresy-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-left: 2px solid; padding: 16px 18px; border-radius: var(--ds-r-m); }
+.heresy-card.bad { border-left-color: var(--ds-red-solid); }
+.heresy-card.good { border-left-color: var(--ds-green-solid); }
+.heresy-card.neutral { border-left-color: var(--ds-accent-solid); }
+.heresy-name { font-family: var(--ds-sans); color: var(--ds-text); font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.heresy-label { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 8px; }
+.heresy-card.bad .heresy-label { color: var(--ds-red-text); }
+.heresy-card.good .heresy-label { color: var(--ds-green-text); }
+.heresy-card.neutral .heresy-label { color: var(--ds-accent-text); }
+.heresy-desc { font-size: 13.5px; color: var(--ds-text-2); line-height: 1.7; }
+.sesion-tabs { display: flex; gap: 5px; flex-wrap: wrap; border-bottom: 2px solid var(--ds-accent-line); margin-bottom: 0; }
+.sesion-tab { background: var(--ds-surface); color: var(--ds-text-2); border: 1px solid var(--ds-border); border-bottom: none; padding: 8px 14px; font-family: var(--ds-sans); font-size: 12px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; border-radius: var(--ds-r-s); }
+.sesion-tab:hover, .sesion-tab.active { background: var(--ds-accent-tint); color: var(--ds-text); border-color: var(--ds-accent-line); font-weight: 600; }
+.sesion-content { display: none; background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-top: none; padding: 22px; }
+.sesion-content.active { display: block; }
+.dogma-box { border: 1px solid var(--ds-accent-line); padding: 32px 36px; margin: 28px 0; background: var(--ds-accent-tint); position: relative; border-radius: var(--ds-r-m); }
+.dogma-box::before { content: 'DEFINITIO FIDEI'; position: absolute; top: -13px; left: 26px; background: var(--ds-surface); padding: 0 10px; font-family: var(--ds-sans); font-size: 10px; color: var(--ds-accent-text); letter-spacing: .04em; }
+.dogma-text { font-size: 16.5px; line-height: 1.95; color: var(--ds-text); font-style: italic; }
+.persona-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+.persona-card { background: var(--ds-surface); padding: 16px 18px; border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); }
+.persona-name { font-family: var(--ds-sans); color: var(--ds-text); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.persona-dates { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 7px; }
+.persona-quote { font-style: italic; font-size: 13.5px; color: var(--ds-text); line-height: 1.7; margin-bottom: 6px; border-left: 2px solid var(--ds-accent-line); padding-left: 10px; }
+.persona-ref { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-2); }
+.lead { font-size: 18px; color: var(--ds-text); line-height: 1.9; font-style: italic; margin-bottom: 26px; border-left: 2px solid var(--ds-accent-solid); padding-left: 18px; }
+.gold { color: var(--ds-accent-text); }
+footer { background: var(--ds-surface); border-top: 1px solid var(--ds-accent-line); text-align: center; padding: 46px 40px; }
+footer p { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; }
+@media (max-width: 640px) {
+  section { padding: 36px 18px; }
+  #sidebar { width: 88vw; }
+  .hero-trio { gap: 24px; }
+  .ch-wrap { padding: 36px 18px 16px; }
+}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -462,7 +383,7 @@
 
   <div class="dogma-box">
     <p class="dogma-text">«[Creemos] en el Espíritu Santo, Señor y dador de vida, que procede del Padre, que con el Padre y el Hijo recibe una misma adoración y gloria, que habló por los profetas.»</p>
-    <p style="margin-top:14px;font-family:'Oswald',sans-serif;font-size:11px;color:var(--amarillo-tenue);letter-spacing:2px;text-transform:uppercase;">Credo Niceno-Constantinopolitano, sección pneumatológica — Denzinger 150</p>
+    <p style="margin-top:14px;font-family:var(--ds-sans);font-size:12px;color:var(--ds-accent-text);letter-spacing:.04em;text-transform:uppercase">Credo Niceno-Constantinopolitano, sección pneumatológica — Denzinger 150</p>
   </div>
 
   <p>Nótese lo que el Credo <em>no dice</em> explícitamente: no llama al Espíritu Santo «Dios» ni «consustancial» (<em>homoousios</em>). Esta omisión fue deliberada: Basilio de Cesarea había argumentado que llamar al Espíritu Santo «Dios» en el Credo escandalizaría a los semiarrianos todavía recuperables, mientras que la expresión «con el Padre y el Hijo recibe una misma adoración y gloria» implicaba la misma realidad con menor fricción. Sus adversarios lo llamaron «sifofonía» (susurrador), pero la estrategia pastoral triunfó.</p>
@@ -988,7 +909,7 @@
 
   <div class="dogma-box">
     <p class="dogma-text">«Proclamamos igualmente en Él, según la enseñanza de los santos Padres, dos voluntades naturales y dos operaciones naturales, inseparablemente, inmutablemente, indivisiblemente, sin mezcla, según la propiedad de cada una de las dos naturalezas. Y las dos voluntades naturales no están en oposición mutua —¡lejos de nosotros tal impiedad, como dijeron los herejes!—, sino que la voluntad humana sigue y no resiste ni se opone, sino más bien se subordina a la voluntad divina y todopoderosa.»</p>
-    <p style="margin-top:14px;font-family:'Oswald',sans-serif;font-size:11px;color:var(--amarillo-tenue);letter-spacing:2px;text-transform:uppercase;">Concilio de Constantinopla III, Horos — ACO ser. II, vol. II,1 p. 778. Denzinger 556–559.</p>
+    <p style="margin-top:14px;font-family:var(--ds-sans);font-size:12px;color:var(--ds-accent-text);letter-spacing:.04em;text-transform:uppercase">Concilio de Constantinopla III, Horos — ACO ser. II, vol. II,1 p. 778. Denzinger 556–559.</p>
   </div>
 
   <p>El Horos de CP III es deliberadamente paralelo al de Calcedonia: toma los mismos cuatro adverbios negativos («inseparablemente, inmutablemente, indivisiblemente, sin mezcla») y los aplica ahora a las voluntades en lugar de a las naturalezas. Es la culminación lógica de la teología calcedoniense.</p>
@@ -1016,7 +937,7 @@
   <div class="highlight danger">
     <div class="highlight-title">📜 Texto de la Condena de Honorio — CP III, Sesión XVIII</div>
     <p>«Y con ellos [los patriarcas monoteletas] decidimos también expulsar y anatematizar a <strong>Honorio, que fue papa de la Vieja Roma</strong>, porque hemos encontrado por su carta a Sergio que en todo siguió su opinión y confirmó sus impías doctrinas.»</p>
-    <p style="margin-top:10px;font-family:'Oswald',sans-serif;font-size:11px;color:#e06060;letter-spacing:1px;">ACO ser. II, vol. II,2 p. 834. Denzinger 552.</p>
+    <p style="margin-top:10px;font-family:var(--ds-sans);font-size:12px;color:var(--ds-red-text);letter-spacing:.04em">ACO ser. II, vol. II,2 p. 834. Denzinger 552.</p>
   </div>
 
   <div class="quote">
@@ -1207,9 +1128,9 @@
 </section>
 
 <footer>
-  <p style="font-family:'Cinzel',serif;font-size:15px;color:#F5C518;letter-spacing:3px;margin-bottom:10px;">✦ CONSTANTINOPLA I (381) · II (553) · III (680–681) ✦</p>
+  <p style="font-family:var(--ds-sans);font-size:15px;color:var(--ds-accent-text);letter-spacing:.04em;margin-bottom:10px">✦ CONSTANTINOPLA I (381) · II (553) · III (680–681) ✦</p>
   <p>Segundo, Quinto y Sexto Concilios Ecuménicos · Trinitaria y Cristología Clásica</p>
-  <p style="margin-top:6px;">Fuentes: ACO · Mansi · PG · Denzinger · Price (TTH) · Hanson · Grillmeier</p>
+  <p style="margin-top:6px">Fuentes: ACO · Mansi · PG · Denzinger · Price (TTH) · Hanson · Grillmeier</p>
 </footer>
 
 <script>

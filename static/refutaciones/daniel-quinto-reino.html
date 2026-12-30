@@ -5,295 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El Reino en Daniel — Refutación del Islam y Defensa del Cristianismo</title>
 <style>
-  :root{
-    --black:#0a0a0a;
-    --dark:#111111;
-    --panel:#181818;
-    --card:#1c1c1c;
-    --gold:#d4a017;
-    --gold-light:#f0c040;
-    --gold-dim:#8a6610;
-    --white:#f5f5f0;
-    --white-soft:#d8d4c8;
-    --white-dim:#9a9488;
-    --border:#2a2a1a;
-    --border-gold:rgba(212,160,23,.35);
-    --red:#9b2020;
-    --red-dim:#5a1010;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0; font-family:Georgia,'Times New Roman',serif;
-    color:var(--white); background:var(--black); line-height:1.7;
-  }
-
-  /* ── Progress bar ── */
-  #progress{
-    position:fixed;top:0;left:0;height:3px;
-    background:linear-gradient(90deg,var(--gold),var(--gold-light));
-    width:0%;z-index:2000;transition:width .08s linear;
-  }
-
-  /* ── Layout ── */
-  .layout{display:flex;min-height:100vh;}
-  main{flex:1;max-width:1020px;margin:0 auto;transition:margin-left .25s ease;}
-
-  /* ── TOC toggle ── */
-  #tocToggle{
-    position:fixed;top:14px;left:14px;z-index:1001;
-    width:44px;height:44px;border-radius:8px;border:1.5px solid var(--gold-dim);
-    cursor:pointer;background:var(--panel);color:var(--gold);
-    font-size:19px;display:flex;align-items:center;justify-content:center;
-    box-shadow:0 2px 10px rgba(0,0,0,.5);transition:left .25s ease,background .15s;
-  }
-  #tocToggle:hover{background:var(--card);border-color:var(--gold);}
-
-  /* ── TOC panel ── */
-  nav#toc{
-    width:320px;flex-shrink:0;background:var(--panel);
-    position:fixed;top:0;left:0;height:100vh;overflow-y:auto;
-    padding:68px 14px 28px;z-index:999;
-    transform:translateX(-100%);transition:transform .25s ease;
-    box-shadow:4px 0 30px rgba(0,0,0,.6);
-    border-right:1px solid var(--border-gold);
-  }
-  nav#toc.open{transform:translateX(0);}
-  body.toc-open main{margin-left:320px;}
-  body.toc-open #tocToggle{left:334px;}
-
-  #tocSearch{
-    width:100%;padding:9px 12px;border-radius:6px;
-    border:1px solid var(--border-gold);
-    background:rgba(255,255,255,.04);color:var(--white);font-size:13px;
-    font-family:Helvetica,Arial,sans-serif;margin-bottom:14px;outline:none;
-  }
-  #tocSearch::placeholder{color:var(--white-dim);}
-  #tocSearch:focus{border-color:var(--gold);background:rgba(212,160,23,.07);}
-
-  nav#toc h2{
-    font-family:Helvetica,Arial,sans-serif;font-size:10px;
-    letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);
-    margin:0 0 10px;opacity:.8;
-  }
-  nav#toc ul{list-style:none;padding:0;margin:0;}
-  nav#toc li{margin:0;}
-  nav#toc a{
-    display:block;color:var(--white-soft);text-decoration:none;font-size:12.5px;
-    font-family:Helvetica,Arial,sans-serif;
-    padding:6px 10px;border-radius:5px;
-    transition:background .12s,color .12s;
-    border-left:3px solid transparent;line-height:1.35;
-  }
-  nav#toc a.lvl3{font-size:11.5px;color:var(--white-dim);padding-left:14px;}
-  nav#toc a:hover{background:rgba(212,160,23,.1);color:var(--gold-light);}
-  nav#toc a.active{
-    background:rgba(212,160,23,.15);color:var(--gold-light);
-    border-left-color:var(--gold);
-  }
-
-  /* Groups */
-  nav#toc .group{margin-bottom:2px;}
-  nav#toc .group-head{
-    display:flex;align-items:center;justify-content:space-between;gap:6px;
-    cursor:pointer;padding:7px 10px;border-radius:5px;
-    font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:bold;
-    color:var(--white-soft);transition:background .12s;user-select:none;
-  }
-  nav#toc .group-head:hover{background:rgba(255,255,255,.05);color:var(--white);}
-  nav#toc .group-head .chev{font-size:9px;color:var(--gold);transition:transform .2s;flex-shrink:0;}
-  nav#toc .group.open>.group-head .chev{transform:rotate(90deg);}
-  nav#toc .group-body{
-    max-height:0;overflow:hidden;transition:max-height .25s ease;
-    padding-left:6px;border-left:2px solid rgba(212,160,23,.15);margin-left:12px;
-  }
-  nav#toc .group.open>.group-body{max-height:1600px;}
-  nav#toc.searching .group-body{max-height:1600px !important;}
-  nav#toc.searching li.no-match{display:none;}
-  nav#toc.searching .group:not(.has-match){display:none;}
-
-  #tocOverlay{
-    display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:998;
-  }
-  body.toc-open #tocOverlay{display:block;}
-
-  /* ── COVER ── */
-  .cover{
-    text-align:center;padding:100px 48px 70px;
-    background:linear-gradient(170deg,#0d0d00 0%,#0a0a0a 60%,#110a00 100%);
-    border-bottom:1px solid var(--border-gold);
-    position:relative;overflow:hidden;
-  }
-  .cover::before{
-    content:'';position:absolute;inset:0;
-    background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(212,160,23,.07),transparent);
-    pointer-events:none;
-  }
-  .cover-eyebrow{
-    font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:3px;
-    text-transform:uppercase;color:var(--gold-dim);margin:0 0 18px;
-  }
-  .cover h1{
-    font-size:40px;color:var(--gold-light);margin:0 0 6px;line-height:1.15;
-    text-shadow:0 0 40px rgba(212,160,23,.3);
-  }
-  .cover h1.sub{font-size:23px;color:var(--white-soft);margin:0 0 24px;font-weight:normal;}
-  .cover-rule{
-    width:80px;height:2px;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent);
-    margin:0 auto 22px;
-  }
-  .cover-tag{color:var(--white-dim);font-style:italic;font-size:15px;margin:0 0 8px;}
-  .cover-meta{color:var(--white-dim);font-size:12px;margin-top:36px;font-family:Helvetica,Arial,sans-serif;letter-spacing:.5px;}
-
-  /* ── Page content ── */
-  .page{padding:52px 60px;}
-
-  /* ── Section headings ── */
-  h1.section{
-    background:var(--panel);color:var(--gold-light);
-    font-family:Helvetica,Arial,sans-serif;font-size:17px;
-    padding:13px 20px;border-radius:6px;margin:0 0 18px;
-    border-left:4px solid var(--gold);letter-spacing:.4px;
-  }
-  h2.sub{
-    color:var(--gold);font-size:15px;margin:30px 0 12px;
-    border-bottom:1px solid var(--border-gold);padding-bottom:5px;
-    font-family:Helvetica,Arial,sans-serif;
-  }
-  h3.sub3{color:var(--white-soft);font-size:13.5px;margin:18px 0 8px;font-family:Helvetica,Arial,sans-serif;letter-spacing:.3px;}
-
-  p{text-align:justify;margin:0 0 14px;font-size:15px;color:var(--white-soft);}
-  p b{color:var(--gold-light);}
-  em,i{color:var(--white-dim);}
-
-  hr.gold{border:none;border-top:1px solid var(--border-gold);margin:28px 0;}
-
-  /* ── Def cards ── */
-  .defgrid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-    gap:12px;margin:14px 0 24px;
-  }
-  .defcard{
-    background:var(--card);border:1px solid var(--border-gold);border-radius:8px;
-    padding:13px 15px;border-top:3px solid var(--gold-dim);
-  }
-  .defcard .term{
-    font-family:Helvetica,Arial,sans-serif;font-weight:bold;color:var(--gold-light);
-    font-size:13px;margin:0 0 6px;display:flex;align-items:center;gap:6px;
-  }
-  .defcard .term::before{content:"§";color:var(--gold-dim);font-size:12px;}
-  .defcard .def{font-size:13px;text-align:justify;margin:0;color:var(--white-soft);}
-
-  /* ── Kingdom timeline table ── */
-  table.timeline{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px;}
-  table.timeline th{
-    background:var(--panel);color:var(--gold-light);padding:9px 11px;text-align:left;
-    font-family:Helvetica,Arial,sans-serif;font-size:12px;border-bottom:2px solid var(--gold-dim);
-  }
-  table.timeline td{
-    padding:9px 11px;border-bottom:1px solid var(--border);vertical-align:top;
-    color:var(--white-soft);
-  }
-  table.timeline tr:hover td{background:rgba(212,160,23,.04);}
-  table.timeline .num{color:var(--gold);font-weight:bold;text-align:center;}
-
-  /* ── Syllogism boxes ── */
-  .syllogism{
-    background:var(--card);border:1px solid var(--border-gold);border-radius:8px;
-    padding:16px 20px;margin:18px 0;
-  }
-  .syllogism .label{
-    font-family:Helvetica,Arial,sans-serif;font-weight:bold;font-size:11.5px;
-    color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;
-  }
-  .syllogism .premise{color:var(--white-soft);font-size:14px;margin:5px 0;}
-  .syllogism .premise b{color:var(--gold-light);}
-  .syllogism hr{border:none;border-top:1px solid var(--gold-dim);margin:10px 0;opacity:.6;}
-  .syllogism .conclusion{color:var(--gold-light);font-weight:bold;font-size:14.5px;margin:6px 0;}
-  .syllogism .nota{color:var(--white-dim);font-style:italic;font-size:12.5px;margin-top:8px;}
-
-  /* ── Master syllogism ── */
-  .master-syl{
-    background:linear-gradient(145deg,#1a1400,#111100);
-    border:2px solid var(--gold);border-radius:10px;
-    padding:28px 32px;margin:28px 0;
-    box-shadow:0 0 40px rgba(212,160,23,.15);
-  }
-  .master-syl .master-title{
-    font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:bold;
-    color:var(--gold-light);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;
-    text-align:center;
-  }
-  .master-syl .chain{
-    counter-reset:premise;
-  }
-  .master-syl .mp{
-    display:flex;gap:12px;align-items:baseline;margin:10px 0;
-    font-size:14.5px;color:var(--white-soft);
-  }
-  .master-syl .mp-num{
-    flex-shrink:0;width:52px;font-family:Helvetica,Arial,sans-serif;
-    font-size:11.5px;color:var(--gold-dim);font-weight:bold;text-align:right;
-  }
-  .master-syl hr{border:none;border-top:2px solid var(--gold);margin:18px 0;opacity:.5;}
-  .master-syl .qed{
-    font-size:16.5px;color:var(--gold-light);font-weight:bold;
-    border-left:4px solid var(--gold);padding-left:14px;margin-top:10px;line-height:1.5;
-  }
-
-  /* ── Highlight / quote box ── */
-  .highlight{
-    background:var(--card);border:1px solid var(--border-gold);border-radius:7px;
-    padding:16px 22px;margin:16px 0;font-size:14.5px;color:var(--white-soft);
-  }
-  .highlight.gold{border-color:var(--gold);background:rgba(212,160,23,.06);}
-  .highlight.red{border-color:var(--red);background:rgba(155,32,32,.07);}
-
-  /* verse box */
-  .verse{
-    background:rgba(212,160,23,.06);border-left:4px solid var(--gold);
-    padding:12px 18px;margin:12px 0;border-radius:0 6px 6px 0;
-    font-style:italic;color:var(--white-soft);font-size:14.5px;
-  }
-  .verse cite{display:block;font-style:normal;font-size:12px;color:var(--gold-dim);margin-top:6px;font-family:Helvetica,Arial,sans-serif;}
-
-  /* ── Line blocks (synthesis map) ── */
-  .lineblock{
-    background:var(--card);border:1px solid var(--border-gold);border-radius:6px;
-    padding:14px 18px;margin:14px 0;border-top:4px solid var(--gold-dim);
-  }
-  .lineblock h4{
-    font-family:Helvetica,Arial,sans-serif;color:var(--black);background:var(--gold);
-    display:inline-block;padding:4px 12px;border-radius:3px;margin:0 0 8px;font-size:13px;
-  }
-  .lineblock ul{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--white-soft);}
-  .lineblock li{margin-bottom:7px;text-align:justify;}
-
-  /* ── Objections ── */
-  .obj{color:var(--red);font-style:italic;margin:18px 0 5px;font-size:15px;}
-  .resp{color:var(--white-soft);margin:0 0 16px;font-size:14.5px;padding-left:16px;border-left:3px solid var(--gold-dim);}
-  .resp b{color:var(--gold-light);}
-
-  /* conclusion items */
-  .conc-item{margin-bottom:12px;font-size:15px;color:var(--white-soft);}
-  .conc-item b{color:var(--gold-light);}
-
-  .final{text-align:center;color:var(--white-dim);font-style:italic;font-size:13px;margin-top:32px;}
-
-  section{scroll-margin-top:24px;}
-  h2.sub{scroll-margin-top:24px;}
-
-  @media(max-width:860px){
-    body.toc-open main{margin-left:0;}
-    body.toc-open #tocToggle{left:14px;}
-    nav#toc{width:88%;max-width:340px;}
-    .page{padding:30px 22px;}
-    .defgrid{grid-template-columns:1fr;}
-    .master-syl{padding:18px 16px;}
-    .cover h1{font-size:28px;}
-  }
+:root { --black: var(--ds-text); --dark: var(--ds-text); --panel: var(--ds-text); --card: var(--ds-text); --gold: var(--ds-accent-text); --gold-light: var(--ds-accent-text); --gold-dim: var(--ds-accent-text); --white: var(--ds-text); --white-soft: var(--ds-text); --white-dim: var(--ds-text-3); --border: var(--ds-text); --border-gold: var(--ds-accent-text); --red: var(--ds-red-text); --red-dim: var(--ds-red-text); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--ds-sans); color: var(--ds-text); background: var(--ds-bg); line-height: 1.7; }
+#progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--ds-accent-solid); width: 0%; z-index: 2000; transition: width .08s linear; }
+.layout { display: flex; min-height: 100vh; }
+main { flex: 1; max-width: 1020px; margin: 0 auto; transition: margin-left .25s ease; }
+#tocToggle { position: fixed; top: 14px; left: 14px; z-index: 1001; width: 44px; height: 44px; border-radius: var(--ds-r-m); border: 1.5px solid var(--ds-accent-line); cursor: pointer; background: var(--ds-surface); color: var(--ds-accent-text); font-size: 19px; display: flex; align-items: center; justify-content: center; box-shadow: var(--ds-shadow); transition: left .25s ease,background .15s; }
+#tocToggle:hover { background: var(--ds-surface-2); border-color: var(--ds-accent-line); }
+nav#toc { width: 320px; flex-shrink: 0; background: var(--ds-surface); position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; padding: 68px 14px 28px; z-index: 999; transform: translateX(-100%); transition: transform .25s ease; border-right: 1px solid var(--ds-accent-line); }
+nav#toc.open { transform: translateX(0); }
+body.toc-open main { margin-left: 320px; }
+body.toc-open #tocToggle { left: 334px; }
+#tocSearch { width: 100%; padding: 9px 12px; border-radius: var(--ds-r-s); border: 1px solid var(--ds-accent-line); background: var(--ds-surface); color: var(--ds-text); font-size: 13px; font-family: var(--ds-sans); margin-bottom: 14px; outline: none; }
+#tocSearch::placeholder { color: var(--ds-text-3); }
+#tocSearch:focus { border-color: var(--ds-accent-line); background: var(--ds-surface); }
+nav#toc h2 { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-2); margin: 0 0 10px; opacity: 1; }
+nav#toc ul { list-style: none; padding: 0; margin: 0; }
+nav#toc li { margin: 0; }
+nav#toc a { display: block; color: var(--ds-text-2); text-decoration: none; font-size: 12.5px; font-family: var(--ds-sans); padding: 6px 10px; border-radius: var(--ds-r-s); transition: background .12s,color .12s; border-left: 2px solid transparent; line-height: 1.35; }
+nav#toc a.lvl3 { font-size: 12px; color: var(--ds-text-2); padding-left: 14px; }
+nav#toc a:hover { background: var(--ds-accent-tint); color: var(--ds-accent-text); }
+nav#toc a.active { background: var(--ds-accent-tint); color: var(--ds-accent-text); border-left-color: var(--ds-accent-solid); }
+nav#toc .group { margin-bottom: 2px; }
+nav#toc .group-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; padding: 7px 10px; border-radius: var(--ds-r-s); font-family: var(--ds-sans); font-size: 13px; font-weight: 600; color: var(--ds-text); transition: background .12s; user-select: none; }
+nav#toc .group-head:hover { background: var(--ds-surface-2); color: var(--ds-text); }
+nav#toc .group-head .chev { font-size: 12px; color: var(--ds-accent-text); transition: transform .2s; flex-shrink: 0; }
+nav#toc .group.open>.group-head .chev { transform: rotate(90deg); }
+nav#toc .group-body { max-height: 0; overflow: hidden; transition: max-height .25s ease; padding-left: 6px; border-left: 2px solid var(--ds-accent-line); margin-left: 12px; }
+nav#toc .group.open>.group-body { max-height: 1600px; }
+nav#toc.searching .group-body { max-height: 1600px !important; }
+nav#toc.searching li.no-match { display: none; }
+nav#toc.searching .group:not(.has-match) { display: none; }
+#tocOverlay { display: none; position: fixed; inset: 0; background: var(--ds-scrim); z-index: 998; }
+body.toc-open #tocOverlay { display: block; }
+.cover { text-align: center; padding: 100px 48px 70px; background: var(--ds-bg); border-bottom: 1px solid var(--ds-accent-line); position: relative; overflow: hidden; }
+.cover::before { content: ''; position: absolute; inset: 0; background: none; pointer-events: none; }
+.cover-eyebrow { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin: 0 0 18px; }
+.cover h1 { font-size: var(--ds-h1); color: var(--ds-text); margin: 0 0 6px; line-height: 1.15; }
+.cover h1.sub { font-size: var(--ds-h3); color: var(--ds-text); margin: 0 0 24px; font-weight: normal; }
+.cover-rule { width: 80px; height: 2px; background: var(--ds-accent-solid); margin: 0 auto 22px; }
+.cover-tag { color: var(--ds-text-3); font-style: italic; font-size: 15px; margin: 0 0 8px; }
+.cover-meta { color: var(--ds-text-3); font-size: 12px; margin-top: 36px; font-family: var(--ds-sans); letter-spacing: .5px; }
+.page { padding: 52px 60px; }
+h1.section { background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-sans); font-size: 17px; padding: 13px 20px; border-radius: var(--ds-r-s); margin: 0 0 18px; letter-spacing: -.018em; border: 1px solid var(--ds-accent-line); }
+h2.sub { color: var(--ds-text-2); font-size: 15px; margin: 30px 0 12px; border-bottom: 1px solid var(--ds-accent-line); padding-bottom: 5px; font-family: var(--ds-sans); }
+h3.sub3 { color: var(--ds-text); font-size: 13.5px; margin: 18px 0 8px; font-family: var(--ds-sans); letter-spacing: -.018em; }
+p { text-align: start; margin: 0 0 14px; font-size: 15px; color: var(--ds-text); }
+p b { color: var(--ds-text); }
+em, i { color: var(--ds-text-3); }
+hr.gold { border: none; border-top: 1px solid var(--ds-accent-line); margin: 28px 0; }
+.defgrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 12px; margin: 14px 0 24px; }
+.defcard { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); padding: 13px 15px; border-top: 1px solid var(--ds-accent-line); }
+.defcard .term { font-family: var(--ds-sans); font-weight: 600; color: var(--ds-accent-text); font-size: 13px; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+.defcard .term::before { content: "§"; color: var(--ds-accent-text); font-size: 12px; }
+.defcard .def { font-size: 13px; text-align: start; margin: 0; color: var(--ds-text); }
+table.timeline { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 13px; }
+table.timeline th { background: var(--ds-surface-2); color: var(--ds-accent-text); padding: 9px 11px; text-align: left; font-family: var(--ds-sans); font-size: 12px; border-bottom: 1px solid var(--ds-accent-line); }
+table.timeline td { padding: 9px 11px; border-bottom: 1px solid var(--ds-border); vertical-align: top; color: var(--ds-text); }
+table.timeline tr:hover td { background: var(--ds-accent-tint); }
+table.timeline .num { color: var(--ds-accent-text); font-weight: 600; text-align: center; }
+.syllogism { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); padding: 16px 20px; margin: 18px 0; }
+.syllogism .label { font-family: var(--ds-sans); font-weight: 600; font-size: 12px; color: var(--ds-accent-text); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 10px; }
+.syllogism .premise { color: var(--ds-text); font-size: 14px; margin: 5px 0; }
+.syllogism .premise b { color: var(--ds-text); }
+.syllogism hr { border: none; border-top: 1px solid var(--ds-accent-line); margin: 10px 0; opacity: .6; }
+.syllogism .conclusion { color: var(--ds-accent-text); font-weight: 600; font-size: 14.5px; margin: 6px 0; }
+.syllogism .nota { color: var(--ds-text-3); font-style: italic; font-size: 12.5px; margin-top: 8px; }
+.master-syl { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); padding: 28px 32px; margin: 28px 0; }
+.master-syl .master-title { font-family: var(--ds-sans); font-size: 13px; font-weight: 650; color: var(--ds-text); text-transform: none; letter-spacing: -.018em; margin-bottom: 16px; text-align: center; }
+.master-syl .chain { counter-reset: premise; }
+.master-syl .mp { display: flex; gap: 12px; align-items: baseline; margin: 10px 0; font-size: 14.5px; color: var(--ds-text); }
+.master-syl .mp-num { flex-shrink: 0; width: 52px; font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); font-weight: 600; text-align: right; }
+.master-syl hr { border: none; border-top: 1px solid var(--ds-accent-line); margin: 18px 0; opacity: .5; }
+.master-syl .qed { font-size: 16.5px; color: var(--ds-accent-text); font-weight: 600; border-left: 2px solid var(--ds-accent-solid); padding-left: 14px; margin-top: 10px; line-height: 1.5; }
+.highlight { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); padding: 16px 22px; margin: 16px 0; font-size: 14.5px; color: var(--ds-text); }
+.highlight.gold { border-color: var(--ds-accent-line); background: var(--ds-accent-tint); }
+.highlight.red { border-color: var(--ds-red-line); background: var(--ds-red-tint); }
+.verse { background: var(--ds-accent-tint); padding: 12px 18px; margin: 12px 0; border-radius: var(--ds-r-m); font-style: italic; color: var(--ds-text); font-size: 14.5px; border: 1px solid var(--ds-accent-line); }
+.verse cite { display: block; font-style: normal; font-size: 12px; color: var(--ds-accent-text); margin-top: 6px; font-family: var(--ds-serif); }
+.lineblock { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); padding: 14px 18px; margin: 14px 0; border-top: 1px solid var(--ds-accent-line); }
+.lineblock h4 { font-family: var(--ds-sans); color: var(--ds-text); background: var(--ds-accent-tint); display: inline-block; padding: 4px 12px; border-radius: var(--ds-r-s); margin: 0 0 8px; font-size: 13px; }
+.lineblock ul { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ds-text); }
+.lineblock li { margin-bottom: 7px; text-align: start; }
+.obj { color: var(--ds-red-text); font-style: italic; margin: 18px 0 5px; font-size: 15px; }
+.resp { color: var(--ds-text); margin: 0 0 16px; font-size: 14.5px; padding-left: 16px; border-left: 2px solid var(--ds-accent-solid); }
+.resp b { color: var(--ds-text); }
+.conc-item { margin-bottom: 12px; font-size: 15px; color: var(--ds-text); }
+.conc-item b { color: var(--ds-text); }
+.final { text-align: center; color: var(--ds-text-3); font-style: italic; font-size: 13px; margin-top: 32px; }
+section { scroll-margin-top: 24px; }
+h2.sub { scroll-margin-top: 24px; }
+@media(max-width:860px) {
+  body.toc-open main { margin-left: 0; }
+  body.toc-open #tocToggle { left: 14px; }
+  nav#toc { width: 88%; max-width: 340px; }
+  .page { padding: 30px 22px; }
+  .defgrid { grid-template-columns: 1fr; }
+  .master-syl { padding: 18px 16px; }
+  .cover h1 { font-size: var(--ds-h1); }
+}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 <div id="progress"></div>
@@ -476,13 +293,13 @@
   <p>El Islam surge en el siglo VII d.C., aproximadamente <b>600 años después del colapso del Imperio Romano de Occidente</b> (476 d.C.) y varios siglos después de que la cuarta secuencia imperial hubiera terminado. El problema es cronológico, estructural e iconológico:</p>
 
   <div class="highlight red">
-    <p style="margin:0;"><b>Problema 1 — Cronología:</b> La Piedra golpea la estatua mientras sus pies de hierro y barro existen. El Islam surge cuando la cuarta bestia ya no existe como unidad imperial coherente. No puede ser la Piedra porque llega cuando ya no hay estatua que golpear.</p>
+    <p style="margin:0"><b>Problema 1 — Cronología:</b> La Piedra golpea la estatua mientras sus pies de hierro y barro existen. El Islam surge cuando la cuarta bestia ya no existe como unidad imperial coherente. No puede ser la Piedra porque llega cuando ya no hay estatua que golpear.</p>
   </div>
-  <div class="highlight red" style="margin-top:10px;">
-    <p style="margin:0;"><b>Problema 2 — Iconología:</b> La Piedra es «no labrada por manos» — origen no humano, expansión no militar. El Islam se expande mediante conquista militar (futuhat) explícita y con ejércitos humanos organizados. La iconología se invierte.</p>
+  <div class="highlight red" style="margin-top:10px">
+    <p style="margin:0"><b>Problema 2 — Iconología:</b> La Piedra es «no labrada por manos» — origen no humano, expansión no militar. El Islam se expande mediante conquista militar (futuhat) explícita y con ejércitos humanos organizados. La iconología se invierte.</p>
   </div>
-  <div class="highlight red" style="margin-top:10px;">
-    <p style="margin:0;"><b>Problema 3 — El Islam no destruyó Roma desde dentro:</b> Roma (Bizancio) cayó ante el Islam en 1453 d.C. — casi un milenio después del inicio del Islam, y solo una parte del Imperio Romano. La Piedra destruye toda la estatua simultáneamente y luego crece. El Islam no destruyó la estatua: fue un quinto elemento histórico que no figura en la visión.</p>
+  <div class="highlight red" style="margin-top:10px">
+    <p style="margin:0"><b>Problema 3 — El Islam no destruyó Roma desde dentro:</b> Roma (Bizancio) cayó ante el Islam en 1453 d.C. — casi un milenio después del inicio del Islam, y solo una parte del Imperio Romano. La Piedra destruye toda la estatua simultáneamente y luego crece. El Islam no destruyó la estatua: fue un quinto elemento histórico que no figura en la visión.</p>
   </div>
 
   <div class="syllogism" id="sil-dan2-1">
@@ -556,10 +373,10 @@
   <h2 class="sub">2.4 El Islam no puede ser la Cuarta Bestia ni el cuerno pequeño</h2>
   <p>Algunos apologistas islámicos han intentado identificar al Islam con el «reino de los santos» del v. 27. Otros, inversamente, han sugerido que Roma incluye la extensión cristiana occidental y que el Islam es el destructor de la Cuarta Bestia. Ambas lecturas fallan:</p>
   <div class="highlight red">
-    <p style="margin:0 0 8px;"><b>Fallo de la identificación islámica con el «reino de los santos»:</b> El reino de los santos (v. 27) no destruye a las bestias por conquista: es dado «al pueblo de los santos del Altísimo» tras el juicio del Anciano de Días (v. 22), no establecido por yihad. Además, el Islam no es «el pueblo» descrito en Daniel — Daniel se refiere consistentemente al pueblo de Israel y no a un pueblo árabe.</p>
+    <p style="margin:0 0 8px"><b>Fallo de la identificación islámica con el «reino de los santos»:</b> El reino de los santos (v. 27) no destruye a las bestias por conquista: es dado «al pueblo de los santos del Altísimo» tras el juicio del Anciano de Días (v. 22), no establecido por yihad. Además, el Islam no es «el pueblo» descrito en Daniel — Daniel se refiere consistentemente al pueblo de Israel y no a un pueblo árabe.</p>
   </div>
-  <div class="highlight red" style="margin-top:10px;">
-    <p style="margin:0;"><b>Fallo temporal:</b> La Cuarta Bestia es destruida en el juicio final (v. 11), no absorbida históricamente. El Islam conquistó partes del territorio romano pero no destruyó «Roma» en el sentido en que el texto lo requiere: el juicio del v. 9-12 es escatológico, no político.</p>
+  <div class="highlight red" style="margin-top:10px">
+    <p style="margin:0"><b>Fallo temporal:</b> La Cuarta Bestia es destruida en el juicio final (v. 11), no absorbida históricamente. El Islam conquistó partes del territorio romano pero no destruyó «Roma» en el sentido en que el texto lo requiere: el juicio del v. 9-12 es escatológico, no político.</p>
   </div>
 
   <div class="syllogism" id="sil-dan7-1">
@@ -619,7 +436,7 @@
   <p>Partiendo del decreto a Nehemías (445/444 a.C.) y aplicando las 69 semanas × 7 años = 483 años, usando el año profético de 360 días (173.880 días): la fecha calculada cae en torno al <b>32-33 d.C.</b> — exactamente la entrada triunfal de Jesús en Jerusalén o su crucifixión, según el cómputo que se use. Sir Robert Anderson (1894), calculando meticulosamente, llegó al 6 de abril del 32 d.C. — el día de la entrada triunfal de Jesús.</p>
 
   <div class="highlight gold">
-    <p style="margin:0;"><b>Resumen del cálculo:</b> 445 a.C. + 483 años (años proféticos de 360 días convertidos a solares) = aprox. 32-33 d.C. La convergencia con la cronología de Jesús es de ±1 año dentro del margen de error del calendario antiguo.</p>
+    <p style="margin:0"><b>Resumen del cálculo:</b> 445 a.C. + 483 años (años proféticos de 360 días convertidos a solares) = aprox. 32-33 d.C. La convergencia con la cronología de Jesús es de ±1 año dentro del margen de error del calendario antiguo.</p>
   </div>
 </section>
 
@@ -641,13 +458,13 @@
   <h2 class="sub">3.4 El Islam es incapaz de cumplir Daniel 9</h2>
   <p>El oráculo de las 70 semanas excluye al Islam por tres razones que operan en niveles distintos:</p>
   <div class="highlight red">
-    <p style="margin:0 0 8px;"><b>Razón 1 — Cronológica:</b> Las 69 semanas terminan aproximadamente en el 32-33 d.C. El Islam surge en el 610 d.C. — aproximadamente 580 años después del momento en que el Mesías debía ser «cortado». No hay ninguna manipulación matemática que haga coincidir a Mahoma con el final de las 69 semanas.</p>
+    <p style="margin:0 0 8px"><b>Razón 1 — Cronológica:</b> Las 69 semanas terminan aproximadamente en el 32-33 d.C. El Islam surge en el 610 d.C. — aproximadamente 580 años después del momento en que el Mesías debía ser «cortado». No hay ninguna manipulación matemática que haga coincidir a Mahoma con el final de las 69 semanas.</p>
   </div>
-  <div class="highlight red" style="margin-top:10px;">
-    <p style="margin:0 0 8px;"><b>Razón 2 — Biográfica:</b> El Mesías del v. 26 muere violentamente y «sin tener nada para sí» — sin reino establecido en ese momento. Mahoma murió como gobernante consolidado de toda Arabia, habiendo establecido un estado teocrático. El perfil es biográficamente inverso.</p>
+  <div class="highlight red" style="margin-top:10px">
+    <p style="margin:0 0 8px"><b>Razón 2 — Biográfica:</b> El Mesías del v. 26 muere violentamente y «sin tener nada para sí» — sin reino establecido en ese momento. Mahoma murió como gobernante consolidado de toda Arabia, habiendo establecido un estado teocrático. El perfil es biográficamente inverso.</p>
   </div>
-  <div class="highlight red" style="margin-top:10px;">
-    <p style="margin:0;"><b>Razón 3 — Estructural:</b> El oráculo tiene seis objetivos en el v. 24 (terminar transgresión, acabar pecado, expiar iniquidad, traer justicia eterna, sellar visión y profecía, ungir el Santo de los santos). El Islam no cumple la expiación de la iniquidad (kafara) en el sentido sacrificial que el texto requiere — el Islam rechaza explícitamente la expiación sustitutoria.</p>
+  <div class="highlight red" style="margin-top:10px">
+    <p style="margin:0"><b>Razón 3 — Estructural:</b> El oráculo tiene seis objetivos en el v. 24 (terminar transgresión, acabar pecado, expiar iniquidad, traer justicia eterna, sellar visión y profecía, ungir el Santo de los santos). El Islam no cumple la expiación de la iniquidad (kafara) en el sentido sacrificial que el texto requiere — el Islam rechaza explícitamente la expiación sustitutoria.</p>
   </div>
 
   <div class="syllogism" id="sil-dan9-1">
@@ -868,7 +685,7 @@
 
   <hr class="gold">
   <p class="final"><i>«Su dominio es dominio eterno, que nunca pasará, y su reino uno que no será destruido.»</i><br>Daniel 7:14</p>
-  <p class="final" style="margin-top:10px;"><i>Finis coronat opus.</i> — Tratado de apologética profética comparada.</p>
+  <p class="final" style="margin-top:10px"><i>Finis coronat opus.</i> — Tratado de apologética profética comparada.</p>
 </section>
 
 </div><!-- /.page -->

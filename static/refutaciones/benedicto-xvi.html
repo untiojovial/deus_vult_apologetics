@@ -4,860 +4,152 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conociendo a Benedicto XVI — Joseph Ratzinger</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --negro: #0A0A0A;
-    --negro-medio: #141414;
-    --negro-suave: #1C1C1C;
-    --amarillo: #F5C518;
-    --amarillo-oscuro: #C9A227;
-    --amarillo-palido: #FFF4C2;
-    --blanco: #F5F5F5;
-    --blanco-puro: #FFFFFF;
-    --gris: #888888;
-    --gris-suave: #2A2A2A;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--negro);
-    color: var(--blanco);
-    font-family: 'Crimson Text', Georgia, serif;
-    font-size: 18px;
-    line-height: 1.75;
-    overflow-x: hidden;
-  }
-
-  /* ── SCROLLBAR ── */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--negro); }
-  ::-webkit-scrollbar-thumb { background: var(--amarillo); border-radius: 3px; }
-
-  /* ── NAVBAR ── */
-  #navbar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 1000;
-    background: rgba(10,10,10,0.96);
-    border-bottom: 1px solid var(--amarillo-oscuro);
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 60px;
-    backdrop-filter: blur(12px);
-  }
-
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    color: var(--amarillo);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .nav-logo span { color: var(--blanco); font-weight: 400; }
-
-  #hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 8px;
-  }
-
-  #hamburger span {
-    display: block;
-    width: 26px;
-    height: 2px;
-    background: var(--amarillo);
-    transition: all 0.3s ease;
-  }
-
-  /* ── ÍNDICE LATERAL (SIDEBAR) ── */
-  #sidebar {
-    position: fixed;
-    top: 60px;
-    left: 0;
-    width: 280px;
-    height: calc(100vh - 60px);
-    background: var(--negro-medio);
-    border-right: 1px solid rgba(245,197,24,0.15);
-    overflow-y: auto;
-    z-index: 900;
-    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-    padding: 1.5rem 0;
-  }
-
-  #sidebar::-webkit-scrollbar { width: 3px; }
-  #sidebar::-webkit-scrollbar-thumb { background: var(--amarillo-oscuro); }
-
-  .sidebar-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--amarillo);
-    padding: 0 1.5rem 0.75rem;
-    border-bottom: 1px solid rgba(245,197,24,0.12);
-    margin-bottom: 0.5rem;
-  }
-
-  .sidebar-section { margin-bottom: 0.15rem; }
-
-  .sidebar-link {
-    display: block;
-    padding: 0.5rem 1.5rem;
-    color: var(--gris);
-    text-decoration: none;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 400;
-    transition: all 0.2s;
-    border-left: 3px solid transparent;
-    cursor: pointer;
-  }
-
-  .sidebar-link:hover,
-  .sidebar-link.active {
-    color: var(--blanco);
-    border-left-color: var(--amarillo);
-    background: rgba(245,197,24,0.06);
-    padding-left: 1.75rem;
-  }
-
-  .sidebar-link.active { color: var(--amarillo); font-weight: 500; }
-
-  .sidebar-link .num {
-    color: var(--amarillo-oscuro);
-    font-size: 0.7rem;
-    margin-right: 0.4rem;
-    font-weight: 600;
-  }
-
-  /* ── MAIN CONTENT ── */
-  #main {
-    margin-left: 280px;
-    padding-top: 60px;
-    transition: margin 0.35s ease;
-  }
-
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    background: var(--negro);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-bg-cross {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    opacity: 0.04;
-    animation: pulse-cross 6s ease-in-out infinite;
-  }
-
-  @keyframes pulse-cross {
-    0%, 100% { opacity: 0.03; transform: translate(-50%, -50%) scale(1); }
-    50% { opacity: 0.06; transform: translate(-50%, -50%) scale(1.03); }
-  }
-
-  .hero-bg-cross::before, .hero-bg-cross::after {
-    content: '';
-    position: absolute;
-    background: var(--amarillo);
-    border-radius: 4px;
-  }
-  .hero-bg-cross::before {
-    width: 80px;
-    height: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .hero-bg-cross::after {
-    width: 100%;
-    height: 80px;
-    top: 30%;
-    transform: translateY(-50%);
-  }
-
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(245,197,24,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(245,197,24,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    max-width: 860px;
-    padding: 2rem;
-    animation: fadeInUp 1.2s ease both;
-  }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-eyebrow {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--amarillo);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  .hero-eyebrow::before, .hero-eyebrow::after {
-    content: '';
-    display: block;
-    width: 50px;
-    height: 1px;
-    background: var(--amarillo-oscuro);
-  }
-
-  .hero-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.8rem, 6vw, 5.5rem);
-    font-weight: 900;
-    line-height: 1.05;
-    color: var(--blanco-puro);
-    margin-bottom: 0.4rem;
-    letter-spacing: -0.02em;
-  }
-
-  .hero-title .gold { color: var(--amarillo); }
-
-  .hero-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-    font-weight: 400;
-    font-style: italic;
-    color: var(--gris);
-    margin-bottom: 2.5rem;
-  }
-
-  .hero-dates {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.85rem;
-    color: var(--amarillo-oscuro);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 3rem;
-  }
-
-  .hero-quote {
-    font-size: 1.15rem;
-    font-style: italic;
-    color: rgba(245,245,245,0.7);
-    max-width: 600px;
-    margin: 0 auto 2.5rem;
-    border-left: 3px solid var(--amarillo);
-    padding-left: 1.25rem;
-    text-align: left;
-  }
-
-  .hero-scroll {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--amarillo);
-    cursor: pointer;
-    text-decoration: none;
-    animation: bounce 2s ease-in-out infinite;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(8px); }
-  }
-
-  /* ── SECTIONS ── */
-  .section {
-    padding: 5rem 4rem;
-    position: relative;
-  }
-
-  .section:nth-child(even) { background: var(--negro-suave); }
-
-  .section-header {
-    margin-bottom: 3rem;
-    position: relative;
-  }
-
-  .section-eyebrow {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--amarillo);
-    margin-bottom: 0.75rem;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-    font-weight: 700;
-    color: var(--blanco-puro);
-    line-height: 1.15;
-    margin-bottom: 1rem;
-  }
-
-  .section-title .accent { color: var(--amarillo); }
-
-  .section-divider {
-    width: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, var(--amarillo), var(--amarillo-oscuro));
-    margin-top: 1rem;
-  }
-
-  .prose {
-    max-width: 760px;
-    font-size: 1.05rem;
-    color: rgba(245,245,245,0.85);
-    line-height: 1.9;
-  }
-
-  .prose p { margin-bottom: 1.25rem; }
-
-  .prose strong { color: var(--amarillo); font-weight: 600; }
-
-  /* ── TIMELINE ── */
-  .timeline {
-    position: relative;
-    padding-left: 2.5rem;
-    margin-top: 2rem;
-  }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--amarillo), var(--amarillo-oscuro), transparent);
-  }
-
-  .timeline-item {
-    position: relative;
-    padding-bottom: 2.5rem;
-    opacity: 0;
-    transform: translateX(-20px);
-    transition: all 0.5s ease;
-  }
-
-  .timeline-item.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .timeline-dot {
-    position: absolute;
-    left: -2.85rem;
-    top: 0.35rem;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--negro);
-    border: 2px solid var(--amarillo);
-    transition: all 0.3s;
-  }
-
-  .timeline-item:hover .timeline-dot {
-    background: var(--amarillo);
-    box-shadow: 0 0 12px var(--amarillo);
-  }
-
-  .timeline-year {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--amarillo);
-    margin-bottom: 0.25rem;
-    line-height: 1;
-  }
-
-  .timeline-event {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--blanco-puro);
-    margin-bottom: 0.6rem;
-  }
-
-  .timeline-text {
-    font-size: 0.97rem;
-    color: rgba(245,245,245,0.75);
-    line-height: 1.8;
-    max-width: 680px;
-  }
-
-  .timeline-tag {
-    display: inline-block;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    background: rgba(245,197,24,0.12);
-    color: var(--amarillo);
-    border: 1px solid rgba(245,197,24,0.3);
-    border-radius: 2px;
-    padding: 0.2rem 0.6rem;
-    margin-bottom: 0.5rem;
-  }
-
-  /* ── CARDS ── */
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
-  }
-
-  .card {
-    background: var(--negro-suave);
-    border: 1px solid rgba(245,197,24,0.12);
-    border-radius: 2px;
-    padding: 2rem;
-    position: relative;
-    transition: all 0.3s ease;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  .card.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .card:hover {
-    border-color: var(--amarillo);
-    background: rgba(245,197,24,0.04);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(245,197,24,0.08);
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--amarillo), var(--amarillo-oscuro));
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .card:hover::before { opacity: 1; }
-
-  .card-icon {
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-  }
-
-  .card-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--blanco-puro);
-    margin-bottom: 0.5rem;
-  }
-
-  .card-year {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.72rem;
-    color: var(--amarillo-oscuro);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-  }
-
-  .card-text {
-    font-size: 0.92rem;
-    color: rgba(245,245,245,0.7);
-    line-height: 1.75;
-  }
-
-  /* ── QUOTE BLOCK ── */
-  .quote-block {
-    margin: 3rem 0;
-    padding: 2.5rem 3rem;
-    background: rgba(245,197,24,0.04);
-    border: 1px solid rgba(245,197,24,0.15);
-    position: relative;
-  }
-
-  .quote-block::before {
-    content: '❝';
-    position: absolute;
-    top: -1.2rem;
-    left: 2rem;
-    font-size: 4rem;
-    color: var(--amarillo);
-    font-family: 'Playfair Display', serif;
-    line-height: 1;
-  }
-
-  .quote-block p {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-    font-style: italic;
-    color: var(--blanco-puro);
-    line-height: 1.7;
-    margin-bottom: 1rem;
-  }
-
-  .quote-block cite {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    font-style: normal;
-    color: var(--amarillo);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-
-  /* ── PHILOSOPHY PILLARS ── */
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 2px;
-    margin-top: 2rem;
-    background: rgba(245,197,24,0.08);
-  }
-
-  .pillar {
-    background: var(--negro);
-    padding: 2.5rem 2rem;
-    transition: all 0.3s;
-    opacity: 0;
-    transform: translateY(15px);
-  }
-
-  .section:nth-child(even) .pillar { background: var(--negro-suave); }
-
-  .pillar.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .pillar:hover { background: rgba(245,197,24,0.05); }
-
-  .pillar-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    font-weight: 900;
-    color: rgba(245,197,24,0.15);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-    transition: color 0.3s;
-  }
-
-  .pillar:hover .pillar-number { color: rgba(245,197,24,0.35); }
-
-  .pillar-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--blanco-puro);
-    margin-bottom: 0.75rem;
-  }
-
-  .pillar-text {
-    font-size: 0.9rem;
-    color: rgba(245,245,245,0.65);
-    line-height: 1.75;
-  }
-
-  /* ── HIGHLIGHT BOX ── */
-  .highlight {
-    background: rgba(245,197,24,0.07);
-    border-left: 4px solid var(--amarillo);
-    padding: 1.5rem 2rem;
-    margin: 2rem 0;
-    border-radius: 0 2px 2px 0;
-  }
-
-  .highlight-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--amarillo);
-    margin-bottom: 0.5rem;
-  }
-
-  .highlight p {
-    font-size: 0.95rem;
-    color: rgba(245,245,245,0.8);
-    line-height: 1.75;
-  }
-
-  /* ── TWO-COLUMN ── */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  /* ── STAT BAND ── */
-  .stat-band {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: var(--amarillo);
-    padding: 3rem 4rem;
-  }
-
-  .stat-item { text-align: center; }
-
-  .stat-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 3rem;
-    font-weight: 900;
-    color: var(--negro);
-    line-height: 1;
-    margin-bottom: 0.25rem;
-  }
-
-  .stat-label {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(10,10,10,0.6);
-  }
-
-  /* ── POPE POSITIONS ── */
-  .positions-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 2rem;
-  }
-
-  .positions-table th {
-    text-align: left;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--amarillo);
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgba(245,197,24,0.2);
-  }
-
-  .positions-table td {
-    padding: 1.1rem 1rem;
-    font-size: 0.92rem;
-    color: rgba(245,245,245,0.75);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    vertical-align: top;
-  }
-
-  .positions-table tr:hover td { background: rgba(245,197,24,0.04); color: var(--blanco); }
-
-  .pos-stance {
-    display: inline-block;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.62rem;
-    font-weight: 600;
-    padding: 0.2rem 0.5rem;
-    border-radius: 2px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  .pos-conservador { background: rgba(245,197,24,0.15); color: var(--amarillo); border: 1px solid rgba(245,197,24,0.3); }
-  .pos-tradicional { background: rgba(255,255,255,0.06); color: #aaa; border: 1px solid rgba(255,255,255,0.15); }
-  .pos-doctrinal { background: rgba(200,160,0,0.12); color: #d4a017; border: 1px solid rgba(200,160,0,0.3); }
-
-  /* ── FINAL SECTION (death / legacy) ── */
-  .final-section {
-    background: var(--negro);
-    padding: 6rem 4rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .final-cross {
-    width: 60px;
-    height: 80px;
-    margin: 0 auto 2.5rem;
-    position: relative;
-  }
-
-  .final-cross::before, .final-cross::after {
-    content: '';
-    position: absolute;
-    background: var(--amarillo);
-  }
-
-  .final-cross::before {
-    width: 6px;
-    height: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 3px;
-  }
-
-  .final-cross::after {
-    width: 100%;
-    height: 6px;
-    top: 30%;
-    border-radius: 3px;
-  }
-
-  .final-glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(245,197,24,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .requiescat {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.4rem, 3vw, 2.5rem);
-    font-weight: 400;
-    font-style: italic;
-    color: var(--amarillo);
-    margin-bottom: 0.5rem;
-  }
-
-  .in-pace {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: rgba(245,245,245,0.4);
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--negro-medio);
-    border-top: 1px solid rgba(245,197,24,0.1);
-    padding: 2rem 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .footer-brand {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    color: var(--amarillo);
-    font-weight: 700;
-  }
-
-  .footer-copy {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    color: rgba(245,245,245,0.3);
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    #sidebar {
-      transform: translateX(-100%);
-    }
-
-    #sidebar.open {
-      transform: translateX(0);
-    }
-
-    #main {
-      margin-left: 0;
-    }
-
-    #hamburger { display: flex; }
-
-    .section { padding: 4rem 1.75rem; }
-
-    .two-col { grid-template-columns: 1fr; gap: 2rem; }
-
-    .stat-band {
-      grid-template-columns: repeat(2, 1fr);
-      padding: 2rem 1.5rem;
-      gap: 2rem;
-    }
-
-    .final-section { padding: 4rem 1.75rem; }
-
-    footer { padding: 1.5rem 1.75rem; }
-
-    .positions-table { font-size: 0.82rem; }
-  }
-
-  @media (max-width: 540px) {
-    .hero-content { padding: 1.25rem; }
-    .pillars { grid-template-columns: 1fr; }
-    .stat-band { grid-template-columns: 1fr 1fr; }
-    .cards-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ── OVERLAY ── */
-  #overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 800;
-    top: 60px;
-  }
-
-  #overlay.visible { display: block; }
-
-  /* ── PROGRESS BAR ── */
-  #progress {
-    position: fixed;
-    top: 60px;
-    left: 0;
-    height: 2px;
-    background: var(--amarillo);
-    z-index: 1001;
-    width: 0%;
-    transition: width 0.1s;
-  }
+:root { --negro: var(--ds-text); --negro-medio: var(--ds-text); --negro-suave: var(--ds-text); --amarillo: var(--ds-accent-text); --amarillo-oscuro: var(--ds-accent-text); --amarillo-palido: var(--ds-accent-text); --blanco: var(--ds-text); --blanco-puro: var(--ds-text); --gris: var(--ds-text-3); --gris-suave: var(--ds-text); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-sans); font-size: 18px; line-height: 1.75; overflow-x: hidden; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--ds-border-strong); }
+::-webkit-scrollbar-thumb { background: var(--ds-accent-solid); border-radius: var(--ds-r-s); }
+#navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--ds-surface); border-bottom: 1px solid var(--ds-accent-line); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; backdrop-filter: blur(12px); }
+.nav-logo { font-family: var(--ds-sans); font-size: 1rem; color: var(--ds-accent-text); font-weight: 600; letter-spacing: .04em; text-transform: none; }
+.nav-logo span { color: var(--ds-text); font-weight: 400; }
+#hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
+#hamburger span { display: block; width: 26px; height: 2px; background: var(--ds-accent-solid); transition: all 0.3s ease; }
+#sidebar { position: fixed; top: 60px; left: 0; width: 280px; height: calc(100vh - 60px); background: var(--ds-surface); border-right: 1px solid var(--ds-accent-line); overflow-y: auto; z-index: 900; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); padding: 1.5rem 0; }
+#sidebar::-webkit-scrollbar { width: 3px; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--ds-accent-tint); }
+.sidebar-title { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-2); padding: 0 1.5rem 0.75rem; border-bottom: 1px solid var(--ds-accent-line); margin-bottom: 0.5rem; }
+.sidebar-section { margin-bottom: 0.15rem; }
+.sidebar-link { display: block; padding: 0.5rem 1.5rem; color: var(--ds-text-3); text-decoration: none; font-family: var(--ds-sans); font-size: 0.8rem; font-weight: 400; transition: all 0.2s; border-left: 2px solid transparent; cursor: pointer; }
+.sidebar-link:hover, .sidebar-link.active { color: var(--ds-text); border-left-color: var(--ds-accent-solid); background: var(--ds-accent-tint); padding-left: 1.75rem; }
+.sidebar-link.active { color: var(--ds-accent-text); font-weight: 500; }
+.sidebar-link .num { color: var(--ds-accent-text); font-size: 12px; margin-right: 0.4rem; font-weight: 600; }
+#main { margin-left: 280px; padding-top: 60px; transition: margin 0.35s ease; }
+#hero { min-height: 100vh; background: var(--ds-surface); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.hero-bg-cross { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; opacity: 0.04; animation: none; }
+@keyframes pulse-cross {
+  0%, 100% { opacity: 0.03; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.06; transform: translate(-50%, -50%) scale(1.03); }
+}
+.hero-bg-cross::before, .hero-bg-cross::after { content: ''; position: absolute; background: var(--ds-accent-tint); border-radius: var(--ds-r-s); }
+.hero-bg-cross::before { width: 80px; height: 100%; left: 50%; transform: translateX(-50%); }
+.hero-bg-cross::after { width: 100%; height: 80px; top: 30%; transform: translateY(-50%); }
+.hero-grid { position: absolute; inset: 0; background-image: none; }
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 860px; padding: 2rem; animation: fadeInUp 1.2s ease both; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 50px; height: 1px; background: var(--ds-accent-solid); }
+.hero-title { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; line-height: 1.05; color: var(--ds-text); margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+.hero-title .gold { color: var(--ds-accent-text); }
+.hero-subtitle { font-family: var(--ds-sans); font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 400; font-style: italic; color: var(--ds-text-3); margin-bottom: 2.5rem; }
+.hero-dates { font-family: var(--ds-sans); font-size: 0.85rem; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: none; margin-bottom: 3rem; }
+.hero-quote { font-size: 1.15rem; font-style: italic; color: var(--ds-text-2); max-width: 600px; margin: 0 auto 2.5rem; border-left: 2px solid var(--ds-accent-solid); padding-left: 1.25rem; text-align: left; }
+.hero-scroll { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--ds-sans); font-size: 0.75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); cursor: pointer; text-decoration: none; animation: none; }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.section { padding: 5rem 4rem; position: relative; }
+.section:nth-child(even) { background: var(--ds-surface); }
+.section-header { margin-bottom: 3rem; position: relative; }
+.section-eyebrow { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 0.75rem; }
+.section-title { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 650; color: var(--ds-text); line-height: 1.15; margin-bottom: 1rem; }
+.section-title .accent { color: var(--ds-accent-text); }
+.section-divider { width: 60px; height: 3px; background: var(--ds-accent-solid); margin-top: 1rem; }
+.prose { max-width: 760px; font-size: 1.05rem; color: var(--ds-text); line-height: 1.9; }
+.prose p { margin-bottom: 1.25rem; }
+.prose strong { color: var(--ds-text); font-weight: 600; }
+.timeline { position: relative; padding-left: 2.5rem; margin-top: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: none; }
+.timeline-item { position: relative; padding-bottom: 2.5rem; opacity: 0; transform: translateX(-20px); transition: all 0.5s ease; }
+.timeline-item.visible { opacity: 1; transform: translateX(0); }
+.timeline-dot { position: absolute; left: -2.85rem; top: 0.35rem; width: 14px; height: 14px; border-radius: 50%; background: var(--ds-border-strong); border: 1px solid var(--ds-accent-line); transition: all 0.3s; }
+.timeline-item:hover .timeline-dot { background: var(--ds-accent-solid); }
+.timeline-year { font-family: var(--ds-sans); font-size: 1.6rem; font-weight: 600; color: var(--ds-accent-text); margin-bottom: 0.25rem; line-height: 1; }
+.timeline-event { font-family: var(--ds-sans); font-size: 1.1rem; font-weight: 600; color: var(--ds-text); margin-bottom: 0.6rem; }
+.timeline-text { font-size: 0.97rem; color: var(--ds-text-2); line-height: 1.8; max-width: 680px; }
+.timeline-tag { display: inline-block; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: var(--ds-accent-tint); color: var(--ds-accent-text); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); padding: 0.2rem 0.6rem; margin-bottom: 0.5rem; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); padding: 2rem; position: relative; transition: all 0.3s ease; opacity: 0; transform: translateY(20px); }
+.card.visible { opacity: 1; transform: translateY(0); }
+.card:hover { border-color: var(--ds-accent-line); background: var(--ds-accent-tint); transform: translateY(-4px); }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ds-accent-solid); opacity: 0; transition: opacity 0.3s; }
+.card:hover::before { opacity: 1; }
+.card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.card-title { font-family: var(--ds-sans); font-size: var(--ds-h3); font-weight: 650; color: var(--ds-text); margin-bottom: 0.5rem; }
+.card-year { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.card-text { font-size: 0.92rem; color: var(--ds-text-2); line-height: 1.75; }
+.quote-block { margin: 3rem 0; padding: 2.5rem 3rem; background: var(--ds-accent-tint); border: 1px solid var(--ds-accent-line); position: relative; border-radius: var(--ds-r-m); }
+.quote-block::before { content: '❝'; position: absolute; top: -1.2rem; left: 2rem; font-size: 4rem; color: var(--ds-accent-text); font-family: var(--ds-serif); line-height: 1; }
+.quote-block p { font-family: var(--ds-serif); font-size: clamp(1.1rem, 2vw, 1.4rem); font-style: italic; color: var(--ds-text); line-height: 1.7; margin-bottom: 1rem; }
+.quote-block cite { font-family: var(--ds-serif); font-size: 0.75rem; font-style: normal; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; margin-top: 2rem; background: var(--ds-accent-tint); }
+.pillar { background: var(--ds-surface); padding: 2.5rem 2rem; transition: all 0.3s; opacity: 0; transform: translateY(15px); border-radius: var(--ds-r-m); }
+.section:nth-child(even) .pillar { background: var(--ds-surface); }
+.pillar.visible { opacity: 1; transform: translateY(0); }
+.pillar:hover { background: var(--ds-accent-tint); }
+.pillar-number { font-family: var(--ds-sans); font-size: 3.5rem; font-weight: 600; color: var(--ds-ghost); line-height: 1; margin-bottom: 0.5rem; transition: color 0.3s; }
+.pillar:hover .pillar-number { color: var(--ds-accent-text); }
+.pillar-title { font-family: var(--ds-sans); font-size: 1.1rem; font-weight: 650; color: var(--ds-text); margin-bottom: 0.75rem; }
+.pillar-text { font-size: 0.9rem; color: var(--ds-text-2); line-height: 1.75; }
+.highlight { background: var(--ds-accent-tint); padding: 1.5rem 2rem; margin: 2rem 0; border-radius: var(--ds-r-m); border: 1px solid var(--ds-accent-line); }
+.highlight-title { font-family: var(--ds-sans); font-size: 1.05rem; font-weight: 650; color: var(--ds-text); margin-bottom: 0.5rem; }
+.highlight p { font-size: 0.95rem; color: var(--ds-text); line-height: 1.75; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.stat-band { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--ds-accent-tint); padding: 3rem 4rem; border-radius: var(--ds-r-m); }
+.stat-item { text-align: center; }
+.stat-number { font-family: var(--ds-sans); font-size: 3rem; font-weight: 600; color: var(--ds-text); line-height: 1; margin-bottom: 0.25rem; }
+.stat-label { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-2); }
+.positions-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+.positions-table th { text-align: left; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); padding: 0.75rem 1rem; border-bottom: 1px solid var(--ds-accent-line); }
+.positions-table td { padding: 1.1rem 1rem; font-size: 0.92rem; color: var(--ds-text-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+.positions-table tr:hover td { background: var(--ds-accent-tint); color: var(--ds-text); }
+.pos-stance { display: inline-block; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: var(--ds-r-s); text-transform: uppercase; letter-spacing: .04em; }
+.pos-conservador { background: var(--ds-accent-tint); color: var(--ds-accent-text); border: 1px solid var(--ds-accent-line); }
+.pos-tradicional { background: var(--ds-surface); color: var(--ds-text-2); border: 1px solid var(--ds-border); }
+.pos-doctrinal { background: var(--ds-accent-tint); color: var(--ds-accent-text); border: 1px solid var(--ds-accent-line); }
+.final-section { background: var(--ds-surface); padding: 6rem 4rem; text-align: center; position: relative; overflow: hidden; }
+.final-cross { width: 60px; height: 80px; margin: 0 auto 2.5rem; position: relative; }
+.final-cross::before, .final-cross::after { content: ''; position: absolute; background: var(--ds-accent-tint); }
+.final-cross::before { width: 6px; height: 100%; left: 50%; transform: translateX(-50%); border-radius: var(--ds-r-s); }
+.final-cross::after { width: 100%; height: 6px; top: 30%; border-radius: var(--ds-r-s); }
+.final-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: none; pointer-events: none; }
+.requiescat { font-family: var(--ds-sans); font-size: clamp(1.4rem, 3vw, 2.5rem); font-weight: 400; font-style: italic; color: var(--ds-accent-text); margin-bottom: 0.5rem; }
+.in-pace { font-family: var(--ds-sans); font-size: 0.75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-3); }
+footer { background: var(--ds-surface); border-top: 1px solid var(--ds-accent-line); padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer-brand { font-family: var(--ds-sans); font-size: 1rem; color: var(--ds-accent-text); font-weight: 600; }
+.footer-copy { font-family: var(--ds-sans); font-size: 0.75rem; color: var(--ds-text-3); }
+@media (max-width: 900px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  #hamburger { display: flex; }
+  .section { padding: 4rem 1.75rem; }
+  .two-col { grid-template-columns: 1fr; gap: 2rem; }
+  .stat-band { grid-template-columns: repeat(2, 1fr); padding: 2rem 1.5rem; gap: 2rem; }
+  .final-section { padding: 4rem 1.75rem; }
+  footer { padding: 1.5rem 1.75rem; }
+  .positions-table { font-size: 0.82rem; }
+}
+@media (max-width: 540px) {
+  .hero-content { padding: 1.25rem; }
+  .pillars { grid-template-columns: 1fr; }
+  .stat-band { grid-template-columns: 1fr 1fr; }
+  .cards-grid { grid-template-columns: 1fr; }
+}
+#overlay { display: none; position: fixed; inset: 0; background: var(--ds-scrim); z-index: 800; top: 60px; }
+#overlay.visible { display: block; }
+#progress { position: fixed; top: 60px; left: 0; height: 2px; background: var(--ds-accent-solid); z-index: 1001; width: 0%; transition: width 0.1s; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -987,11 +279,11 @@
           <div class="highlight-title">✦ El día de su nacimiento</div>
           <p>Ratzinger nació exactamente el Sábado Santo de 1927 —la víspera más solemne del año cristiano— y fue bautizado ese mismo día con agua bendita recién consagrada durante la vigilia pascual. Él lo vio siempre como un signo sobre su vocación: vivir entre la oscuridad del Viernes Santo y la luz de la Resurrección.</p>
         </div>
-        <div class="highlight" style="margin-top:1.5rem;">
+        <div class="highlight" style="margin-top:1.5rem">
           <div class="highlight-title">✦ La música como lengua materna</div>
           <p>Desde niño dominó el piano y amó profundamente a Mozart y Beethoven. La música nunca fue un pasatiempo: era, para él, una forma de acceder a la belleza trascendente, una demostración de que Dios existe porque la belleza existe. Tocó el piano hasta los últimos años de su vida.</p>
         </div>
-        <div class="highlight" style="margin-top:1.5rem;">
+        <div class="highlight" style="margin-top:1.5rem">
           <div class="highlight-title">✦ Raíces bávaras indelebles</div>
           <p>El carácter bávaro —sereno, profundo, apegado a la tradición, amante del paisaje alpino y la gastronomía local— marcó toda su personalidad. Nunca dejó de ser, en el fondo, un hijo de aquella Baviera rural y profundamente católica.</p>
         </div>
@@ -1057,7 +349,7 @@
       <h2 class="section-title">El Teólogo <span class="accent">Académico</span></h2>
       <div class="section-divider"></div>
     </div>
-    <div class="prose" style="max-width:100%; margin-bottom:2.5rem;">
+    <div class="prose" style="max-width:100%;margin-bottom:2.5rem">
       <p>Tras su ordenación, Ratzinger se lanzó a la investigación teológica con una energía prodigiosa. En 1953 obtuvo su <strong>doctorado en teología</strong> en la Universidad de Munich con una brillante tesis sobre San Agustín titulada <em>"El pueblo y la casa de Dios en la doctrina de la Iglesia de San Agustín"</em>. La tesis de habilitación, sobre la teología de la historia en San Buenaventura, estuvo a punto de ser rechazada por su novedad metodológica, pero finalmente fue aceptada en 1957.</p>
       <p>Enseñó en <strong>Freising, Bonn, Münster, Tübingen</strong> y finalmente en <strong>Regensburg (Ratisbona)</strong>, donde se instaló definitivamente junto a su hermano Georg. En cada universidad dejó huella como uno de los teólogos más brillantes y originales de la posguerra. Sus clases atraían multitudes de estudiantes. Era accesible, pedagógico y capaz de hacer comprensible lo más abstruso.</p>
     </div>
@@ -1100,23 +392,23 @@
         <p>Sin embargo, a diferencia de otros teólogos progresistas, Ratzinger nunca quiso una ruptura con la Tradición, sino una <strong>"reforma en la continuidad"</strong>. Cuando observó cómo algunos interpretaban el Concilio como una revolución o una ruptura con el pasado, empezó a distanciarse de ese sector. Este proceso interior duraría décadas.</p>
       </div>
       <div>
-        <div class="pillars" style="display:block;">
-          <div class="pillar visible" style="margin-bottom:2px; padding:1.5rem 1.75rem;">
-            <div class="pillar-title" style="font-size:1rem;">Dei Verbum — La Palabra de Dios</div>
+        <div class="pillars" style="display:block">
+          <div class="pillar visible" style="margin-bottom:2px;padding:1.5rem 1.75rem">
+            <div class="pillar-title" style="font-size:1rem">Dei Verbum — La Palabra de Dios</div>
             <div class="pillar-text">Contribuyó decisivamente a que la Constitución sobre la Revelación Divina integrara la Tradición y la Escritura como fuentes complementarias, rechazando una visión rígidamente escolástica pero también el biblicismo puro.</div>
           </div>
-          <div class="pillar visible" style="margin-bottom:2px; padding:1.5rem 1.75rem;">
-            <div class="pillar-title" style="font-size:1rem;">Lumen Gentium — La Iglesia</div>
+          <div class="pillar visible" style="margin-bottom:2px;padding:1.5rem 1.75rem">
+            <div class="pillar-title" style="font-size:1rem">Lumen Gentium — La Iglesia</div>
             <div class="pillar-text">Trabajó en la doctrina de la colegialidad episcopal y la eclesiología de comunión, buscando un equilibrio entre la primacía papal y la responsabilidad de los obispos en su conjunto.</div>
           </div>
-          <div class="pillar visible" style="padding:1.5rem 1.75rem;">
-            <div class="pillar-title" style="font-size:1rem;">Gaudium et Spes — Mundo y Sociedad</div>
+          <div class="pillar visible" style="padding:1.5rem 1.75rem">
+            <div class="pillar-title" style="font-size:1rem">Gaudium et Spes — Mundo y Sociedad</div>
             <div class="pillar-text">Mostró reservas sobre el optimismo antropológico de este documento, aunque lo aceptó. Ya entonces advertía contra una teología que se disolviera demasiado en las categorías del mundo moderno.</div>
           </div>
         </div>
       </div>
     </div>
-    <div class="quote-block" style="margin-top:3rem;">
+    <div class="quote-block" style="margin-top:3rem">
       <p>"El Concilio no ha creado una nueva Iglesia. El Vaticano II debe leerse a la luz de la Tradición, no como una ruptura con ella. Una hermenéutica de la discontinuidad y la ruptura no solo no corresponde a lo que el Concilio intentó, sino que además es destructiva."</p>
       <cite>— Benedicto XVI, Discurso a la Curia Romana, 22 diciembre 2005</cite>
     </div>
@@ -1148,7 +440,7 @@
       <h2 class="section-title">Prefecto de la <span class="accent">Fe</span></h2>
       <div class="section-divider"></div>
     </div>
-    <div class="prose" style="margin-bottom:2rem;">
+    <div class="prose" style="margin-bottom:2rem">
       <p>El <strong>25 de noviembre de 1981</strong>, Juan Pablo II nombró a Ratzinger Prefecto de la Congregación para la Doctrina de la Fe (CDF), el organismo vaticano encargado de salvaguardar la ortodoxia doctrinal. Este cargo, históricamente conocido como "Santo Oficio", convirtió a Ratzinger en el segundo hombre más poderoso de la Iglesia y en una de las figuras más controvertidas del catolicismo contemporáneo.</p>
       <p>Durante <strong>casi veinticuatro años</strong> dirigió la CDF, convirtiéndose en el asesor doctrinal más cercano a Juan Pablo II. Trabajaron en una sintonía casi perfecta: el Papa viajaba, predicaba y tenía el carisma mediático; Ratzinger escribía, vigilaba y construía el cuerpo doctrinal. Muchos documentos firmados por Juan Pablo II llevan la impronta intelectual de Ratzinger.</p>
     </div>
@@ -1199,7 +491,7 @@
       <h2 class="section-title">Filosofía y <span class="accent">Teología</span></h2>
       <div class="section-divider"></div>
     </div>
-    <div class="prose" style="margin-bottom:3rem;">
+    <div class="prose" style="margin-bottom:3rem">
       <p>Ratzinger fue ante todo un <strong>teólogo de la Revelación</strong>. Su pensamiento no se construyó sobre sistemas abstractos sino sobre la lectura profunda de los Padres de la Iglesia —especialmente <strong>San Agustín</strong>, al que dedicó su tesis doctoral y a quien consideró su maestro espiritual e intelectual durante toda la vida.</p>
       <p>Filosóficamente, bebió del <strong>personalismo cristiano</strong> —Romano Guardini, Martin Buber, Gabriel Marcel— y de la fenomenología. Rechazó tanto el positivismo científico que expulsa lo metafísico como el relativismo posmoderno que disuelve la verdad en la opinión. Para él, la razón humana no está en contradicción con la fe: se necesitan mutuamente.</p>
     </div>
@@ -1235,7 +527,7 @@
         <div class="pillar-text">Advirtió insistentemente sobre el peligro de una Europa que reniega de sus raíces greco-romano-cristianas. Para Ratzinger, una Europa que pierde su memoria espiritual pierde también su brújula ética y se condena a la autodestrucción. La secularización radical es, a largo plazo, nihilismo.</div>
       </div>
     </div>
-    <div class="quote-block" style="margin-top:3rem;">
+    <div class="quote-block" style="margin-top:3rem">
       <p>"El mundo sería salvado si existiera más belleza. La belleza es conocimiento —una forma superior de conocimiento— porque ilumina allí donde el razonamiento habitual parece no llegar. La Via Pulchritudinis, el camino de la belleza, nos puede conducir a Dios."</p>
       <cite>— Joseph Ratzinger, "La Nueva Evangelización"</cite>
     </div>
@@ -1260,11 +552,11 @@
           <div class="highlight-title">✦ Las palabras que conmovieron al mundo</div>
           <p>En la homilía de los funerales de Juan Pablo II, Ratzinger dijo: <em>"Podemos estar seguros de que nuestro amado papa está ahora a la ventana de la Casa del Padre, nos ve y nos bendice."</em> En ese momento miles de carteles con "Santo Subito" inundaron la plaza. Muchos creen que esa homilía le valió el pontificado.</p>
         </div>
-        <div class="highlight" style="margin-top:1.5rem;">
+        <div class="highlight" style="margin-top:1.5rem">
           <div class="highlight-title">✦ "Un trabajador humilde en la viña del Señor"</div>
           <p>Sus primeras palabras como papa, desde la logia de la Basílica de San Pedro, fueron estas. Añadió que le consolaba saber que el Señor sabía trabajar y actuar también con instrumentos insuficientes. Una declaración de humildad que también era un programa teológico.</p>
         </div>
-        <div class="highlight" style="margin-top:1.5rem;">
+        <div class="highlight" style="margin-top:1.5rem">
           <div class="highlight-title">✦ El papa más anciano desde Clemente XII</div>
           <p>Asumió el pontificado a los 78 años, convirtiéndose en el papa más anciano elegido desde Clemente XII en 1730. Sus detractores lo veían como un papa de transición; sus admiradores, como el hombre providencial para una época de confusión doctrinal.</p>
         </div>
@@ -1279,7 +571,7 @@
       <h2 class="section-title">El <span class="accent">Pontificado</span></h2>
       <div class="section-divider"></div>
     </div>
-    <div class="prose" style="margin-bottom:2.5rem;">
+    <div class="prose" style="margin-bottom:2.5rem">
       <p>El pontificado de Benedicto XVI duró <strong>siete años, diez meses y nueve días</strong>. Fue un papa que gobernó principalmente desde el escritorio y el púlpito, no desde el estadio. Sus encíclicas, homilías, catequesis y libros son el legado más sólido de su pontificado. Sin el carisma viajero de Juan Pablo II ni la informalidad mediática de Francisco, Benedicto gobernó con profundidad intelectual y sobriedad pastoral.</p>
     </div>
     <div class="timeline">
@@ -1349,7 +641,7 @@
       <h2 class="section-title">Posiciones <span class="accent">Doctrinales</span></h2>
       <div class="section-divider"></div>
     </div>
-    <div class="prose" style="margin-bottom:2rem;">
+    <div class="prose" style="margin-bottom:2rem">
       <p>Benedicto XVI fue el teólogo-papa más prolífico en materia doctrinal desde León XIII. Sus posiciones eran coherentes, basadas en una visión integral del ser humano como criatura racional y espiritual hecha a imagen de Dios. Las presentamos a continuación con el fundamento de cada una.</p>
     </div>
     <table class="positions-table">
@@ -1439,7 +731,7 @@
       <h2 class="section-title">Obras <span class="accent">Principales</span></h2>
       <div class="section-divider"></div>
     </div>
-    <div class="prose" style="margin-bottom:2.5rem;">
+    <div class="prose" style="margin-bottom:2.5rem">
       <p>Ratzinger / Benedicto XVI fue uno de los papas más prolíficos en historia. Con más de <strong>sesenta obras</strong> publicadas entre libros, encíclicas, exhortaciones y documentos mayores, dejó un corpus teológico comparable al de los grandes escolásticos. A continuación, sus obras más influyentes con resumen.</p>
     </div>
     <div class="cards-grid">
@@ -1526,11 +818,11 @@
           <div class="highlight-title">✦ "La decisión más difícil de mi vida"</div>
           <p>En su último libro, <em>Últimas conversaciones</em> con Seewald (2016), reconoció que renunciar fue "la decisión más difícil" de su vida. No era cansancio espiritual sino físico y cognitivo. Sabía que el papa necesitaba todas sus facultades para gobernar una institución de mil millones de fieles.</p>
         </div>
-        <div class="highlight" style="margin-top:1.5rem;">
+        <div class="highlight" style="margin-top:1.5rem">
           <div class="highlight-title">✦ ¿Presión externa?</div>
           <p>Diversas teorías surgieron sobre presiones externas (el escándalo "Vatileaks" de documentos filtrados, la mafia vaticana, la salud). Benedicto siempre rechazó estas interpretaciones y reafirmó que fue una decisión completamente libre, tomada en oración y discernimiento. Los historiadores tienden a aceptar su versión.</p>
         </div>
-        <div class="highlight" style="margin-top:1.5rem;">
+        <div class="highlight" style="margin-top:1.5rem">
           <div class="highlight-title">✦ El relámpago sobre San Pedro</div>
           <p>La tarde del día del anuncio, un rayo impactó espectacularmente en la cúpula de la Basílica de San Pedro. El fotógrafo Filippo Monteforte captó la imagen, que dio la vuelta al mundo. La providencia, para creyentes y agnósticos, parecía comentar el acontecimiento.</p>
         </div>
@@ -1550,7 +842,7 @@
       <h2 class="section-title">El <span class="accent">Emérito</span></h2>
       <div class="section-divider"></div>
     </div>
-    <div class="prose" style="margin-bottom:2.5rem;">
+    <div class="prose" style="margin-bottom:2.5rem">
       <p>Tras la elección del <strong>Cardenal Jorge Bergoglio</strong> como Francisco I el 13 de marzo de 2013, Benedicto regresó al Vaticano para residir en el Monasterio Mater Ecclesiae, en los jardines vaticanos. Era la primera vez en la historia que un papa y su sucesor convivían —al menos físicamente cerca— en el mismo estado.</p>
       <p>Adoptó el título de <strong>Papa Emérito</strong>, siguió vistiendo blanco, conservó su nombre papal y mantuvo el tratamiento de "Su Santidad". Estas decisiones fueron criticadas por algunos como fuentes de confusión en la Iglesia, pero Benedicto las justificó como parte de una nueva figura institucional —la del papa que renuncia— que la Iglesia necesitaba definir.</p>
       <p>Sus años de retiro transcurrieron en <strong>oración, estudio, lectura y música</strong>. Recibió visitas, continuó escribiendo y en ocasiones publicó artículos y cartas que generaron debate —sobre la crisis de abusos, sobre el sacerdocio, sobre la reforma litúrgica—. Sus declaraciones fueron siempre ponderadas, pero su sola presencia en el Vaticano generó tensión entre quienes lo veían como referencia alternativa a Francisco.</p>
@@ -1582,7 +874,7 @@
       </div>
     </div>
 
-    <div class="highlight" style="margin-top:2rem;">
+    <div class="highlight" style="margin-top:2rem">
       <div class="highlight-title">✦ La visita a su hermano Georg</div>
       <p>En junio de 2020, cuando su hermano Georg Ratzinger estaba gravemente enfermo en Ratisbona, Benedicto viajó a Alemania para visitarlo —su primer viaje fuera de Italia desde la renuncia. Fue un viaje emotivo: dos hermanos sacerdotes ancianísimos, separados por la historia y reunidos en las horas finales. Georg falleció el 1 de julio de 2020. Benedicto regresó al Vaticano para continuar su retiro.</p>
     </div>
@@ -1608,11 +900,11 @@
           <div class="highlight-title">✦ El primer papa emérito de la era moderna</div>
           <p>Benedicto XVI abrió en la historia de la Iglesia una figura nueva: la del papa emérito. Su muerte como "papa emérito" y no como papa reinante también fue histórica —es el primero en morir en esa condición en la era contemporánea. La Iglesia deberá seguir reflexionando sobre esta institución que él inauguró.</p>
         </div>
-        <div class="highlight" style="margin-top:1.5rem;">
+        <div class="highlight" style="margin-top:1.5rem">
           <div class="highlight-title">✦ El teólogo que amó la verdad</div>
           <p>Su epitafio oficial, sencillo y preciso: <em>"Benedictus XVI. Pontifex Maximus Servus Servorum Dei."</em> El siervo de los siervos de Dios. El hombre que siendo el más poderoso de la Iglesia se definió siempre como servidor. Un teólogo que creyó con toda su inteligencia y toda su alma.</p>
         </div>
-        <div class="highlight" style="margin-top:1.5rem;">
+        <div class="highlight" style="margin-top:1.5rem">
           <div class="highlight-title">✦ Su legado intelectual</div>
           <p>Más de sesenta obras, tres encíclicas, decenas de exhortaciones, discursos y documentos mayores. La revista <em>Communio</em>, fundada con Hans Urs von Balthasar, que sigue siendo referencia teológica mundial. Una visión de la Iglesia como comunidad de la verdad y el amor que continuará siendo fuente de inspiración por generaciones.</p>
         </div>
@@ -1627,15 +919,15 @@
     <p class="requiescat">Requiescat in Pace</p>
     <p class="in-pace">† 31 de Diciembre de 2022 †</p>
     <br><br>
-    <div style="max-width:680px; margin:0 auto;">
-      <div class="quote-block" style="text-align:left;">
+    <div style="max-width:680px;margin:0 auto">
+      <div class="quote-block" style="text-align:left">
         <p>"El mundo cambiará cuando los hombres cambien. Y los hombres cambiarán cuando se conviertan. Y se convertirán cuando descubran que hay algo por lo que vale la pena morir. Y eso sólo lo da Dios."</p>
         <cite>— Joseph Ratzinger</cite>
       </div>
     </div>
     <br>
-    <p style="font-family:'Inter',sans-serif; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,245,245,0.25);">Natus Marktl am Inn · XVI Aprilis MCMXXVII</p>
-    <p style="font-family:'Inter',sans-serif; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,245,245,0.25);">Defunctus Civitate Vaticana · XXXI Decembris MMXXII</p>
+    <p style="font-family:var(--ds-sans);font-size:0.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-text-3)">Natus Marktl am Inn · XVI Aprilis MCMXXVII</p>
+    <p style="font-family:var(--ds-sans);font-size:0.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-text-3)">Defunctus Civitate Vaticana · XXXI Decembris MMXXII</p>
   </div>
 
   <!-- FOOTER -->

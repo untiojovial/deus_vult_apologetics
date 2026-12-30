@@ -5,414 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dossier Apologético · Deuteronomio 22:28–29</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
-
-:root {
-  --ink:       #1a1207;
-  --parchment: #f6efdf;
-  --aged:      #ece2cb;
-  --deep:      #2a1f0e;
-  --gold:      #8b6914;
-  --gold-lt:   #c49a28;
-  --crimson:   #7a1b1b;
-  --margin:    #5a4a2a;
-  --rule:      #c4a96a;
-  --nav-bg:    #1a1106;
-  --nav-w:     260px;
-}
-
+:root { --ink: var(--ds-text); --parchment: var(--ds-text); --aged: var(--ds-text); --deep: var(--ds-text); --gold: var(--ds-accent-text); --gold-lt: var(--ds-accent-text); --crimson: var(--ds-red-text); --margin: var(--ds-accent-text); --rule: var(--ds-accent-text); --nav-bg: var(--ds-text); --nav-w: 260px; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
-
-/* body is plain block — no flex */
-body {
-  background: var(--deep);
-  font-family: 'EB Garamond', Georgia, serif;
-  color: var(--ink);
-}
-
-/* ═══════════════════════════════════════
-   HAMBURGER BUTTON  (fixed, top-left)
-═══════════════════════════════════════ */
-#toc-btn {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 400;
-  background: var(--nav-bg);
-  border: 1px solid var(--gold);
-  color: var(--gold-lt);
-  font-family: 'Cinzel', serif;
-  font-size: 9.5px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  padding: 8px 13px 8px 10px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  box-shadow: 0 2px 14px rgba(0,0,0,0.55);
-  transition: background 0.15s;
-  user-select: none;
-  line-height: 1;
-}
-#toc-btn:hover { background: #2a1c08; }
-
+body { background: var(--ds-bg); font-family: var(--ds-sans); color: var(--ds-text); }
+#toc-btn { position: fixed; top: 16px; left: 16px; z-index: 400; background: var(--ds-surface); border: 1px solid var(--ds-accent-line); color: var(--ds-accent-text); font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 8px 13px 8px 10px; cursor: pointer; display: flex; align-items: center; gap: 9px; transition: background 0.15s; user-select: none; line-height: 1; }
+#toc-btn:hover { background: var(--ds-surface-2); }
 .hbars { display: flex; flex-direction: column; gap: 4px; }
-.hbars span {
-  display: block; width: 17px; height: 1.5px;
-  background: var(--gold-lt);
-  transition: transform 0.22s, opacity 0.22s;
-  transform-origin: center;
-}
+.hbars span { display: block; width: 17px; height: 1.5px; background: var(--ds-accent-solid); transition: transform 0.22s, opacity 0.22s; transform-origin: center; }
 #toc-btn.is-open .hbars span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
 #toc-btn.is-open .hbars span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 #toc-btn.is-open .hbars span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
-
-/* ═══════════════════════════════════════
-   OVERLAY
-═══════════════════════════════════════ */
-#toc-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: 300;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s;
-}
-#toc-overlay.is-open {
-  opacity: 1;
-  pointer-events: all;
-}
-
-/* ═══════════════════════════════════════
-   SIDEBAR DRAWER  (fixed, slides from left)
-═══════════════════════════════════════ */
-#toc-panel {
-  position: fixed;
-  top: 0; left: 0; bottom: 0;
-  width: var(--nav-w);
-  background: var(--nav-bg);
-  border-right: 3px double var(--gold);
-  z-index: 350;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 0 0 48px;
-  transform: translateX(calc(-1 * var(--nav-w) - 8px));
-  transition: transform 0.28s cubic-bezier(.4,0,.2,1);
-  box-shadow: 6px 0 30px rgba(0,0,0,0.6);
-}
-#toc-panel.is-open {
-  transform: translateX(0);
-}
+#toc-overlay { position: fixed; inset: 0; background: var(--ds-scrim); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+#toc-overlay.is-open { opacity: 1; pointer-events: all; }
+#toc-panel { position: fixed; top: 0; left: 0; bottom: 0; width: var(--nav-w); background: var(--ds-surface); border-right: 2px solid var(--ds-accent-solid); z-index: 350; overflow-y: auto; overflow-x: hidden; padding: 0 0 48px; transform: translateX(calc(-1 * var(--nav-w) - 8px)); transition: transform 0.28s cubic-bezier(.4,0,.2,1); }
+#toc-panel.is-open { transform: translateX(0); }
 #toc-panel::-webkit-scrollbar { width: 3px; }
-#toc-panel::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
-
+#toc-panel::-webkit-scrollbar-thumb { background: var(--ds-accent-solid); border-radius: var(--ds-r-s); }
 .toc-spacer { height: 60px; }
-
-.toc-title {
-  font-family: 'Cinzel', serif;
-  font-size: 8.5px;
-  letter-spacing: 4px;
-  color: var(--gold-lt);
-  text-transform: uppercase;
-  padding: 0 18px 12px;
-  border-bottom: 1px solid rgba(196,169,106,0.2);
-  margin-bottom: 4px;
-}
-
-.toc-group {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 2.5px;
-  color: var(--gold);
-  text-transform: uppercase;
-  padding: 13px 18px 3px;
-}
-
-#toc-panel a {
-  display: block;
-  padding: 7px 14px 7px 22px;
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 11.5px;
-  color: rgba(230,215,180,0.72);
-  text-decoration: none;
-  line-height: 1.35;
-  border-left: 3px solid transparent;
-  transition: background 0.13s, color 0.13s, border-color 0.13s;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#toc-panel a:hover {
-  color: var(--gold-lt);
-  background: rgba(196,169,106,0.08);
-  border-left-color: rgba(196,169,106,0.4);
-}
-#toc-panel a.active {
-  color: var(--gold-lt);
-  background: rgba(196,169,106,0.13);
-  border-left-color: var(--gold-lt);
-}
-
-/* ═══════════════════════════════════════
-   MAIN CONTENT
-═══════════════════════════════════════ */
-#main {
-  max-width: 860px;
-  margin: 0 auto;
-  background: var(--parchment);
-  min-height: 100vh;
-  box-shadow: 0 0 60px rgba(0,0,0,0.6);
-}
-
-/* ── COVER ── */
-.cover {
-  background: #18100a;
-  padding: 64px 56px 54px;
-  text-align: center;
-  position: relative;
-  border-bottom: 6px double var(--gold);
-}
-.cover::before {
-  content: '';
-  position: absolute; inset: 12px;
-  border: 1px solid rgba(196,169,106,0.28);
-  pointer-events: none;
-}
-.cover-eyebrow {
-  font-family: 'Cinzel', serif;
-  font-size: 9px;
-  letter-spacing: 5px;
-  color: var(--gold-lt);
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-.cover-title {
-  font-family: 'Cinzel', serif;
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: #f5eedf;
-  line-height: 1.16;
-  margin-bottom: 12px;
-}
-.cover-sub {
-  font-style: italic;
-  color: var(--rule);
-  font-size: 1.08rem;
-  margin-bottom: 32px;
-}
-.cover-verse {
-  display: inline-block;
-  font-style: italic;
-  color: var(--aged);
-  font-size: .93rem;
-  border-top: 1px solid var(--gold);
-  border-bottom: 1px solid var(--gold);
-  padding: 10px 28px;
-  line-height: 1.72;
-}
-.heb-lg {
-  display: block;
-  direction: rtl;
-  font-size: 1.8rem;
-  color: var(--gold-lt);
-  margin-bottom: 8px;
-  letter-spacing: 1px;
-}
-
-/* ── SECTIONS ── */
-section {
-  padding: 48px 56px 44px;
-  border-bottom: 1px solid var(--rule);
-}
+.toc-title { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-3); text-transform: uppercase; padding: 0 18px 12px; border-bottom: 1px solid var(--ds-accent-line); margin-bottom: 4px; }
+.toc-group { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; padding: 13px 18px 3px; }
+#toc-panel a { display: block; padding: 7px 14px 7px 22px; font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-2); text-decoration: none; line-height: 1.35; border-left: 2px solid transparent; transition: background 0.13s, color 0.13s, border-color 0.13s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#toc-panel a:hover { color: var(--ds-accent-text); background: var(--ds-accent-tint); border-left-color: var(--ds-accent-solid); }
+#toc-panel a.active { color: var(--ds-accent-text); background: var(--ds-accent-tint); border-left-color: var(--ds-accent-solid); }
+#main { max-width: 860px; margin: 0 auto; background: var(--ds-bg); min-height: 100vh; }
+.cover { background: var(--ds-bg); padding: 64px 56px 54px; text-align: center; position: relative; border-bottom: 1px solid var(--ds-accent-line); }
+.cover::before { content: ''; position: absolute; inset: 12px; pointer-events: none; }
+.cover-eyebrow { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 20px; }
+.cover-title { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; color: var(--ds-text); line-height: 1.16; margin-bottom: 12px; }
+.cover-sub { font-style: italic; color: var(--ds-text-2); font-size: 1.08rem; margin-bottom: 32px; }
+.cover-verse { display: inline-block; font-style: italic; color: var(--ds-text); font-size: .93rem; border-top: 1px solid var(--ds-accent-line); border-bottom: 1px solid var(--ds-accent-line); padding: 10px 28px; line-height: 1.72; }
+.heb-lg { display: block; direction: rtl; font-size: 1.8rem; color: var(--ds-accent-text); margin-bottom: 8px; letter-spacing: .04em; }
+section { padding: 48px 56px 44px; border-bottom: 1px solid var(--ds-accent-line); }
 section:last-child { border-bottom: none; }
-
-.sec-label {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 4px;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-h2 {
-  font-family: 'Cinzel', serif;
-  font-size: 1.28rem;
-  font-weight: 600;
-  color: var(--crimson);
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--rule);
-}
-h3 {
-  font-family: 'EB Garamond', serif;
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: #3d2b05;
-  margin: 24px 0 10px;
-}
+.sec-label { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 6px; }
+h2 { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 600; color: var(--ds-text); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--ds-accent-line); }
+h3 { font-family: var(--ds-sans); font-size: 1.06rem; font-weight: 650; color: var(--ds-text); margin: 24px 0 10px; }
 p { line-height: 1.78; margin-bottom: 14px; font-size: 1.01rem; }
 p:last-child { margin-bottom: 0; }
-
-/* ── BLOCKQUOTE ── */
-blockquote {
-  margin: 20px 0;
-  padding: 16px 20px 16px 30px;
-  background: var(--aged);
-  border-left: 4px solid var(--gold);
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.72;
-  color: #3a2808;
-  position: relative;
-}
-blockquote::before {
-  content: '\201C';
-  font-size: 3rem;
-  color: var(--rule);
-  position: absolute;
-  top: -4px; left: 7px;
-  line-height: 1;
-  font-family: Georgia, serif;
-}
-.src {
-  display: block;
-  font-style: normal;
-  font-size: .78rem;
-  font-family: 'Source Sans 3', sans-serif;
-  color: var(--gold);
-  margin-top: 8px;
-  letter-spacing: .4px;
-}
-
-/* ── TABLE ── */
+blockquote { margin: 20px 0; padding: 16px 20px 16px 30px; background: var(--ds-surface); font-style: italic; font-size: 1rem; line-height: 1.72; color: var(--ds-text); position: relative; border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); }
+blockquote::before { content: '\201C'; font-size: 3rem; color: var(--ds-accent-text); position: absolute; top: -4px; left: 7px; line-height: 1; font-family: var(--ds-serif); }
+.src { display: block; font-style: normal; font-size: .78rem; font-family: var(--ds-sans); color: var(--ds-accent-text); margin-top: 8px; letter-spacing: .4px; }
 table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .92rem; }
-thead tr { background: #2a1f0e; color: var(--aged); }
-thead th {
-  font-family: 'Cinzel', serif;
-  font-size: 8.5px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 10px 12px;
-  text-align: left;
-}
-tbody tr:nth-child(odd)  { background: var(--parchment); }
-tbody tr:nth-child(even) { background: var(--aged); }
+thead tr { background: var(--ds-surface-2); color: var(--ds-text); }
+thead th { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 10px 12px; text-align: left; }
+tbody tr:nth-child(odd) { background: var(--ds-surface); }
+tbody tr:nth-child(even) { background: var(--ds-surface); }
 td { padding: 9px 12px; line-height: 1.5; vertical-align: top; }
-td:first-child { font-family: 'Cinzel', serif; font-size: .82rem; color: var(--crimson); font-weight: 600; }
-
-/* ── CARD ── */
-.card {
-  background: var(--aged);
-  border: 1px solid var(--rule);
-  padding: 18px 22px;
-  margin: 18px 0;
-}
-.card-lbl {
-  font-family: 'Cinzel', serif;
-  font-size: 8.5px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 10px;
-}
-
-/* ── VERDICT ── */
-.verdict {
-  background: #2a1f0e;
-  color: var(--aged);
-  padding: 24px 28px;
-  margin: 24px 0 0;
-  border-left: 5px solid var(--gold-lt);
-}
-.verdict-lbl {
-  font-family: 'Cinzel', serif;
-  font-size: 8px;
-  letter-spacing: 4px;
-  color: var(--gold-lt);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-.verdict p { color: var(--aged); margin-bottom: 10px; }
+td:first-child { font-family: var(--ds-sans); font-size: .82rem; color: var(--ds-red-text); font-weight: 600; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); padding: 18px 22px; margin: 18px 0; border-radius: var(--ds-r-m); }
+.card-lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 10px; }
+.verdict { background: var(--ds-surface); color: var(--ds-text); padding: 24px 28px; margin: 24px 0 0; border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); }
+.verdict-lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 10px; }
+.verdict p { color: var(--ds-text); margin-bottom: 10px; }
 .verdict p:last-child { margin-bottom: 0; }
-.verdict .la, .verdict em, .verdict i { color: var(--rule); }
-.verdict .gr { color: #a8c890; }
-.verdict .he { color: var(--gold-lt); }
-.verdict strong { color: #f0e4c0; }
-
-/* ── OBJECTION ── */
+.verdict .la { color: var(--ds-accent-text); }
+.verdict em, .verdict i { color: var(--ds-text); }
+.verdict .gr { color: var(--ds-green-text); }
+.verdict .he { color: var(--ds-accent-text); }
+.verdict strong { color: var(--ds-text); }
 .obj { margin: 22px 0; }
-.obj-q {
-  background: #ede5d0;
-  border-left: 4px solid var(--crimson);
-  padding: 12px 18px;
-  font-style: italic;
-  color: var(--crimson);
-  font-size: .97rem;
-  line-height: 1.6;
-}
-.obj-q::before { content: '✦ Objeción: '; font-style: normal; font-weight: 700; }
-.obj-r {
-  background: var(--aged);
-  border-left: 4px solid var(--gold);
-  padding: 12px 18px;
-  line-height: 1.72;
-  font-size: .97rem;
-  color: var(--ink);
-}
-.obj-r::before { content: '→ Respuesta: '; font-weight: 700; color: var(--gold); }
-
-/* ── SCHOLAR GRID ── */
+.obj-q { background: var(--ds-surface); padding: 12px 18px; font-style: italic; color: var(--ds-red-text); font-size: .97rem; line-height: 1.6; border: 1px solid var(--ds-red-line); border-radius: var(--ds-r-m); }
+.obj-q::before { content: '✦ Objeción: '; font-style: normal; font-weight: 600; }
+.obj-r { background: var(--ds-surface); padding: 12px 18px; line-height: 1.72; font-size: .97rem; color: var(--ds-text); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); }
+.obj-r::before { content: '→ Respuesta: '; font-weight: 600; color: var(--ds-accent-text); }
 .sg { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 18px 0; }
-.sc { background: var(--aged); border: 1px solid var(--rule); padding: 14px 16px; }
-.sc-name {
-  font-family: 'Cinzel', serif;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 6px;
-}
+.sc { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); padding: 14px 16px; border-radius: var(--ds-r-m); }
+.sc-name { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 6px; }
 .sc p { font-size: .88rem; line-height: 1.56; margin: 0; }
-
-/* ── INLINE LANG ── */
-.he { direction: rtl; font-size: 1.18rem; color: var(--crimson); font-weight: 600; display: inline-block; line-height: 1.7; }
-.la { font-style: italic; color: #4a3a1a; }
-.gr { font-style: italic; color: #2a3a1a; }
-strong { font-weight: 700; color: #2a1f0e; }
-
-/* ── HIGHLIGHT BOX ── */
-.hl {
-  border: 1.5px solid var(--gold);
-  padding: 14px 20px;
-  margin: 16px 0;
-  background: #faf4e6;
-  font-size: .96rem;
-  line-height: 1.72;
-}
-
-/* ── FOOTNOTE ── */
-.footnote {
-  border-top: 1px solid var(--rule);
-  margin-top: 32px;
-  padding-top: 14px;
-  font-size: .79rem;
-  font-family: 'Source Sans 3', sans-serif;
-  color: var(--margin);
-  line-height: 1.65;
-}
-
+.he { direction: rtl; font-size: 1.18rem; color: var(--ds-red-text); font-weight: 600; display: inline-block; line-height: 1.7; }
+.la { font-style: italic; color: var(--ds-accent-text); }
+.gr { font-style: italic; color: var(--ds-green-text); }
+strong { font-weight: 600; color: var(--ds-text); }
+.hl { border: 1px solid var(--ds-accent-line); padding: 14px 20px; margin: 16px 0; background: var(--ds-surface); font-size: .96rem; line-height: 1.72; border-radius: var(--ds-r-m); }
+.footnote { border-top: 1px solid var(--ds-accent-line); margin-top: 32px; padding-top: 14px; font-size: .79rem; font-family: var(--ds-sans); color: var(--ds-accent-text); line-height: 1.65; }
 @media (max-width: 680px) {
   .cover { padding: 40px 22px 32px; }
-  .cover-title { font-size: 1.45rem; }
+  .cover-title { font-size: var(--ds-h2); }
   section { padding: 32px 20px 28px; }
   .sg { grid-template-columns: 1fr; }
   h2 { font-size: 1.08rem; }
   #main { max-width: 100%; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -467,7 +146,7 @@ strong { font-weight: 700; color: #2a1f0e; }
     <span class="heb-lg">וּתְפָשָׂהּ וְשָׁכַב עִמָּהּ וְנִמְצָאוּ</span>
     <em>"Si invenerit vir puellam virginem quae non habet sponsum,<br>
     et apprehendens concubuerit cum illa, et res ad iudicium venerit…"</em><br>
-    <span style="font-size:.78rem;color:var(--rule);">Vulgata de San Jerónimo · Dt 22:28</span>
+    <span style="font-size:.78rem;color:var(--ds-accent-text)">Vulgata de San Jerónimo · Dt 22:28</span>
   </div>
 </div>
 
@@ -477,11 +156,11 @@ strong { font-weight: 700; color: #2a1f0e; }
   <h2>El Texto Hebreo Original</h2>
   <div class="card">
     <div class="card-lbl">Texto Masorético — Deuteronomio 22:28–29</div>
-    <p style="direction:rtl;text-align:right;font-size:1.38rem;line-height:2.1;color:var(--crimson);">
-      כִּי יִמְצָא אִישׁ נַעֲרָ֤ בְתוּלָה֙ אֲשֶׁ֣ר לֹא־אֹרָ֔שָׂה <strong style="color:#7a1b1b;">וּתְפָשָׂ֖הּ</strong> וְשָׁכַ֣ב עִמָּ֑הּ וְנִמְצָֽאוּ׃
+    <p style="direction:rtl;text-align:right;font-size:1.38rem;line-height:2.1;color:var(--ds-accent-text)">
+      כִּי יִמְצָא אִישׁ נַעֲרָ֤ בְתוּלָה֙ אֲשֶׁ֣ר לֹא־אֹרָ֔שָׂה <strong style="color:var(--ds-red-text)">וּתְפָשָׂ֖הּ</strong> וְשָׁכַ֣ב עִמָּ֑הּ וְנִמְצָֽאוּ׃
     </p>
-    <p style="direction:rtl;text-align:right;font-size:1.15rem;line-height:2;color:#3a2808;margin-top:10px;">
-      וְנָתַן֩ הָאִ֨ישׁ הַשֹּׁכֵ֥ב עִמָּ֛הּ לַאֲבִ֥י הַנַּעֲרָ֖ חֲמִשִּׁ֣ים כָּ֑סֶף וְלֹו תִהְיֶ֤ה לְאִשָּׁה֙ תַּ֣חַת אֲשֶׁ֣ר <strong style="color:#7a1b1b;">עִנָּ֔הּ</strong> לֹא־יוּכַ֥ל שַׁלְּחָ֖הּ כָּל־יָמָֽיו׃
+    <p style="direction:rtl;text-align:right;font-size:1.15rem;line-height:2;color:var(--ds-text);margin-top:10px">
+      וְנָתַן֩ הָאִ֨ישׁ הַשֹּׁכֵ֥ב עִמָּ֛הּ לַאֲבִ֥י הַנַּעֲרָ֖ חֲמִשִּׁ֣ים כָּ֑סֶף וְלֹו תִהְיֶ֤ה לְאִשָּׁה֙ תַּ֣חַת אֲשֶׁ֣ר <strong style="color:var(--ds-red-text)">עִנָּ֔הּ</strong> לֹא־יוּכַ֥ל שַׁלְּחָ֖הּ כָּל־יָמָֽיו׃
     </p>
   </div>
   <p>Los dos verbos marcados en rojo son las palabras técnicamente decisivas: <strong><span class="he">וּתְפָשָׂהּ</span></strong> (<em>wetafasah</em>, «y la asió») en v. 28 y <strong><span class="he">עִנָּהּ</span></strong> (<em>innah</em>, «la humilló») en v. 29. El análisis de estos dos términos en su contexto literario y jurídico constituye el núcleo de toda la defensa.</p>
@@ -552,12 +231,12 @@ strong { font-weight: 700; color: #2a1f0e; }
   <p>Este punto es fundamental para comprender por qué algunas traducciones y autores antiguos hablan de «fuerza» en Dt 22:28. La Septuaginta (LXX), traducción griega realizada entre los siglos III–II a.C., traduce el versículo así:</p>
   <div class="card">
     <div class="card-lbl">LXX — Deuteronomio 22:28 (Codex Vaticanus / Rahlfs)</div>
-    <p style="font-size:1.2rem;color:#2a3a1a;line-height:1.9;">
+    <p style="font-size:1.2rem;color:var(--ds-green-text);line-height:1.9">
       ἐὰν δέ τις εὕρῃ τὴν παῖδα τὴν παρθένον ἥτις οὐ μεμνήστευται καὶ
-      <strong style="color:var(--crimson);">βιασάμενος</strong>
+      <strong style="color:var(--ds-red-text)">βιασάμενος</strong>
       κοιμηθῇ μετ᾽ αὐτῆς καὶ εὑρεθῇ…
     </p>
-    <p style="margin-top:10px;font-size:.88rem;font-style:italic;color:var(--margin);">
+    <p style="margin-top:10px;font-size:.88rem;font-style:italic;color:var(--ds-accent-text)">
       «Y si alguien encontrare a la joven virgen que no está desposada, y <strong>forzando</strong> se acostare con ella y fuere hallado…» — Brenton: «should <em>force</em> and lie with her, and be found»
     </p>
   </div>
@@ -613,7 +292,7 @@ strong { font-weight: 700; color: #2a1f0e; }
     <div class="card-lbl">Vulgata — Deuteronomio 22:25 y 22:28 comparados</div>
     <p><strong>Dt 22:25 (violación, pena de muerte):</strong><br>
     <span class="la">«Sin autem in agro reppererit vir puellam, quae desponsata est, et <strong>apprehendens</strong> concubuerit cum illa, <strong>ipse morietur solus</strong>»</span></p>
-    <p style="margin-top:12px;"><strong>Dt 22:28 (el caso en cuestión, multa y matrimonio):</strong><br>
+    <p style="margin-top:12px"><strong>Dt 22:28 (el caso en cuestión, multa y matrimonio):</strong><br>
     <span class="la">«Si invenerit vir puellam virginem, quae non habet sponsum, et <strong>apprehendens</strong> concubuerit cum ea… <strong>dabit quinquaginta siclos argenti</strong>»</span></p>
   </div>
 
@@ -670,8 +349,8 @@ strong { font-weight: 700; color: #2a1f0e; }
   <div class="card">
     <div class="card-lbl">MAL §55–56 (Martha Roth, <em>Law Collections from Mesopotamia</em>, SBL, 1997)</div>
     <p><strong>§55:</strong> «Si un hombre toma por la fuerza a una doncella virgen que reside en la casa de su padre, que no está desposada… el padre de la doncella tomará a la esposa del violador y la entregará para ser ultrajada.» — Pena severa.</p>
-    <p style="margin-top:10px;"><strong>§56:</strong> «Si una doncella se da de buen grado a un hombre — el hombre jurará; el fornicador pagará el triple de la plata según el valor de la doncella; el padre tratará a su hija como quiera.»</p>
-    <p style="margin-top:10px;font-style:italic;color:var(--margin);">Paralelo estructural más cercano a Dt 22:28–29 y Éx 22:16–17. Dt 22:28–29 corresponde al caso §56 (consentida).</p>
+    <p style="margin-top:10px"><strong>§56:</strong> «Si una doncella se da de buen grado a un hombre — el hombre jurará; el fornicador pagará el triple de la plata según el valor de la doncella; el padre tratará a su hija como quiera.»</p>
+    <p style="margin-top:10px;font-style:italic;color:var(--ds-accent-text)">Paralelo estructural más cercano a Dt 22:28–29 y Éx 22:16–17. Dt 22:28–29 corresponde al caso §56 (consentida).</p>
   </div>
 
   <h3>Código de Hammurabi §130 y §156</h3>

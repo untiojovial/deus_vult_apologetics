@@ -5,538 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Concilio de Nicea II (787 d.C.) — Historia Completa</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;400;600&display=swap');
-
-  :root {
-    --negro: #0a0a0a;
-    --negro-medio: #111111;
-    --negro-panel: #1a1a1a;
-    --negro-card: #222222;
-    --amarillo-oro: #F5C518;
-    --amarillo-claro: #FFD700;
-    --amarillo-tenue: #c9a227;
-    --amarillo-brillante: #ffe566;
-    --blanco: #ffffff;
-    --blanco-hueso: #f5f5f0;
-    --blanco-gris: #e0e0d8;
-    --gris-texto: #b0b0a0;
-    --borde: #2a2a2a;
-    --borde-oro: rgba(245,197,24,0.3);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--negro);
-    color: var(--blanco-hueso);
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 17px;
-    line-height: 1.8;
-  }
-
-  /* ── NAVEGACIÓN ── */
-  #nav-toggle {
-    position: fixed;
-    top: 18px; left: 18px;
-    z-index: 999;
-    background: var(--amarillo-oro);
-    color: var(--negro);
-    border: none;
-    padding: 10px 16px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border-radius: 3px;
-    letter-spacing: 1px;
-    transition: background 0.2s;
-    box-shadow: 0 2px 12px rgba(245,197,24,0.4);
-  }
-  #nav-toggle:hover { background: var(--amarillo-brillante); }
-
-  #sidebar {
-    position: fixed;
-    top: 0; left: -340px;
-    width: 340px; height: 100vh;
-    background: var(--negro-panel);
-    border-right: 2px solid var(--amarillo-oro);
-    z-index: 998;
-    overflow-y: auto;
-    transition: left 0.35s cubic-bezier(.4,0,.2,1);
-    padding: 70px 0 30px;
-  }
-  #sidebar.open { left: 0; }
-
-  #sidebar h3 {
-    font-family: 'Cinzel', serif;
-    color: var(--amarillo-oro);
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    padding: 0 24px 12px;
-    border-bottom: 1px solid var(--borde-oro);
-    margin-bottom: 10px;
-  }
-
-  #sidebar ul { list-style: none; }
-  #sidebar ul li a {
-    display: block;
-    padding: 9px 24px;
-    color: var(--blanco-gris);
-    text-decoration: none;
-    font-family: 'Oswald', sans-serif;
-    font-size: 13px;
-    font-weight: 300;
-    letter-spacing: 0.5px;
-    border-left: 3px solid transparent;
-    transition: all 0.2s;
-  }
-  #sidebar ul li a:hover {
-    color: var(--amarillo-oro);
-    background: rgba(245,197,24,0.07);
-    border-left-color: var(--amarillo-oro);
-  }
-  #sidebar ul li.sub a { padding-left: 40px; font-size: 12px; }
-  #sidebar ul li.subsub a { padding-left: 56px; font-size: 11px; color: var(--gris-texto); }
-
-  #overlay {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 997;
-  }
-  #overlay.active { display: block; }
-
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 80px 40px;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(245,197,24,0.12) 0%, transparent 60%),
-      var(--negro);
-    position: relative;
-    overflow: hidden;
-  }
-  #hero::before {
-    content: '✦';
-    position: absolute;
-    font-size: 600px;
-    color: rgba(245,197,24,0.03);
-    top: -100px; left: 50%;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-
-  .hero-eyebrow {
-    font-family: 'Oswald', sans-serif;
-    font-size: 13px;
-    letter-spacing: 5px;
-    color: var(--amarillo-oro);
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-
-  #hero h1 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(36px, 6vw, 80px);
-    font-weight: 900;
-    color: var(--blanco);
-    line-height: 1.1;
-    max-width: 900px;
-    margin-bottom: 12px;
-  }
-  #hero h1 span { color: var(--amarillo-oro); }
-
-  .hero-sub {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(16px, 2.5vw, 26px);
-    color: var(--amarillo-tenue);
-    margin-bottom: 32px;
-    font-weight: 400;
-  }
-
-  .hero-desc {
-    max-width: 700px;
-    color: var(--blanco-gris);
-    font-size: 18px;
-    line-height: 1.9;
-    font-style: italic;
-    margin-bottom: 48px;
-  }
-
-  .hero-stats {
-    display: flex;
-    gap: 50px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 20px;
-  }
-  .hero-stat {
-    text-align: center;
-    padding: 18px 30px;
-    border: 1px solid var(--borde-oro);
-    background: rgba(245,197,24,0.05);
-  }
-  .hero-stat .num {
-    font-family: 'Cinzel', serif;
-    font-size: 36px;
-    font-weight: 900;
-    color: var(--amarillo-oro);
-    display: block;
-  }
-  .hero-stat .lbl {
-    font-family: 'Oswald', sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: var(--gris-texto);
-    text-transform: uppercase;
-  }
-
-  /* ── SECCIONES ── */
-  section {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 80px 40px;
-  }
-
-  .section-divider {
-    border: none;
-    border-top: 1px solid var(--borde-oro);
-    margin: 0 auto;
-    max-width: 980px;
-  }
-
-  h2 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(24px, 3.5vw, 42px);
-    font-weight: 700;
-    color: var(--blanco);
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-  h2 .h2-num {
-    color: var(--amarillo-oro);
-    font-size: 0.5em;
-    letter-spacing: 3px;
-    display: block;
-    font-family: 'Oswald', sans-serif;
-    font-weight: 300;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-  }
-
-  h3 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(17px, 2vw, 24px);
-    color: var(--amarillo-oro);
-    margin: 36px 0 14px;
-    font-weight: 700;
-    border-left: 3px solid var(--amarillo-oro);
-    padding-left: 16px;
-  }
-
-  h4 {
-    font-family: 'Oswald', sans-serif;
-    font-size: 16px;
-    color: var(--amarillo-tenue);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin: 24px 0 10px;
-  }
-
-  p { margin-bottom: 18px; color: var(--blanco-gris); }
-
-  /* ── CITA ── */
-  .quote {
-    background: var(--negro-card);
-    border-left: 4px solid var(--amarillo-oro);
-    padding: 24px 30px;
-    margin: 28px 0;
-    border-radius: 0 4px 4px 0;
-    position: relative;
-  }
-  .quote::before {
-    content: '"';
-    font-family: 'Cinzel', serif;
-    font-size: 80px;
-    color: rgba(245,197,24,0.15);
-    position: absolute;
-    top: -10px; left: 10px;
-    line-height: 1;
-  }
-  .quote-text {
-    font-style: italic;
-    color: var(--blanco-hueso);
-    font-size: 16.5px;
-    line-height: 1.85;
-    margin-bottom: 12px;
-  }
-  .quote-source {
-    font-family: 'Oswald', sans-serif;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    color: var(--amarillo-tenue);
-    text-transform: uppercase;
-  }
-
-  /* ── CARDS ── */
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    margin: 28px 0;
-  }
-  .card {
-    background: var(--negro-card);
-    border: 1px solid var(--borde);
-    padding: 24px;
-    border-top: 3px solid var(--amarillo-oro);
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .card:hover { border-color: var(--amarillo-brillante); transform: translateY(-2px); }
-  .card-name {
-    font-family: 'Cinzel', serif;
-    font-size: 15px;
-    color: var(--blanco);
-    margin-bottom: 6px;
-    font-weight: 700;
-  }
-  .card-role {
-    font-family: 'Oswald', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--amarillo-tenue);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .card-desc { font-size: 14.5px; color: var(--gris-texto); line-height: 1.7; }
-
-  /* ── TIMELINE ── */
-  .timeline { position: relative; padding: 10px 0; margin: 28px 0; }
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 28px; top: 0; bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--amarillo-oro), transparent);
-  }
-  .tl-item {
-    display: flex;
-    gap: 30px;
-    margin-bottom: 34px;
-    padding-left: 70px;
-    position: relative;
-  }
-  .tl-dot {
-    position: absolute;
-    left: 18px; top: 4px;
-    width: 22px; height: 22px;
-    background: var(--amarillo-oro);
-    border-radius: 50%;
-    border: 3px solid var(--negro);
-    flex-shrink: 0;
-    box-shadow: 0 0 0 2px var(--amarillo-oro);
-  }
-  .tl-content { flex: 1; }
-  .tl-year {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    color: var(--amarillo-oro);
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 4px;
-  }
-  .tl-title {
-    font-family: 'Oswald', sans-serif;
-    font-size: 16px;
-    color: var(--blanco);
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .tl-body { font-size: 14.5px; color: var(--gris-texto); }
-
-  /* ── TABLA ── */
-  .table-wrap { overflow-x: auto; margin: 24px 0; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14.5px;
-  }
-  thead th {
-    background: var(--amarillo-oro);
-    color: var(--negro);
-    font-family: 'Oswald', sans-serif;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 14px 16px;
-    text-align: left;
-    font-size: 12px;
-  }
-  tbody tr { border-bottom: 1px solid var(--borde); }
-  tbody tr:hover { background: rgba(245,197,24,0.05); }
-  tbody td { padding: 12px 16px; color: var(--blanco-gris); vertical-align: top; }
-  tbody td:first-child { color: var(--amarillo-tenue); font-family: 'Oswald', sans-serif; font-size: 13px; }
-
-  /* ── HIGHLIGHT BOX ── */
-  .highlight {
-    background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(245,197,24,0.03));
-    border: 1px solid var(--borde-oro);
-    padding: 28px 32px;
-    margin: 28px 0;
-    border-radius: 4px;
-  }
-  .highlight-title {
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-    color: var(--amarillo-oro);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    font-weight: 700;
-  }
-
-  /* ── PADRE CARD ── */
-  .padre-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 18px;
-    margin: 24px 0;
-  }
-  .padre-card {
-    background: var(--negro-panel);
-    border: 1px solid var(--borde);
-    border-left: 4px solid var(--amarillo-oro);
-    padding: 20px 22px;
-  }
-  .padre-name {
-    font-family: 'Cinzel', serif;
-    color: var(--blanco);
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 3px;
-  }
-  .padre-dates {
-    font-family: 'Oswald', sans-serif;
-    font-size: 11px;
-    color: var(--amarillo-tenue);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .padre-quote {
-    font-style: italic;
-    font-size: 14px;
-    color: var(--blanco-gris);
-    line-height: 1.7;
-    margin-bottom: 8px;
-    border-left: 2px solid rgba(245,197,24,0.3);
-    padding-left: 12px;
-  }
-  .padre-ref {
-    font-family: 'Oswald', sans-serif;
-    font-size: 11px;
-    color: var(--gris-texto);
-    letter-spacing: 1px;
-  }
-
-  /* ── SESIÓN TABS ── */
-  .sesion-tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 0;
-    border-bottom: 2px solid var(--borde-oro);
-    padding-bottom: 0;
-  }
-  .sesion-tab {
-    background: var(--negro-card);
-    color: var(--gris-texto);
-    border: 1px solid var(--borde);
-    border-bottom: none;
-    padding: 10px 18px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s;
-    letter-spacing: 0.5px;
-  }
-  .sesion-tab:hover, .sesion-tab.active {
-    background: var(--amarillo-oro);
-    color: var(--negro);
-    border-color: var(--amarillo-oro);
-    font-weight: 600;
-  }
-  .sesion-content {
-    display: none;
-    background: var(--negro-card);
-    border: 1px solid var(--borde-oro);
-    border-top: none;
-    padding: 28px;
-  }
-  .sesion-content.active { display: block; }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--negro-panel);
-    border-top: 2px solid var(--amarillo-oro);
-    text-align: center;
-    padding: 50px 40px;
-  }
-  footer p {
-    font-family: 'Oswald', sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: var(--gris-texto);
-    text-transform: uppercase;
-  }
-
-  /* ── UTILIDADES ── */
-  .gold { color: var(--amarillo-oro); }
-  .white { color: var(--blanco); }
-  .italic { font-style: italic; }
-  .oswald { font-family: 'Oswald', sans-serif; }
-  .mt { margin-top: 32px; }
-  .badge {
-    display: inline-block;
-    background: var(--amarillo-oro);
-    color: var(--negro);
-    font-family: 'Oswald', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 2px;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
-  .lead {
-    font-size: 19px;
-    color: var(--blanco-gris);
-    line-height: 1.9;
-    font-style: italic;
-    margin-bottom: 30px;
-    border-left: 3px solid var(--amarillo-oro);
-    padding-left: 20px;
-  }
-
-  @media (max-width: 600px) {
-    section { padding: 50px 20px; }
-    .hero-stats { gap: 20px; }
-    .hero-stat { padding: 14px 20px; }
-    #sidebar { width: 85vw; }
-    .sesion-tabs { gap: 4px; }
-    .sesion-tab { padding: 8px 12px; font-size: 12px; }
-  }
+:root { --negro: var(--ds-text); --negro-medio: var(--ds-text); --negro-panel: var(--ds-text); --negro-card: var(--ds-text); --amarillo-oro: var(--ds-accent-text); --amarillo-claro: var(--ds-accent-text); --amarillo-tenue: var(--ds-accent-text); --amarillo-brillante: var(--ds-accent-text); --blanco: var(--ds-text); --blanco-hueso: var(--ds-text); --blanco-gris: var(--ds-text); --gris-texto: var(--ds-text-2); --borde: var(--ds-text); --borde-oro: var(--ds-accent-text); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-sans); font-size: 17px; line-height: 1.8; }
+#nav-toggle { position: fixed; top: 18px; left: 18px; z-index: 999; background: var(--ds-accent-tint); color: var(--ds-text); border: none; padding: 10px 16px; font-family: var(--ds-sans); font-size: 14px; font-weight: 600; cursor: pointer; border-radius: var(--ds-r-s); letter-spacing: .04em; transition: background 0.2s; box-shadow: var(--ds-shadow); }
+#nav-toggle:hover { background: var(--ds-accent-tint); }
+#sidebar { position: fixed; top: 0; left: -340px; width: 340px; height: 100vh; background: var(--ds-surface); border-right: 2px solid var(--ds-accent-solid); z-index: 998; overflow-y: auto; transition: left 0.35s cubic-bezier(.4,0,.2,1); padding: 70px 0 30px; }
+#sidebar.open { left: 0; }
+#sidebar h3 { font-family: var(--ds-sans); color: var(--ds-text-2); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 0 24px 12px; border-bottom: 1px solid var(--ds-accent-line); margin-bottom: 10px; }
+#sidebar ul { list-style: none; }
+#sidebar ul li a { display: block; padding: 9px 24px; color: var(--ds-text-2); text-decoration: none; font-family: var(--ds-sans); font-size: 13px; font-weight: 400; letter-spacing: 0.5px; border-left: 2px solid transparent; transition: all 0.2s; }
+#sidebar ul li a:hover { color: var(--ds-accent-text); background: var(--ds-accent-tint); border-left-color: var(--ds-accent-solid); }
+#sidebar ul li.sub a { padding-left: 40px; font-size: 12px; }
+#sidebar ul li.subsub a { padding-left: 56px; font-size: 12px; color: var(--ds-text-2); }
+#overlay { display: none; position: fixed; inset: 0; background: var(--ds-scrim); z-index: 997; }
+#overlay.active { display: block; }
+#hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 40px; background: var(--ds-surface); position: relative; overflow: hidden; }
+#hero::before { content: '✦'; position: absolute; font-size: 600px; color: var(--ds-ghost); top: -100px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+.hero-eyebrow { font-family: var(--ds-sans); font-size: 13px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 24px; }
+#hero h1 { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; color: var(--ds-text); line-height: 1.1; max-width: 900px; margin-bottom: 12px; }
+#hero h1 span { color: var(--ds-accent-text); }
+.hero-sub { font-family: var(--ds-sans); font-size: clamp(16px, 2.5vw, 26px); color: var(--ds-text-2); margin-bottom: 32px; font-weight: 400; }
+.hero-desc { max-width: 700px; color: var(--ds-text); font-size: 18px; line-height: 1.9; font-style: italic; margin-bottom: 48px; }
+.hero-stats { display: flex; gap: 50px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.hero-stat { text-align: center; padding: 18px 30px; border: 1px solid var(--ds-accent-line); background: var(--ds-surface); }
+.hero-stat .num { font-family: var(--ds-sans); font-size: 36px; font-weight: 600; color: var(--ds-accent-text); display: block; }
+.hero-stat .lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; }
+section { max-width: 980px; margin: 0 auto; padding: 80px 40px; }
+.section-divider { border: none; border-top: 1px solid var(--ds-accent-line); margin: 0 auto; max-width: 980px; }
+h2 { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 650; color: var(--ds-text); margin-bottom: 10px; line-height: 1.2; }
+h2 .h2-num { color: var(--ds-accent-text); font-size: 0.5em; letter-spacing: .04em; display: block; font-family: var(--ds-sans); font-weight: 400; margin-bottom: 4px; text-transform: uppercase; }
+h3 { font-family: var(--ds-sans); font-size: var(--ds-h3); color: var(--ds-text); margin: 36px 0 14px; font-weight: 650; border-left: 2px solid var(--ds-accent-solid); padding-left: 16px; }
+h4 { font-family: var(--ds-sans); font-size: 16px; color: var(--ds-text); letter-spacing: -.018em; text-transform: none; margin: 24px 0 10px; }
+p { margin-bottom: 18px; color: var(--ds-text); }
+.quote { background: var(--ds-surface); padding: 24px 30px; margin: 28px 0; border-radius: var(--ds-r-m); position: relative; border: 1px solid var(--ds-accent-line); }
+.quote::before { content: '"'; font-family: var(--ds-serif); font-size: 80px; color: var(--ds-ghost); position: absolute; top: -10px; left: 10px; line-height: 1; }
+.quote-text { font-style: italic; color: var(--ds-text); font-size: 16.5px; line-height: 1.85; margin-bottom: 12px; }
+.quote-source { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin: 28px 0; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-border); padding: 24px; border-top: 1px solid var(--ds-accent-line); transition: border-color 0.2s, transform 0.2s; border-radius: var(--ds-r-m); }
+.card:hover { border-color: var(--ds-accent-line); transform: translateY(-2px); }
+.card-name { font-family: var(--ds-sans); font-size: 15px; color: var(--ds-text); margin-bottom: 6px; font-weight: 600; }
+.card-role { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); text-transform: uppercase; margin-bottom: 10px; }
+.card-desc { font-size: 14.5px; color: var(--ds-text-2); line-height: 1.7; }
+.timeline { position: relative; padding: 10px 0; margin: 28px 0; }
+.timeline::before { content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 2px; background: none; }
+.tl-item { display: flex; gap: 30px; margin-bottom: 34px; padding-left: 70px; position: relative; }
+.tl-dot { position: absolute; left: 18px; top: 4px; width: 22px; height: 22px; background: var(--ds-accent-solid); border-radius: 50%; border: 1px solid var(--ds-border); flex-shrink: 0; }
+.tl-content { flex: 1; }
+.tl-year { font-family: var(--ds-sans); font-size: 13px; color: var(--ds-accent-text); font-weight: 600; letter-spacing: .04em; margin-bottom: 4px; }
+.tl-title { font-family: var(--ds-sans); font-size: 16px; color: var(--ds-text); font-weight: 600; margin-bottom: 6px; }
+.tl-body { font-size: 14.5px; color: var(--ds-text-2); }
+.table-wrap { overflow-x: auto; margin: 24px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+thead th { background: var(--ds-surface-2); color: var(--ds-text); font-family: var(--ds-sans); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 14px 16px; text-align: left; font-size: 12px; }
+tbody tr { border-bottom: 1px solid var(--ds-border); }
+tbody tr:hover { background: var(--ds-accent-tint); }
+tbody td { padding: 12px 16px; color: var(--ds-text); vertical-align: top; }
+tbody td:first-child { color: var(--ds-accent-text); font-family: var(--ds-sans); font-size: 13px; }
+.highlight { background: var(--ds-accent-tint); border: 1px solid var(--ds-accent-line); padding: 28px 32px; margin: 28px 0; border-radius: var(--ds-r-s); }
+.highlight-title { font-family: var(--ds-sans); font-size: 14px; color: var(--ds-text); letter-spacing: -.018em; text-transform: none; margin-bottom: 14px; font-weight: 650; }
+.padre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 24px 0; }
+.padre-card { background: var(--ds-surface); padding: 20px 22px; border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-m); }
+.padre-name { font-family: var(--ds-sans); color: var(--ds-text); font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.padre-dates { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+.padre-quote { font-style: italic; font-size: 14px; color: var(--ds-text); line-height: 1.7; margin-bottom: 8px; border-left: 2px solid var(--ds-accent-line); padding-left: 12px; }
+.padre-ref { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-2); letter-spacing: .04em; }
+.sesion-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0; border-bottom: 2px solid var(--ds-accent-line); padding-bottom: 0; }
+.sesion-tab { background: var(--ds-surface); color: var(--ds-text-2); border: 1px solid var(--ds-border); border-bottom: none; padding: 10px 18px; font-family: var(--ds-sans); font-size: 13px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; border-radius: var(--ds-r-m); }
+.sesion-tab:hover, .sesion-tab.active { background: var(--ds-accent-tint); color: var(--ds-text); border-color: var(--ds-accent-line); font-weight: 600; }
+.sesion-content { display: none; background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-top: none; padding: 28px; }
+.sesion-content.active { display: block; }
+footer { background: var(--ds-surface); border-top: 1px solid var(--ds-accent-line); text-align: center; padding: 50px 40px; }
+footer p { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); text-transform: uppercase; }
+.gold { color: var(--ds-accent-text); }
+.white { color: var(--ds-text); }
+.italic { font-style: italic; }
+.oswald { font-family: var(--ds-sans); }
+.mt { margin-top: 32px; }
+.badge { display: inline-block; background: var(--ds-accent-tint); color: var(--ds-text); font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: var(--ds-r-s); margin-left: 8px; vertical-align: middle; }
+.lead { font-size: 19px; color: var(--ds-text); line-height: 1.9; font-style: italic; margin-bottom: 30px; border-left: 2px solid var(--ds-accent-solid); padding-left: 20px; }
+@media (max-width: 600px) {
+  section { padding: 50px 20px; }
+  .hero-stats { gap: 20px; }
+  .hero-stat { padding: 14px 20px; }
+  #sidebar { width: 85vw; }
+  .sesion-tabs { gap: 4px; }
+  .sesion-tab { padding: 8px 12px; font-size: 12px; }
+}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -588,11 +150,11 @@
 <!-- ══════════════════════════════════════════ -->
 <!--  HERO                                      -->
 <!-- ══════════════════════════════════════════ -->
-<section id="hero" style="max-width:100%;padding:0;">
-  <div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 40px;background:radial-gradient(ellipse at 50% 0%,rgba(245,197,24,0.12) 0%,transparent 60%),#0a0a0a;position:relative;overflow:hidden;">
+<section id="hero" style="max-width:100%;padding:0">
+  <div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 40px;background:var(--ds-surface);position:relative;overflow:hidden;border-radius:var(--ds-r-m)">
     <div class="hero-eyebrow">Séptimo Concilio Ecuménico · Nicea, Bitinia · 787 d.C.</div>
-    <h1 style="font-family:'Cinzel',serif;font-size:clamp(36px,6vw,80px);font-weight:900;color:#fff;line-height:1.1;max-width:900px;margin-bottom:12px;">
-      El <span style="color:#F5C518;">Concilio</span> de Nicea II
+    <h1 style="font-family:var(--ds-sans);font-size:clamp(36px,6vw,80px);font-weight:600;color:var(--ds-text);line-height:1.1;max-width:900px;margin-bottom:12px">
+      El <span style="color:var(--ds-accent-text)">Concilio</span> de Nicea II
     </h1>
     <div class="hero-sub">La Gran Controversia sobre las Imágenes Sagradas</div>
     <p class="hero-desc">
@@ -816,42 +378,42 @@
 
   <div class="sesion-content active">
     <h4>Primera Sesión — 24 de septiembre de 787</h4>
-    <p><strong style="color:#F5C518;">Tema central:</strong> Readmisión de los obispos ex iconoclastas.</p>
+    <p><strong style="color:var(--ds-accent-text)">Tema central:</strong> Readmisión de los obispos ex iconoclastas.</p>
     <p>El problema más delicado era qué hacer con los cientos de obispos que habían firmado los decretos del Concilio de Hieria (754) y que ahora querían ser readmitidos en la comunión. Los legados papales y algunos monjes más rigoristas querían deposición inmediata. Tarasio propuso una solución de economía pastoral: aquellos que se retractaran públicamente serían readmitidos en sus cargos.</p>
     <p>La sesión fue intensa. Los representantes del papa aceptaron finalmente la posición de Tarasio. Se leyó la carta de reconciliación de los obispos que habían abjurado y se procedió a su readmisión formal.</p>
   </div>
   <div class="sesion-content">
     <h4>Segunda Sesión — 26 de septiembre de 787</h4>
-    <p><strong style="color:#F5C518;">Tema central:</strong> Lectura de la carta dogmática del papa Adriano I.</p>
+    <p><strong style="color:var(--ds-accent-text)">Tema central:</strong> Lectura de la carta dogmática del papa Adriano I.</p>
     <p>Se leyó en voz alta la extensa carta del papa Adriano al concilio, en la que defendía teológicamente las imágenes con citas patrísticas. También se leyó la carta de Adriano a los emperadores (Irene y Constantino VI). Ambas cartas fueron aclamadas por los padres conciliares.</p>
     <p>La carta papal citaba a Gregorio Magno, Silvestre I, Basilio el Grande y otros Padres como testimonios de la práctica antigua de venerar imágenes, respondiendo así a la acusación iconoclasta de novedad.</p>
   </div>
   <div class="sesion-content">
     <h4>Tercera Sesión — 28 de septiembre de 787</h4>
-    <p><strong style="color:#F5C518;">Tema central:</strong> Lectura y análisis de los Padres de la Iglesia que testifican a favor de las imágenes.</p>
+    <p><strong style="color:var(--ds-accent-text)">Tema central:</strong> Lectura y análisis de los Padres de la Iglesia que testifican a favor de las imágenes.</p>
     <p>Esta sesión fue la más extensa en trabajo documental. Se reunió un florilegio patrístico —una antología de citas de los Padres— que demostraba que la veneración de imágenes era una práctica antiquísima y no una innovación. Se leyeron textos de Dionisio Areopagita, Gregorio de Nisa, Basilio de Cesarea, Juan Crisóstomo y otros.</p>
     <p>Los iconoclastas habían sostenido que ningún Padre anterior enseñaba la veneración de imágenes. Este florilegio fue la refutación directa de esa afirmación, constituyendo el corazón teológico del concilio.</p>
   </div>
   <div class="sesion-content">
     <h4>Cuarta Sesión — 1 de octubre de 787</h4>
-    <p><strong style="color:#F5C518;">Tema central:</strong> Lectura y condena de los textos iconoclastas.</p>
+    <p><strong style="color:var(--ds-accent-text)">Tema central:</strong> Lectura y condena de los textos iconoclastas.</p>
     <p>Se leyeron y refutaron sistemáticamente los textos del Concilio de Hieria (754) y los escritos de los principales teólogos iconoclastas. Se demostró que Hieria no había citado correctamente a los Padres de la Iglesia y que había falsificado o mutilado citas patrísticas para hacerlas parecer favorables a su postura.</p>
     <p>Esta sesión fue crucial para establecer la ilegitimidad de Hieria como concilio ecuménico.</p>
   </div>
   <div class="sesion-content">
     <h4>Quinta Sesión — 4 de octubre de 787</h4>
-    <p><strong style="color:#F5C518;">Tema central:</strong> Continuación del debate doctrinal. Distinción entre latría y próskynesis.</p>
+    <p><strong style="color:var(--ds-accent-text)">Tema central:</strong> Continuación del debate doctrinal. Distinción entre latría y próskynesis.</p>
     <p>Se discutió la distinción teológica fundamental entre <em>latría</em> (adoración debida solo a Dios) y <em>timé</em>/<em>proskynesis</em> (veneración/reverencia debida a las imágenes y los santos). Esta distinción, ya elaborada por Juan Damasceno, se convirtió en el corazón del decreto final.</p>
     <p>Se leyeron más testimonios patrísticos y se discutieron casos de imágenes milagrosas conocidas en la tradición, así como textos litúrgicos que mencionaban imágenes.</p>
   </div>
   <div class="sesion-content">
     <h4>Sexta Sesión — 6 de octubre de 787</h4>
-    <p><strong style="color:#F5C518;">Tema central:</strong> Discusión de los canones disciplinares.</p>
+    <p><strong style="color:var(--ds-accent-text)">Tema central:</strong> Discusión de los canones disciplinares.</p>
     <p>Se elaboraron los 22 cánones disciplinares del concilio, que regulaban aspectos como: la obligación de los clérigos de conocer los salmos, el comportamiento de los monjes, la prohibición de vender oficios eclesiásticos (simonía), la regulación de la vida monástica femenina, etc. Estos cánones mostraban que el concilio tenía también una agenda de reforma interna de la Iglesia.</p>
   </div>
   <div class="sesion-content">
     <h4>Séptima Sesión — 13 de octubre de 787</h4>
-    <p><strong style="color:#F5C518;">Lugar:</strong> Palacio de Magnaura, Constantinopla.</p>
+    <p><strong style="color:var(--ds-accent-text)">Lugar:</strong> Palacio de Magnaura, Constantinopla.</p>
     <p>La sesión final se trasladó a la capital imperial para darle máximo rango y visibilidad. Los emperadores Irene y Constantino VI presidieron personalmente. Se leyó, debatió y aprobó el <em>Horos</em> (decreto dogmático final). Todos los padres conciliares lo suscribieron. La emperatriz Irene firmó en primer lugar, seguida de Constantino VI, luego los legados papales, el patriarca Tarasio, y el resto de obispos y abades.</p>
     <p>Se proclamó formalmente la condena de la iconoclastia, la restauración del culto de las imágenes, y la rehabilitación de todos los que habían sido perseguidos por defenderlas.</p>
   </div>
@@ -1524,9 +1086,9 @@
 </section>
 
 <footer>
-  <p style="font-family:'Cinzel',serif;font-size:18px;color:#F5C518;letter-spacing:3px;margin-bottom:12px;">✦ CONCILIO DE NICEA II · 787 D.C. ✦</p>
+  <p style="font-family:var(--ds-sans);font-size:18px;color:var(--ds-accent-text);letter-spacing:.04em;margin-bottom:12px">✦ CONCILIO DE NICEA II · 787 D.C. ✦</p>
   <p>Documento histórico de referencia · Séptimo Concilio Ecuménico</p>
-  <p style="margin-top:8px;">Fuentes primarias: Mansi XIII · PG 94 · Acta Conciliorum Oecumenicorum II/3</p>
+  <p style="margin-top:8px">Fuentes primarias: Mansi XIII · PG 94 · Acta Conciliorum Oecumenicorum II/3</p>
 </footer>
 
 <script>

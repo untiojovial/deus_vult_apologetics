@@ -2,28 +2,32 @@
 
 > Actualizado: 2026-11-14 (sesión 1). Leer después: `PROJECT_PROGRESS.md`, `BLOCKERS.md`, `PROJECT_MASTER_PLAN.md`.
 
-## Dónde estamos
-- Fases 0, 1, 2 y 4 **terminadas**. Fase 3 (pilotos): **seis borradores entregados**, estado BORRADOR; revisiones pendientes/en curso.
-- Rediseño «Scriptorium» implementado en plantillas Hugo y probado en local (ver `PROJECT_PROGRESS.md`, Fase 4). **Sin desplegar**:
-  está en el árbol de trabajo de la rama `proyecto/biblioteca-apologetica`, sin commit.
-- Pilotos: D01, D17, D26, D31, D35, D41 en `dossieres/Dxx-slug/` (`partes/`, `borrador.md`, `build/<slug>.html`, `fuentes.json`, `notas.md`).
-  Todos compilan. Problema común: pocas fuentes verificadas literalmente (BLOCKERS B8).
-- Nada nuevo integrado todavía en `static/` ni `content/` (salvo `content/indice.md`, página del índice general).
-- `python _proyecto/scripts/manifest.py verify` → OK (241 archivos protegidos intactos).
+## Dónde estamos (2026-11-15)
+- **Versión estable confirmada**: commit `54b7996` en la rama `proyecto/biblioteca-apologetica`, etiqueta
+  `estable-rediseno-2026-11-15` (rediseño + todo `_proyecto/`). Sin push. `main` no se toca.
+- Fases 0, 1, 2 y 4 terminadas. Fase 3 (pilotos) en revisión.
+- El propietario autorizó: instalar Hugo (hecho), leer fuentes públicas con curl (`scripts/leer_fuente.py`), y este commit.
+- Pilotos (todos en estado BORRADOR):
+
+| Dossier | Revisión adversarial | Refuerzo documental + correcciones | Revisión documental |
+|---|---|---|---|
+| D01 Saná | hecha: NO RESISTE | lanzado (autor R03) | pendiente |
+| D17 Mateo 16:18 | hecha: RESISTE CON CORRECCIONES | lanzado (autor R04) | pendiente |
+| D26 Honorio | hecha: RESISTE CON CORRECCIONES | lanzado (autor R05) | pendiente |
+| D31 607 a.C. | reanudada (R01) | pendiente | pendiente |
+| D35 Ocultamiento | reanudada (R09) | pendiente | pendiente |
+| D41 Resurrección | reanudada (R07) | pendiente | pendiente |
 
 ## Siguiente acción (en orden)
-1. Mirar si existen `revision_adversarial.md` / `revision_documental.md` en las carpetas de los pilotos (se lanzaron revisiones
-   adversariales al final de la sesión 1; pueden haberse cortado). Relanzar las que falten con `investigadores/PROMPT_REVISION.md`
-   y los revisores de `DOSSIER_REGISTRY.json`.
-2. Resolver B8 con el propietario (cómo verificar citas literalmente). Según su respuesta, lanzar la **fase de refuerzo documental**
-   de cada piloto (el autor reabre las fuentes primarias y sustituye lo PARCIAL / NO_VERIFICADA por texto verificado o lo retira).
-3. Correcciones del autor (`correcciones.md`) respondiendo a las dos revisiones; el director lee el borrador entero, recorta a la
-   extensión prevista y decide APROBACION_EDITORIAL (`scripts/estado.py`).
-4. `python _proyecto/scripts/integrar.py Dxx …` → `python _proyecto/scripts/datos_sitio.py` no hace falta para los nuevos (llevan
-   metadatos propios) → compilar con Hugo → `manifest.py verify`.
-5. Ajustar `PROMPT_DOSSIER.md` con las lecciones de los pilotos (límite de extensión, depurar rivales, mínimo de verificadas) y
-   lanzar los 44 restantes en tandas de ≤ 6 (ver `DOSSIER_REGISTRY.json`, estado APROBADO).
-6. Fases 8-9: auditoría global y entrega.
+1. Comprobar en cada carpeta de piloto qué existe: `revision_adversarial.md`, `correcciones.md`, `fuentes_raw/`. Lo que falte se
+   relanza: revisión con `investigadores/PROMPT_REVISION.md`; refuerzo con `investigadores/PROMPT_REFUERZO.md` (lo hace el autor).
+2. Tras el refuerzo: `build_dossier.py <carpeta> --check`, contar fuentes verificadas en `fuentes.json` (mínimo 8 primarias) y
+   lanzar la **revisión documental** (revisor de `DOSSIER_REGISTRY.json`, distinto del autor) sobre el texto corregido.
+3. Lectura completa del director; si cumple `QUALITY_CONTROL.md` §5 → `scripts/estado.py APROBACION_EDITORIAL Dxx` →
+   `scripts/integrar.py Dxx` → compilar con Hugo → `manifest.py verify`. Si no, vuelve al autor.
+4. Lanzar los 44 restantes en tandas de ≤ 3 dossieres (el límite de uso se agota con unas 9-10 ejecuciones pesadas por ventana
+   de 5 h): redacción → adversarial → refuerzo y correcciones → documental.
+5. Fases 8-9: auditoría global y entrega. Commits solo cuando el propietario lo pida.
 
 ## Comandos útiles
 - Hugo: `"%LOCALAPPDATA%/Microsoft/WinGet/Packages/Hugo.Hugo.Extended_Microsoft.Winget.Source_8wekyb3d8bbwe/hugo.exe" server --buildFuture`
@@ -36,7 +40,8 @@ El propietario escribe «continúa el proyecto». La sesión nueva lee este arch
 
 ## Decisiones ya tomadas (no reabrir)
 - Los dossieres nuevos usan la familia visual «Índice lateral + portada» (CSS literal de `paracleto-dossier.html`), con paletas
-  esmeralda (islam), pergamino (historia/Biblia/patrística) y marino (doctrina/filosofía/exégesis).
+  esmeralda (islam), pergamino (historia/Biblia/patrística) y marino (doctrina/filosofía/exégesis). Desde el 2026-12-30
+  `integrar.py` les aplica después el sistema visual «Ultramar», común a todo el sitio (ver `DESIGN_AUDIT.md` §7).
 - Los investigadores escriben Markdown estructurado; solo el director genera HTML e integra.
 - No se corrige contenido antiguo: solo `RECOMENDACIONES_DOSSIERES_ANTIGUOS.md`.
 - No se hace push a `main`.

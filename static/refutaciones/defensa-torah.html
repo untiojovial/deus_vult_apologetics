@@ -4,207 +4,165 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Defensa de la Torah — Apologética Académica</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --negro:#0A0906; --negro-m:#12100D; --negro-s:#1C1914;
-  --pergamino:#F0E6CC; --pergamino2:#E8D9B8; --pergamino3:#D4C49A;
-  --azul:#1A3A5C; --azul-m:#2356864; --azul-v:#2E6DA4;
-  --oro:#C8971E; --oro-c:#E0B84A; --oro-p:#F5E0A0;
-  --rojo:#8B1A1A; --rojo-v:#B02020; --rojo-s:#D44040;
-  --verde:#1A4A2E; --verde-v:#2A7A46;
-  --blanco:#FAF7F0;
-  --borde:rgba(200,151,30,0.2); --borde-f:rgba(200,151,30,0.5);
-  --sombra-texto:rgba(10,9,6,0.8);
+:root { --negro: var(--ds-text); --negro-m: var(--ds-text); --negro-s: var(--ds-text); --pergamino: var(--ds-text); --pergamino2: var(--ds-text); --pergamino3: var(--ds-text-2); --azul: var(--ds-sky-text); --azul-m: #2356864; --azul-v: var(--ds-sky-text); --oro: var(--ds-accent-text); --oro-c: var(--ds-accent-text); --oro-p: var(--ds-accent-text); --rojo: var(--ds-red-text); --rojo-v: var(--ds-red-text); --rojo-s: var(--ds-red-text); --verde: var(--ds-green-text); --verde-v: var(--ds-green-text); --blanco: var(--ds-text); --borde: var(--ds-ghost); --borde-f: var(--ds-accent-text); --sombra-texto: var(--ds-text); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-sans); font-size: 18px; line-height: 1.85; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--ds-border-strong); }
+::-webkit-scrollbar-thumb { background: var(--ds-accent-solid); border-radius: var(--ds-r-s); }
+#progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--ds-accent-solid); z-index: 2000; width: 0%; transition: width 0.1s; }
+#nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 56px; background: var(--ds-surface); border-bottom: 1px solid var(--ds-accent-line); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; backdrop-filter: blur(16px); }
+.nav-b { font-family: var(--ds-sans); font-size: 0.9rem; font-weight: 600; color: var(--ds-accent-text); letter-spacing: .04em; }
+.nav-b em { color: var(--ds-text); font-style: normal; font-weight: 400; font-size: 0.8rem; }
+#hbg { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+#hbg span { display: block; width: 24px; height: 2px; background: var(--ds-accent-solid); }
+#sb { position: fixed; top: 56px; left: 0; width: 272px; height: calc(100vh - 56px); background: var(--ds-surface); border-right: 1px solid var(--ds-accent-line); overflow-y: auto; z-index: 900; padding: 1rem 0; transition: transform 0.35s cubic-bezier(.4,0,.2,1); border-radius: var(--ds-r-m); }
+#sb::-webkit-scrollbar { width: 3px; }
+#sb::-webkit-scrollbar-thumb { background: var(--ds-accent-solid); }
+.sc { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); padding: 0.8rem 1.3rem 0.3rem; border-top: 1px solid var(--ds-accent-line); margin-top: 0.3rem; }
+.sc:first-child { border-top: none; margin-top: 0; }
+.sl { display: block; padding: 0.38rem 1.3rem; color: var(--ds-text-3); font-family: var(--ds-sans); font-size: 0.77rem; border-left: 2px solid transparent; transition: all 0.2s; cursor: pointer; }
+.sl:hover, .sl.on { color: var(--ds-text); border-left-color: var(--ds-accent-solid); background: var(--ds-accent-tint); padding-left: 1.55rem; }
+.sl.on { color: var(--ds-accent-text); font-weight: 600; }
+#main { margin-left: 272px; padding-top: 56px; }
+#hero { min-height: 100vh; background: var(--ds-surface); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.h-bg { position: absolute; inset: 0; background: none; pointer-events: none; }
+.h-grid { position: absolute; inset: 0; background-image: none; pointer-events: none; }
+.h-text-bg { position: absolute; font-family: var(--ds-sans); font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 600; color: var(--ds-ghost); line-height: 1; top: 50%; left: 50%; transform: translate(-50%,-52%); pointer-events: none; user-select: none; white-space: nowrap; }
+.hc { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 2rem; animation: su 1.2s ease both; }
+@keyframes su {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--negro);color:var(--pergamino);font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.85;overflow-x:hidden;}
-::-webkit-scrollbar{width:5px;}
-::-webkit-scrollbar-track{background:var(--negro);}
-::-webkit-scrollbar-thumb{background:var(--oro);border-radius:3px;}
-
-#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--rojo),var(--oro));z-index:2000;width:0%;transition:width 0.1s;}
-
-/* NAV */
-#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:56px;background:rgba(10,9,6,0.97);border-bottom:1px solid var(--borde);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;backdrop-filter:blur(16px);}
-.nav-b{font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;color:var(--oro);letter-spacing:0.06em;}
-.nav-b em{color:var(--pergamino);font-style:normal;font-weight:400;font-size:0.8rem;}
-#hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
-#hbg span{display:block;width:24px;height:2px;background:var(--oro);}
-
-/* SIDEBAR */
-#sb{position:fixed;top:56px;left:0;width:272px;height:calc(100vh - 56px);background:var(--negro-m);border-right:1px solid var(--borde);overflow-y:auto;z-index:900;padding:1rem 0;transition:transform 0.35s cubic-bezier(.4,0,.2,1);}
-#sb::-webkit-scrollbar{width:3px;}
-#sb::-webkit-scrollbar-thumb{background:var(--oro);}
-.sc{font-family:'Inter',sans-serif;font-size:0.56rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--oro);padding:0.8rem 1.3rem 0.3rem;border-top:1px solid var(--borde);margin-top:0.3rem;}
-.sc:first-child{border-top:none;margin-top:0;}
-.sl{display:block;padding:0.38rem 1.3rem;color:#8A7A68;font-family:'Inter',sans-serif;font-size:0.77rem;border-left:3px solid transparent;transition:all 0.2s;cursor:pointer;}
-.sl:hover,.sl.on{color:var(--pergamino);border-left-color:var(--oro);background:rgba(200,151,30,0.07);padding-left:1.55rem;}
-.sl.on{color:var(--oro-c);font-weight:600;}
-
-#main{margin-left:272px;padding-top:56px;}
-
-/* HERO */
-#hero{min-height:100vh;background:var(--negro);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
-.h-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 55%,rgba(26,58,92,0.3) 0%,transparent 55%),radial-gradient(ellipse at 75% 30%,rgba(139,26,26,0.15) 0%,transparent 45%);pointer-events:none;}
-.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,151,30,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,151,30,0.03) 1px,transparent 1px);background-size:55px 55px;pointer-events:none;}
-.h-text-bg{position:absolute;font-family:'Playfair Display',serif;font-size:22rem;font-weight:900;color:rgba(200,151,30,0.03);line-height:1;top:50%;left:50%;transform:translate(-50%,-52%);pointer-events:none;user-select:none;white-space:nowrap;}
-.hc{position:relative;z-index:2;text-align:center;max-width:900px;padding:2rem;animation:su 1.2s ease both;}
-@keyframes su{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:translateY(0);}}
-.hej{font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--oro);margin-bottom:1.8rem;display:flex;align-items:center;justify-content:center;gap:1rem;}
-.hej::before,.hej::after{content:'';width:40px;height:1px;background:var(--oro);opacity:0.4;}
-.ht{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5.5rem);font-weight:900;line-height:1.02;color:var(--pergamino);margin-bottom:0.4rem;letter-spacing:-0.01em;}
-.ht .r{color:var(--rojo-s);}
-.ht .g{color:var(--oro-c);}
-.hsub{font-family:'Playfair Display',serif;font-size:clamp(0.95rem,2vw,1.25rem);font-style:italic;color:#8A7A68;margin-bottom:2rem;letter-spacing:0.04em;}
-.hmotto{font-size:1.05rem;font-style:italic;color:rgba(240,230,204,0.65);max-width:620px;margin:0 auto 2.5rem;border-left:3px solid var(--azul-v, #2E6DA4);padding-left:1.3rem;text-align:left;line-height:1.72;}
-.hsc{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Inter',sans-serif;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--oro);cursor:pointer;text-decoration:none;animation:bj 2.2s ease-in-out infinite;}
-@keyframes bj{0%,100%{transform:translateY(0);}50%{transform:translateY(7px);}}
-
-/* BANDA STAT */
-.sb2{display:grid;grid-template-columns:repeat(4,1fr);background:var(--azul);padding:2.2rem 3rem;}
-.si{text-align:center;}
-.sn{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:var(--pergamino);line-height:1;margin-bottom:0.2rem;}
-.sl2{font-family:'Inter',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(240,230,204,0.5);}
-
-/* SECCIONES */
-.S{padding:5rem 4.5rem;position:relative;}
-.S.alt{background:var(--negro-m);}
-.sey{font-family:'Inter',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:var(--oro);margin-bottom:0.65rem;}
-.st{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:700;color:var(--blanco);line-height:1.12;margin-bottom:0.8rem;}
-.st .r{color:var(--rojo-s);}
-.st .g{color:var(--oro-c);}
-.st .b{color:#6AADDF;}
-.sr{width:52px;height:2px;background:linear-gradient(90deg,var(--oro),var(--rojo));margin-bottom:0;}
-.Sh{margin-bottom:2.8rem;}
-
-/* PROSE */
-.pr{max-width:740px;font-size:1rem;color:rgba(240,230,204,0.82);line-height:1.92;}
-.pr p{margin-bottom:1.25rem;}
-.pr strong{color:var(--oro-c);font-weight:600;}
-.pr em{font-style:italic;}
-
-/* 2 COL */
-.dc{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-
-/* OBJECIÓN / RESPUESTA */
-.debate{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2.5rem 0;border:1px solid var(--borde-f);}
-.obj-col{background:rgba(139,26,26,0.12);border-right:1px solid rgba(139,26,26,0.3);padding:2rem 2rem 2rem 2rem;}
-.res-col{background:rgba(26,58,92,0.15);padding:2rem;}
-.col-head{font-family:'Inter',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:2px solid;}
-.obj-col .col-head{color:var(--rojo-s);border-color:var(--rojo);}
-.res-col .col-head{color:#6AADDF;border-color:var(--azul-v, #2E6DA4);}
-.col-text{font-size:0.92rem;color:rgba(240,230,204,0.8);line-height:1.82;}
-.col-text p{margin-bottom:0.9rem;}
-.col-text strong{font-weight:600;}
-.obj-col .col-text strong{color:#E07070;}
-.res-col .col-text strong{color:#6AADDF;}
-
-/* VEREDICTO */
-.veredicto{background:linear-gradient(135deg,rgba(26,74,46,0.2),rgba(42,122,70,0.1));border:1px solid rgba(42,122,70,0.5);border-left:4px solid var(--verde-v);padding:1.5rem 2rem;margin:2rem 0;}
-.v-t{font-family:'Inter',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#6ADB8A;margin-bottom:0.5rem;}
-.v-p{font-size:0.94rem;color:rgba(240,230,204,0.85);line-height:1.8;}
-.v-p strong{color:#6ADB8A;}
-
-/* CITA */
-.cit{margin:2.5rem 0;padding:1.8rem 2.5rem 1.8rem 2.8rem;background:rgba(200,151,30,0.06);border:1px solid var(--borde);position:relative;}
-.cit::before{content:'\275D';position:absolute;top:-0.8rem;left:1.6rem;font-size:3rem;color:var(--oro);font-family:'Playfair Display',serif;line-height:1;}
-.cit p{font-family:'Playfair Display',serif;font-size:clamp(0.98rem,1.6vw,1.2rem);font-style:italic;color:var(--pergamino);line-height:1.72;margin-bottom:0.75rem;}
-.cit cite{font-family:'Inter',sans-serif;font-size:0.68rem;font-style:normal;color:var(--oro);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;}
-
-/* HIGHLIGHT */
-.hl{background:rgba(200,151,30,0.07);border-left:4px solid var(--oro);padding:1.3rem 1.7rem;margin:1.5rem 0;border-radius:0 2px 2px 0;}
-.hl-t{font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--oro-c);margin-bottom:0.4rem;}
-.hl p{font-size:0.91rem;color:rgba(240,230,204,0.78);line-height:1.78;}
-.hl p strong{color:var(--oro-c);}
-
-/* ALERTA ROJA */
-.alerta{background:rgba(139,26,26,0.12);border-left:4px solid var(--rojo);padding:1.3rem 1.7rem;margin:1.5rem 0;}
-.alerta-t{font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--rojo-s);margin-bottom:0.4rem;}
-.alerta p{font-size:0.91rem;color:rgba(240,230,204,0.78);line-height:1.78;}
-.alerta p strong{color:#E07070;}
-
-/* CARDS */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem;margin-top:2rem;}
-.card{background:rgba(255,255,255,0.025);border:1px solid var(--borde);padding:1.8rem 1.65rem;position:relative;transition:all 0.3s;opacity:0;transform:translateY(15px);}
-.card.vis{opacity:1;transform:translateY(0);}
-.card:hover{border-color:var(--oro-c);background:rgba(200,151,30,0.05);transform:translateY(-3px);box-shadow:0 6px 24px rgba(200,151,30,0.08);}
-.card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--oro),var(--rojo));opacity:0;transition:opacity 0.3s;}
-.card:hover::after{opacity:1;}
-.card-t{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--blanco);margin-bottom:0.3rem;}
-.card-s{font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--oro);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:0.65rem;}
-.card-p{font-size:0.9rem;color:rgba(240,230,204,0.68);line-height:1.78;}
-.card-p strong{color:var(--oro-c);}
-
-/* PILLARS */
-.pils{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;margin-top:2rem;background:rgba(200,151,30,0.06);}
-.pil{background:var(--negro);padding:2.2rem 1.8rem;transition:all 0.3s;opacity:0;transform:translateY(12px);}
-.S.alt .pil{background:var(--negro-m);}
-.pil.vis{opacity:1;transform:translateY(0);}
-.pil:hover{background:rgba(26,58,92,0.15);}
-.pil-n{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:rgba(200,151,30,0.12);line-height:1;margin-bottom:0.4rem;transition:color 0.3s;}
-.pil:hover .pil-n{color:rgba(200,151,30,0.28);}
-.pil-t{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--blanco);margin-bottom:0.55rem;}
-.pil-p{font-size:0.88rem;color:rgba(240,230,204,0.65);line-height:1.78;}
-.pil-p strong{color:var(--oro-c);}
-
-/* SCHEMA */
-.schema{background:rgba(200,151,30,0.04);border:1px solid var(--borde-f);padding:2.2rem 2.7rem;margin:2.2rem 0;position:relative;}
-.schema-l{position:absolute;top:-0.58rem;left:1.4rem;background:var(--negro);padding:0 0.55rem;font-family:'Inter',sans-serif;font-size:0.57rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--oro);}
-.S.alt .schema-l{background:var(--negro-m);}
-.schema-t{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--oro-c);margin-bottom:0.85rem;}
-.schema-b{font-size:0.95rem;color:rgba(240,230,204,0.8);line-height:1.88;}
-.schema-b p{margin-bottom:0.85rem;}
-.schema-b strong{color:var(--oro-c);}
-
-/* TABLA */
-.tbl{width:100%;border-collapse:collapse;margin-top:2rem;font-size:0.88rem;}
-.tbl th{text-align:left;font-family:'Inter',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--oro);padding:0.65rem 0.9rem;border-bottom:1px solid var(--borde-f);}
-.tbl td{padding:0.9rem 0.9rem;color:rgba(240,230,204,0.75);border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.7;}
-.tbl tr:hover td{background:rgba(200,151,30,0.04);color:var(--pergamino);}
-.tbl td:first-child{font-weight:600;color:var(--pergamino);}
-.badge{display:inline-block;font-family:'Inter',sans-serif;font-size:0.56rem;font-weight:700;padding:0.16rem 0.46rem;border-radius:2px;text-transform:uppercase;letter-spacing:0.1em;}
-.br{background:rgba(139,26,26,0.2);color:#E07070;border:1px solid rgba(139,26,26,0.4);}
-.bg2{background:rgba(26,74,46,0.2);color:#6ADB8A;border:1px solid rgba(26,74,46,0.4);}
-.bb{background:rgba(26,58,92,0.25);color:#6AADDF;border:1px solid rgba(46,109,164,0.4);}
-
-/* DIVISOR */
-.div-s{text-align:center;padding:1.2rem 0;color:rgba(200,151,30,0.15);letter-spacing:1em;font-size:1.1rem;user-select:none;}
-
-/* FINAL */
-.fin{background:var(--negro);padding:5rem 4.5rem;text-align:center;position:relative;overflow:hidden;}
-.fin-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(26,58,92,0.12) 0%,transparent 65%);pointer-events:none;}
-.fin-r{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.8vw,2.2rem);font-weight:700;color:var(--oro);margin-bottom:0.5rem;position:relative;z-index:2;}
-.fin-s{font-family:'Inter',sans-serif;font-size:0.66rem;letter-spacing:0.4em;text-transform:uppercase;color:rgba(240,230,204,0.22);position:relative;z-index:2;}
-
-footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6rem 4.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
-.fb{font-family:'Playfair Display',serif;font-size:0.9rem;color:var(--oro);font-weight:700;}
-.fc{font-family:'Inter',sans-serif;font-size:0.68rem;color:rgba(240,230,204,0.25);}
-
-#ov{display:none;position:fixed;inset:0;top:56px;background:rgba(0,0,0,0.72);z-index:800;}
-#ov.vis{display:block;}
-
-@media(max-width:920px){
-  #sb{transform:translateX(-100%);}
-  #sb.open{transform:translateX(0);}
-  #main{margin-left:0;}
-  #hbg{display:flex;}
-  .S{padding:3.5rem 1.75rem;}
-  .dc{grid-template-columns:1fr;gap:2rem;}
-  .sb2{grid-template-columns:repeat(2,1fr);padding:2rem 1.5rem;gap:2rem;}
-  .debate{grid-template-columns:1fr;}
-  .obj-col{border-right:none;border-bottom:1px solid rgba(139,26,26,0.3);}
-  footer{padding:1.4rem 1.75rem;}
-  .fin{padding:4rem 1.75rem;}
+.hej { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 1.8rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.hej::before, .hej::after { content: ''; width: 40px; height: 1px; background: var(--ds-accent-solid); opacity: 0.4; }
+.ht { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; line-height: 1.02; color: var(--ds-text); margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+.ht .r { color: var(--ds-red-text); }
+.ht .g { color: var(--ds-accent-text); }
+.hsub { font-family: var(--ds-sans); font-size: clamp(0.95rem,2vw,1.25rem); font-style: italic; color: var(--ds-text-3); margin-bottom: 2rem; letter-spacing: 0.04em; }
+.hmotto { font-size: 1.05rem; font-style: italic; color: var(--ds-text-2); max-width: 620px; margin: 0 auto 2.5rem; border-left: 2px solid var(--ds-sky-solid); padding-left: 1.3rem; text-align: left; line-height: 1.72; }
+.hsc { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); cursor: pointer; text-decoration: none; animation: none; }
+@keyframes bj {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
 }
-@media(max-width:540px){
-  .pils{grid-template-columns:1fr;}
-  .cards{grid-template-columns:1fr;}
-  .sb2{grid-template-columns:1fr 1fr;}
-  .h-text-bg{font-size:10rem;}
+.sb2 { display: grid; grid-template-columns: repeat(4,1fr); background: var(--ds-sky-tint); padding: 2.2rem 3rem; border-radius: var(--ds-r-m); }
+.si { text-align: center; }
+.sn { font-family: var(--ds-sans); font-size: 2.6rem; font-weight: 600; color: var(--ds-text); line-height: 1; margin-bottom: 0.2rem; }
+.sl2 { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-3); }
+.S { padding: 5rem 4.5rem; position: relative; }
+.S.alt { background: var(--ds-surface); }
+.sey { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 0.65rem; }
+.st { font-family: var(--ds-sans); font-size: clamp(1.8rem,3.5vw,2.7rem); font-weight: 600; color: var(--ds-text); line-height: 1.12; margin-bottom: 0.8rem; }
+.st .r { color: var(--ds-red-text); }
+.st .g { color: var(--ds-accent-text); }
+.st .b { color: var(--ds-sky-text); }
+.sr { width: 52px; height: 2px; background: var(--ds-accent-solid); margin-bottom: 0; }
+.Sh { margin-bottom: 2.8rem; }
+.pr { max-width: 740px; font-size: 1rem; color: var(--ds-text); line-height: 1.92; }
+.pr p { margin-bottom: 1.25rem; }
+.pr strong { color: var(--ds-text); font-weight: 600; }
+.pr em { font-style: italic; }
+.dc { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.debate { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 2.5rem 0; border: 1px solid var(--ds-accent-line); }
+.obj-col { background: var(--ds-red-tint); border-right: 1px solid var(--ds-red-line); padding: 2rem 2rem 2rem 2rem; border-radius: var(--ds-r-m); }
+.res-col { background: var(--ds-sky-tint); padding: 2rem; border-radius: var(--ds-r-m); }
+.col-head { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid; }
+.obj-col .col-head { color: var(--ds-red-text); border-color: var(--ds-red-line); }
+.res-col .col-head { color: var(--ds-sky-text); border-color: var(--ds-sky-line); }
+.col-text { font-size: 0.92rem; color: var(--ds-text); line-height: 1.82; }
+.col-text p { margin-bottom: 0.9rem; }
+.col-text strong { font-weight: 600; }
+.obj-col .col-text strong { color: var(--ds-text); }
+.res-col .col-text strong { color: var(--ds-text); }
+.veredicto { background: var(--ds-green-tint); padding: 1.5rem 2rem; margin: 2rem 0; border: 1px solid var(--ds-green-line); border-radius: var(--ds-r-m); }
+.v-t { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-green-text); margin-bottom: 0.5rem; }
+.v-p { font-size: 0.94rem; color: var(--ds-text); line-height: 1.8; }
+.v-p strong { color: var(--ds-text); }
+.cit { margin: 2.5rem 0; padding: 1.8rem 2.5rem 1.8rem 2.8rem; background: var(--ds-accent-tint); border: 1px solid var(--ds-accent-line); position: relative; border-radius: var(--ds-r-m); }
+.cit::before { content: '\275D'; position: absolute; top: -0.8rem; left: 1.6rem; font-size: 3rem; color: var(--ds-accent-text); font-family: var(--ds-sans); line-height: 1; }
+.cit p { font-family: var(--ds-sans); font-size: clamp(0.98rem,1.6vw,1.2rem); font-style: italic; color: var(--ds-text); line-height: 1.72; margin-bottom: 0.75rem; }
+.cit cite { font-family: var(--ds-sans); font-size: 12px; font-style: normal; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
+.hl { background: var(--ds-accent-tint); padding: 1.3rem 1.7rem; margin: 1.5rem 0; border-radius: var(--ds-r-m); border: 1px solid var(--ds-accent-line); }
+.hl-t { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 0.4rem; }
+.hl p { font-size: 0.91rem; color: var(--ds-text-2); line-height: 1.78; }
+.hl p strong { color: var(--ds-text); }
+.alerta { background: var(--ds-red-tint); padding: 1.3rem 1.7rem; margin: 1.5rem 0; border: 1px solid var(--ds-red-line); border-radius: var(--ds-r-m); }
+.alerta-t { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-red-text); margin-bottom: 0.4rem; }
+.alerta p { font-size: 0.91rem; color: var(--ds-text-2); line-height: 1.78; }
+.alerta p strong { color: var(--ds-text); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 1.4rem; margin-top: 2rem; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); padding: 1.8rem 1.65rem; position: relative; transition: all 0.3s; opacity: 0; transform: translateY(15px); border-radius: var(--ds-r-m); }
+.card.vis { opacity: 1; transform: translateY(0); }
+.card:hover { border-color: var(--ds-accent-line); background: var(--ds-accent-tint); transform: translateY(-3px); }
+.card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ds-accent-solid); opacity: 0; transition: opacity 0.3s; }
+.card:hover::after { opacity: 1; }
+.card-t { font-family: var(--ds-sans); font-size: 1.05rem; font-weight: 600; color: var(--ds-text); margin-bottom: 0.3rem; }
+.card-s { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.65rem; }
+.card-p { font-size: 0.9rem; color: var(--ds-text-2); line-height: 1.78; }
+.card-p strong { color: var(--ds-text); }
+.pils { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 2px; margin-top: 2rem; background: var(--ds-accent-tint); }
+.pil { background: var(--ds-surface); padding: 2.2rem 1.8rem; transition: all 0.3s; opacity: 0; transform: translateY(12px); border-radius: var(--ds-r-m); }
+.S.alt .pil { background: var(--ds-surface); }
+.pil.vis { opacity: 1; transform: translateY(0); }
+.pil:hover { background: var(--ds-sky-tint); }
+.pil-n { font-family: var(--ds-sans); font-size: 2.8rem; font-weight: 600; color: var(--ds-ghost); line-height: 1; margin-bottom: 0.4rem; transition: color 0.3s; }
+.pil:hover .pil-n { color: var(--ds-accent-text); }
+.pil-t { font-family: var(--ds-sans); font-size: 1rem; font-weight: 600; color: var(--ds-text); margin-bottom: 0.55rem; }
+.pil-p { font-size: 0.88rem; color: var(--ds-text-2); line-height: 1.78; }
+.pil-p strong { color: var(--ds-text); }
+.schema { background: var(--ds-accent-tint); border: 1px solid var(--ds-accent-line); padding: 2.2rem 2.7rem; margin: 2.2rem 0; position: relative; border-radius: var(--ds-r-m); }
+.schema-l { position: absolute; top: -0.58rem; left: 1.4rem; background: var(--ds-surface); padding: 0 0.55rem; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); border-radius: var(--ds-r-s); }
+.S.alt .schema-l { background: var(--ds-surface); }
+.schema-t { font-family: var(--ds-sans); font-size: 1.15rem; font-weight: 600; color: var(--ds-accent-text); margin-bottom: 0.85rem; }
+.schema-b { font-size: 0.95rem; color: var(--ds-text); line-height: 1.88; }
+.schema-b p { margin-bottom: 0.85rem; }
+.schema-b strong { color: var(--ds-text); }
+.tbl { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.88rem; }
+.tbl th { text-align: left; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--ds-accent-line); }
+.tbl td { padding: 0.9rem 0.9rem; color: var(--ds-text-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; line-height: 1.7; }
+.tbl tr:hover td { background: var(--ds-accent-tint); color: var(--ds-text); }
+.tbl td:first-child { font-weight: 600; color: var(--ds-text); }
+.badge { display: inline-block; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; padding: 0.16rem 0.46rem; border-radius: var(--ds-r-s); text-transform: uppercase; letter-spacing: .04em; }
+.br { background: var(--ds-red-tint); color: var(--ds-red-text); border: 1px solid var(--ds-red-line); }
+.bg2 { background: var(--ds-green-tint); color: var(--ds-green-text); border: 1px solid var(--ds-green-line); }
+.bb { background: var(--ds-sky-tint); color: var(--ds-sky-text); border: 1px solid var(--ds-sky-line); }
+.div-s { text-align: center; padding: 1.2rem 0; color: var(--ds-ghost); letter-spacing: .04em; font-size: 1.1rem; user-select: none; }
+.fin { background: var(--ds-surface); padding: 5rem 4.5rem; text-align: center; position: relative; overflow: hidden; border-radius: var(--ds-r-m); }
+.fin-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 500px; height: 500px; background: none; pointer-events: none; }
+.fin-r { font-family: var(--ds-sans); font-size: clamp(1.3rem,2.8vw,2.2rem); font-weight: 600; color: var(--ds-accent-text); margin-bottom: 0.5rem; position: relative; z-index: 2; }
+.fin-s { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-3); position: relative; z-index: 2; }
+footer { background: var(--ds-surface); border-top: 1px solid var(--ds-accent-line); padding: 1.6rem 4.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.fb { font-family: var(--ds-sans); font-size: 0.9rem; color: var(--ds-accent-text); font-weight: 600; }
+.fc { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-3); }
+#ov { display: none; position: fixed; inset: 0; top: 56px; background: var(--ds-scrim); z-index: 800; }
+#ov.vis { display: block; }
+@media(max-width:920px) {
+  #sb { transform: translateX(-100%); }
+  #sb.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  #hbg { display: flex; }
+  .S { padding: 3.5rem 1.75rem; }
+  .dc { grid-template-columns: 1fr; gap: 2rem; }
+  .sb2 { grid-template-columns: repeat(2,1fr); padding: 2rem 1.5rem; gap: 2rem; }
+  .debate { grid-template-columns: 1fr; }
+  .obj-col { border-right: none; border-bottom: 1px solid var(--ds-red-line); }
+  footer { padding: 1.4rem 1.75rem; }
+  .fin { padding: 4rem 1.75rem; }
+}
+@media(max-width:540px) {
+  .pils { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .sb2 { grid-template-columns: 1fr 1fr; }
+  .h-text-bg { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 <div id="progress"></div>
@@ -281,11 +239,11 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
         <div class="hl-t">✦ ¿Quién era Moisés para escribir?</div>
         <p>La objeción de que Moisés no podía escribir un corpus tan elaborado olvida su formación: criado en la corte de Faraón, Moisés recibió <strong>la mejor educación del mundo antiguo</strong>. Hechos 7:22 lo confirma: "Moisés fue instruido en toda la sabiduría de los egipcios." El Egipto del siglo XV-XIV a.C. tenía una tradición literaria y burocrática de más de mil años. Moisés era el hombre del siglo mejor equipado para esta tarea.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ Evidencia del alfabeto protocananeo</div>
         <p>El desarrollo del <strong>alfabeto protocananeo</strong> (siglos XV-XIV a.C.) precisamente en el período mosaico hace perfectamente plausible que la Torah fuera escrita entonces. Los descubrimientos de inscripciones en Serabit el-Khadim (Sinaí, c.1500 a.C.) muestran que el alfabeto ya existía donde Moisés estuvo. No había obstáculo técnico alguno para la escritura del Pentateuco en esa época.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ El contexto egipcio del Génesis</div>
         <p>El Génesis y el Éxodo contienen <strong>abundantes egipcianismos</strong> auténticos: nombres egipcios (Asenat, Potifar, Zafnat-panea), términos burocráticos de la corte, detalles de costumbres funerarias, de la administración del grano y de la burocracia del faraón que son arqueológicamente precisos para el período del Imperio Nuevo. Un autor del siglo VII a.C. no habría podido inventar estos detalles que la arqueología posterior confirmó.</p>
       </div>
@@ -304,7 +262,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
     <div class="alerta-t">⚠ La Objeción</div>
     <p>Deuteronomio 34 narra la muerte y sepultura de Moisés, incluyendo el lugar, las circunstancias, el luto de treinta días del pueblo y la afirmación de que "nunca más se levantó profeta en Israel como Moisés." ¿Cómo pudo Moisés escribir su propia necrológica? ¿No prueba esto que el Pentateuco fue escrito después de su muerte por otro autor?</p>
   </div>
-  <div class="pr" style="margin-bottom:2.5rem;">
+  <div class="pr" style="margin-bottom:2.5rem">
     <p>Esta es, paradójicamente, la objeción más antigua y también la más fácilmente respondida. Los rabinos la conocían perfectamente y dieron respuestas articuladas hace más de dos milenios. Examinemos las opciones.</p>
   </div>
   <div class="pils">
@@ -329,7 +287,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
       <div class="pil-p">Si el Pentateuco fuera una fabricación del siglo VII-VI a.C., <strong>¿por qué el "inventor" no se cuidó de eliminar este problema</strong>? Un falsificador sofisticado habría terminado el Deuteronomio de manera que no evidenciara nada. La "tosquedad" de la inclusión de la muerte de Moisés dentro del corpus que lleva su nombre apunta a autenticidad, no a fabricación: los auténticos colofones de secretarios son siempre los más "inelegantes".</div>
     </div>
   </div>
-  <div class="veredicto" style="margin-top:2.5rem;">
+  <div class="veredicto" style="margin-top:2.5rem">
     <div class="v-t">✔ Veredicto</div>
     <p class="v-p">La narración de la muerte de Moisés en Deuteronomio 34 no refuta la autoría mosaica del Pentateuco. Es perfectamente explicable como <strong>adición editorial legítima de Josué o los levitas</strong>, como profecía anticipatoria, o como colofón de secretario siguiendo la práctica del mundo antiguo. Esta objeción, conocida desde la Antigüedad, tiene respuestas articuladas desde hace dos milenios. Su utilización como "refutación decisiva" revela desconocimiento de la literatura de respuesta existente.</p>
   </div>
@@ -342,7 +300,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
     <h2 class="st">La Hipótesis <span class="r">Documental</span> (JEDP)</h2>
     <div class="sr"></div>
   </div>
-  <div class="pr" style="margin-bottom:2.5rem;">
+  <div class="pr" style="margin-bottom:2.5rem">
     <p>La <strong>Hipótesis Documental</strong> —también llamada teoría de las cuatro fuentes o modelo JEDP— fue formulada en su forma clásica por Julius Wellhausen en 1878. Propone que el Pentateuco no fue escrito por Moisés sino compilado entre los siglos IX y V a.C. a partir de cuatro fuentes independientes: <strong>J</strong> (el Yahvista, siglo IX a.C.), <strong>E</strong> (el Elohísta, siglo VIII a.C.), <strong>D</strong> (el Deuteronomista, siglo VII a.C.) y <strong>P</strong> (el Sacerdotal, siglo VI-V a.C.).</p>
     <p>Esta hipótesis <strong>dominó la academia bíblica durante casi un siglo</strong>, pero desde los años 1970-1980 ha sido objeto de críticas tan severas desde dentro de la crítica histórica secular que muchos académicos la han abandonado o reformado radicalmente. Lo que los apologistas afirman no es sólo la posición creyente: es el estado actual de la ciencia bíblica secular.</p>
   </div>
@@ -357,7 +315,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
       <p>Resultado: la academia secular no tiene hoy <strong>ningún consenso</strong> sobre cuándo ni cómo se compuso el Pentateuco. El "consenso de Wellhausen" se ha fragmentado en docenas de modelos incompatibles entre sí. Esto no prueba la autoría mosaica, pero sí prueba que la hipótesis documental no es ciencia establecida sino teoría en crisis.</p>
     </div>
   </div>
-  <div class="cards" style="margin-top:2rem;">
+  <div class="cards" style="margin-top:2rem">
     <div class="card vis">
       <div class="card-t">El problema del criterio divino</div>
       <div class="card-s">Debilidad metodológica</div>
@@ -640,7 +598,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
     <h2 class="st">Arqueología <span class="g">a favor</span> del Pentateuco</h2>
     <div class="sr"></div>
   </div>
-  <div class="pr" style="margin-bottom:2.5rem;">
+  <div class="pr" style="margin-bottom:2.5rem">
     <p>Frente a los presuntos anacronismos, existe una evidencia arqueológica positiva que las infografías ignoran sistemáticamente. Esta evidencia no prueba la inspiración divina de la Torah (eso excede el método arqueológico), pero sí corrobora su autenticidad histórica y su compatibilidad con una datación temprana.</p>
   </div>
   <div class="cards">
@@ -694,7 +652,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
     <h2 class="st">Coherencia <span class="g">interna</span> del texto</h2>
     <div class="sr"></div>
   </div>
-  <div class="pr" style="margin-bottom:2rem;">
+  <div class="pr" style="margin-bottom:2rem">
     <p>Si el Pentateuco fuera una compilación tardía y propagandística, esperaríamos encontrar incoherencias ideológicas graves, hagiografía de los patriarcas, y una perspectiva que refleja claramente los intereses del período del exilio. Lo que encontramos es lo contrario.</p>
   </div>
   <div class="pils">
@@ -748,13 +706,13 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
       <p>— Detalles culturales, legales y geográficos precisamente del Bronce Medio y el Imperio Nuevo egipcio.<br>— Vocabulario hebreo arcaico anterior al período monárquico.<br>— Estructuras de pacto características del II milenio a.C. (tipo hitita).<br>— Conocimiento de rutas del Sinaí, geografía de Canaán pre-israelita y Mesopotamia del III-II milenio.<br>— Nombres propios egipcios auténticos del Imperio Nuevo que un autor tardío no podría inventar.</p>
     </div>
   </div>
-  <div class="dc" style="margin-top:2.5rem;">
+  <div class="dc" style="margin-top:2.5rem">
     <div>
       <div class="hl">
         <div class="hl-t">✦ El testimonio del Nuevo Testamento</div>
         <p>Si la hipótesis secular es correcta y el Pentateuco fue fabricado en el siglo VI-V a.C., ¿cómo explica que Jesucristo, los fariseos, los escribas y todos los judíos del siglo I d.C. aceptaran sin la menor duda la autoría mosaica? La hipótesis secular requiere que toda una civilización aceptó sin resistencia una fabricación reciente que nadie denunció. El contraste con la reacción ante las falsificaciones documentales reales del mundo antiguo —siempre denunciadas por alguien— es llamativo.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ Comparación con la literatura del exilio</div>
         <p>La literatura bíblica claramente del exilio (Ezequiel, Lamentaciones, Deutero-Isaías, Esdras, Nehemías) tiene un tono, vocabulario y preocupaciones muy distintos del Pentateuco. Si el Pentateuco fuera del mismo período, esta diferencia de estilo y contenido sería inexplicable. El Pentateuco es un documento de otro mundo cultural y temporal que las obras del siglo VI-V a.C.</p>
       </div>
@@ -764,7 +722,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
         <div class="hl-t">✦ La crítica textual confirma la unidad</div>
         <p>La crítica textual —que examina la transmisión manuscrita— no ha encontrado ninguna evidencia de que el Pentateuco existiera alguna vez en versiones separadas correspondientes a las cuatro fuentes hipotéticas de Wellhausen. Los manuscritos del Mar Muerto, la Septuaginta griega (siglo III a.C.) y el Pentateuco samaritano muestran variantes menores de tradición textual, pero ninguna "versión J" o "versión E" separada. Las fuentes hipotéticas son reconstrucciones teóricas sin respaldo manuscrito.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ El testimonio de los pueblos vecinos</div>
         <p>Ni los egipcios, ni los babilonios, ni los asirios —que dejaron abundantísima documentación de sus relaciones con Israel— hacen ninguna referencia a que Israel "inventó" su historia sagrada en un momento determinado. El silencio de los archivos imperiales sobre la "fabricación" de la Torah es elocuente: si hubiera sido un acontecimiento reciente, algún escriba extranjero lo habría notado.</p>
       </div>
@@ -779,7 +737,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
     <h2 class="st">Balance <span class="g">Final</span> de la Evidencia</h2>
     <div class="sr"></div>
   </div>
-  <div class="pr" style="margin-bottom:2rem;">
+  <div class="pr" style="margin-bottom:2rem">
     <p>Una apologética honesta no niega que existen preguntas difíciles sobre el Pentateuco. Las hay, y los estudiosos conservadores las abordan con rigor. Lo que sí puede afirmarse con plena responsabilidad académica es que <strong>la hipótesis de la autoría mosaica o cuasi-mosaica del Pentateuco es defendible, respetable y en muchos puntos mejor sustentada por la evidencia que las alternativas tardías</strong>.</p>
   </div>
   <table class="tbl">
@@ -800,7 +758,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
     </tbody>
   </table>
 
-  <div class="cit" style="margin-top:3rem;">
+  <div class="cit" style="margin-top:3rem">
     <p>"La hipótesis documental de Wellhausen no es ciencia: es una filosofía evolucionista aplicada a textos con el vocabulario de la ciencia. Cuando examinamos la evidencia arqueológica con ojos libres de ese presupuesto, el Pentateuco resulta ser un documento notablemente fidedigno del II milenio a.C."</p>
     <cite>— Kenneth Kitchen, On the Reliability of the Old Testament, 2003</cite>
   </div>
@@ -813,7 +771,7 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
     <cite>— Richard Elliott Friedman, The Bible with Sources Revealed, 2003</cite>
   </div>
 
-  <div class="schema" style="margin-top:2.5rem;">
+  <div class="schema" style="margin-top:2.5rem">
     <div class="schema-l">Conclusión final</div>
     <div class="schema-t">Lo que la honestidad intelectual requiere admitir</div>
     <div class="schema-b">
@@ -831,14 +789,14 @@ footer{background:var(--negro-m);border-top:1px solid var(--borde);padding:1.6re
   <p class="fin-r">תּוֹרָה — La Torah permanece</p>
   <p class="fin-s">Apologética · Historia · Fe · Razón</p>
   <br><br>
-  <div style="max-width:660px;margin:0 auto;position:relative;z-index:2;">
-    <div class="cit" style="text-align:left;">
+  <div style="max-width:660px;margin:0 auto;position:relative;z-index:2">
+    <div class="cit" style="text-align:left">
       <p>"La verdadera ciencia y la verdadera fe no se temen mutuamente. Las preguntas difíciles hacen más robusta la fe que las examina con honestidad que la devoción que las evita. El Dios de la Torah es el Dios de la verdad: no teme el escrutinio de sus criaturas."</p>
       <cite>— Principio de la apologética bíblica responsable</cite>
     </div>
   </div>
   <br>
-  <p style="font-family:'Inter',sans-serif;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,230,204,0.15);position:relative;z-index:2;">Fuentes: Kitchen · Hoffmeier · Mendenhall · Baltzer · Rendtorff · Cassuto · Harrison · Wenham · Waltke · Sailhamer</p>
+  <p style="font-family:var(--ds-sans);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-ghost);position:relative;z-index:2">Fuentes: Kitchen · Hoffmeier · Mendenhall · Baltzer · Rendtorff · Cassuto · Harrison · Wenham · Waltke · Sailhamer</p>
 </div>
 
 <footer>

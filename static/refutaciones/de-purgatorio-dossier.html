@@ -4,778 +4,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>De Purgatorio · Tratado Apologético</title>
+<style>
+:root { --pergamino: var(--ds-text); --pergamino-osc: var(--ds-text); --pergamino-mas-osc: var(--ds-text-2); --tinta: var(--ds-text); --tinta-suave: var(--ds-accent-text); --bermellon: var(--ds-red-text); --bermellon-suave: var(--ds-red-text); --oro: var(--ds-accent-text); --oro-claro: var(--ds-accent-text); --verde-sello: var(--ds-green-text); --sombra: none; --serif-display: var(--ds-sans); --serif-sc: var(--ds-sans); --serif-body: var(--ds-sans); --serif-quote: var(--ds-serif); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-sans); font-size: 18px; line-height: 1.75; position: relative; min-height: 100vh; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.5; background-image: none; z-index: 1; mix-blend-mode: multiply; }
+a { color: var(--ds-red-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+::selection { background: var(--ds-accent-tint); color: var(--ds-text); }
+:focus-visible { outline: 2px solid var(--ds-accent-solid); outline-offset: 3px; }
+.envoltura { display: flex; max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+.indice-toggle { display: none; position: fixed; top: 18px; left: 18px; z-index: 50; width: 48px; height: 48px; background: var(--ds-surface); color: var(--ds-text); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); font-size: 20px; cursor: pointer; align-items: center; justify-content: center; box-shadow: var(--ds-shadow); }
+aside.indice { width: 340px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--ds-surface); color: var(--ds-text); padding: 34px 0 60px; border-right: 2px solid var(--ds-accent-solid); scrollbar-width: thin; scrollbar-color: var(--ds-border-strong) transparent; }
+aside.indice::-webkit-scrollbar { width: 8px; }
+aside.indice::-webkit-scrollbar-thumb { background: var(--ds-accent-solid); border-radius: var(--ds-r-s); }
+aside.indice::-webkit-scrollbar-track { background: var(--ds-border-strong); }
+.indice-cabecera { padding: 0 28px 22px; border-bottom: 1px solid var(--ds-accent-line); margin-bottom: 18px; text-align: center; }
+.indice-cabecera .marca { font-family: var(--ds-sans); letter-spacing: .04em; color: var(--ds-accent-text); font-size: 13px; display: block; margin-bottom: 6px; }
+.indice-cabecera h2 { font-family: var(--ds-sans); font-weight: 600; font-style: italic; font-size: 26px; color: var(--ds-text); }
+.indice-cabecera .sub { display: block; font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-2); margin-top: 8px; letter-spacing: 0.04em; }
+.buscador-indice { padding: 0 24px 18px; }
+.buscador-indice input { width: 100%; background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); color: var(--ds-text); padding: 9px 12px; font-family: var(--ds-sans); font-size: 14.5px; }
+.buscador-indice input::placeholder { color: var(--ds-text-3); font-style: italic; }
+nav.tabla-materias { padding: 0 14px; }
+.tm-parte { margin-bottom: 4px; }
+.tm-parte > a.tm-parte-titulo { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; font-family: var(--ds-sans); font-size: 14.5px; letter-spacing: -.018em; color: var(--ds-text); border-radius: var(--ds-r-s); cursor: pointer; }
+.tm-parte > a.tm-parte-titulo:hover { background: var(--ds-accent-tint); text-decoration: none; }
+.tm-parte > a.tm-parte-titulo.activo { background: var(--ds-red-tint); color: var(--ds-text); }
+.tm-parte-num { color: var(--ds-red-text); font-family: var(--ds-sans); font-style: italic; font-size: 16px; flex-shrink: 0; }
+ul.tm-articulos { list-style: none; margin: 0 0 10px 18px; border-left: 1px solid var(--ds-accent-line); padding-left: 14px; }
+ul.tm-articulos li a { display: block; padding: 6px 10px; font-size: 14px; color: var(--ds-text-2); border-radius: var(--ds-r-s); line-height: 1.4; }
+ul.tm-articulos li a:hover, ul.tm-articulos li a.activo { background: var(--ds-red-tint); color: var(--ds-text); text-decoration: none; }
+ul.tm-articulos li a.activo { border-left: 2px solid var(--ds-red-solid); margin-left: -1px; padding-left: 9px; }
+.indice-pie { margin-top: 26px; padding: 18px 28px 0; border-top: 1px solid var(--ds-accent-line); font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-3); text-align: center; font-style: italic; }
+main { flex: 1; min-width: 0; padding: 0 0 120px; }
+.portada { position: relative; padding: 110px 80px 90px; text-align: center; border-bottom: 1px solid var(--ds-accent-line); overflow: hidden; }
+.portada::after { content: ""; position: absolute; inset: 18px; pointer-events: none; }
+.portada .orla-superior { font-family: var(--ds-sans); font-style: italic; color: var(--ds-accent-text); font-size: 15px; letter-spacing: .04em; text-transform: none; margin-bottom: 28px; }
+.portada .crismon { font-size: 40px; color: var(--ds-accent-text); margin-bottom: 24px; letter-spacing: .04em; }
+.portada h1 { font-family: var(--ds-sans); font-weight: 650; font-style: italic; font-size: var(--ds-h1); line-height: 1.05; color: var(--ds-text); }
+.portada h1 small { display: block; font-family: var(--ds-sans); font-style: normal; font-weight: 600; font-size: clamp(16px,2vw,22px); letter-spacing: .04em; color: var(--ds-accent-text); margin-top: 18px; }
+.portada .subtitulo { max-width: 680px; margin: 34px auto 0; font-family: var(--ds-sans); font-style: italic; font-size: 20px; color: var(--ds-text-2); line-height: 1.6; }
+.portada .lema { margin-top: 46px; font-family: var(--ds-sans); font-size: 19px; font-style: italic; color: var(--ds-text); }
+.portada .lema span { display: block; font-family: var(--ds-sans); font-style: normal; font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); margin-top: 8px; }
+.estadisticas-portada { display: flex; justify-content: center; gap: 54px; margin-top: 54px; flex-wrap: wrap; }
+.estadisticas-portada div { text-align: center; }
+.estadisticas-portada .num { font-family: var(--ds-sans); font-weight: 600; font-size: 38px; color: var(--ds-accent-text); display: block; }
+.estadisticas-portada .lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); }
+.parte { padding: 70px 80px 10px; scroll-margin-top: 0px; }
+.parte-encabezado { text-align: center; margin-bottom: 50px; position: relative; }
+.parte-encabezado .numero-romano { font-family: var(--ds-sans); font-style: italic; font-weight: 600; font-size: 17px; color: var(--ds-accent-text); letter-spacing: .04em; }
+.parte-encabezado h2 { font-family: var(--ds-sans); font-weight: 650; font-size: var(--ds-h2); margin-top: 6px; color: var(--ds-text); }
+.parte-encabezado .descripcion-parte { max-width: 620px; margin: 16px auto 0; font-family: var(--ds-sans); font-style: italic; color: var(--ds-accent-text); font-size: 16.5px; }
+.divisor-orna { text-align: center; color: var(--ds-accent-text); font-size: 20px; letter-spacing: .04em; margin: 18px 0 0; }
+.articulo { max-width: 760px; margin: 0 auto 64px; scroll-margin-top: 90px; background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); padding: 44px 52px; position: relative; }
+.articulo::before { content: ""; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 1px solid var(--ds-accent-line); pointer-events: none; }
+.articulo-etiqueta { font-family: var(--ds-sans); font-size: 12.5px; letter-spacing: .04em; color: var(--ds-red-text); margin-bottom: 6px; display: block; }
+.articulo h3 { font-family: var(--ds-sans); font-weight: 600; font-style: italic; font-size: var(--ds-h3); color: var(--ds-text); margin-bottom: 24px; line-height: 1.25; }
+.capitular { float: left; font-family: var(--ds-sans); font-weight: 600; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 0.78; color: var(--ds-accent-text); padding: 6px 10px 0 0; margin-top: 2px; }
+.articulo p { margin-bottom: 16px; text-align: start; hyphens: auto; color: var(--ds-text); }
+.articulo strong { color: var(--ds-text); font-weight: 600; }
+.articulo em { font-style: italic; color: var(--ds-text); }
+.cita-biblica { margin: 26px 0; padding: 20px 24px 20px 28px; background: var(--ds-red-tint); border-radius: var(--ds-r-m); font-family: var(--ds-serif); border: 1px solid var(--ds-red-line); }
+.cita-biblica p { font-style: italic; font-size: 17.5px; color: var(--ds-text); margin-bottom: 8px; text-align: left; }
+.cita-biblica cite { display: block; font-style: normal; font-family: var(--ds-serif); font-size: 12.5px; letter-spacing: .04em; color: var(--ds-red-text); text-align: right; }
+.cita-padre { margin: 30px 0; display: flex; gap: 18px; background: var(--ds-surface); border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); padding: 22px 26px; position: relative; }
+.cita-padre::before { content: ""; position: absolute; top: -1px; left: 22px; width: 46px; height: 14px; background: var(--ds-red-solid); clip-path: polygon(0 0,100% 0,100% 100%,50% 70%,0 100%); }
+.sello-padre { flex-shrink: 0; width: 62px; height: 62px; border-radius: 50%; border: 1px solid var(--ds-accent-line); display: flex; align-items: center; justify-content: center; font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); text-align: center; line-height: 1.15; background: var(--ds-surface); }
+.cita-padre-texto p { font-family: var(--ds-serif); font-style: italic; font-size: 16px; color: var(--ds-text-2); text-align: left; margin-bottom: 6px; }
+.cita-padre-texto p:nth-of-type(2) { font-style: normal; font-size: 16.5px; color: var(--ds-text); }
+.cita-padre-texto .fuente-padre { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); font-style: normal; }
+.fuente-padre b { color: var(--ds-text); }
+.silogismo { margin: 30px 0; border: 1px solid var(--ds-border); border-radius: var(--ds-r-s); overflow: hidden; }
+.silogismo-cabecera { background: var(--ds-surface); color: var(--ds-text); padding: 10px 22px; font-family: var(--ds-sans); font-size: 13px; letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; border-radius: var(--ds-r-m); }
+.silogismo-cabecera .forma { color: var(--ds-accent-text); font-family: var(--ds-sans); font-style: italic; letter-spacing: 0; font-size: 12.5px; }
+.silogismo-cuerpo { padding: 22px 26px 24px; background: var(--ds-surface); border-radius: var(--ds-r-m); }
+.silogismo-linea { display: grid; grid-template-columns: 90px 1fr; gap: 14px; padding: 7px 0; font-family: var(--ds-sans); font-size: 16px; align-items: baseline; }
+.silogismo-linea .etiqueta { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-red-text); text-align: right; padding-top: 2px; }
+.silogismo-linea.conclusion { border-top: 1px solid var(--ds-accent-line); margin-top: 6px; padding-top: 14px; font-weight: 600; }
+.silogismo-linea.conclusion .etiqueta { color: var(--ds-green-text); }
+.objeciones { margin: 30px 0; background: var(--ds-surface); border: 1px dashed var(--ds-red-line); border-radius: var(--ds-r-s); padding: 24px 28px; }
+.objeciones > h4 { font-family: var(--ds-sans); font-size: 14px; letter-spacing: -.018em; color: var(--ds-text); margin-bottom: 14px; }
+.objecion { margin-bottom: 18px; }
+.objecion:last-child { margin-bottom: 0; }
+.objecion .num-obj { font-family: var(--ds-sans); font-style: italic; font-weight: 600; color: var(--ds-red-text); margin-right: 6px; }
+.objecion p { display: inline; text-align: left; }
+.respuesta-obj { margin-top: 6px; padding-left: 22px; border-left: 2px solid var(--ds-green-solid); }
+.respuesta-obj .etiqueta-resp { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-green-text); display: block; margin-bottom: 3px; }
+.sintesis { margin-top: 30px; background: var(--ds-surface); color: var(--ds-text); border-radius: var(--ds-r-s); padding: 22px 26px; }
+.sintesis h4 { font-family: var(--ds-sans); font-size: 12.5px; letter-spacing: -.018em; color: var(--ds-text); margin-bottom: 8px; }
+.sintesis p { color: var(--ds-text); text-align: left; margin-bottom: 0; font-size: 16px; }
+.lista-fundamentos { margin: 20px 0 20px 0; list-style: none; counter-reset: fund; }
+.lista-fundamentos li { counter-increment: fund; position: relative; padding: 8px 0 8px 38px; text-align: left; }
+.lista-fundamentos li::before { content: counter(fund, upper-roman); position: absolute; left: 0; top: 8px; font-family: var(--ds-sans); font-style: italic; font-weight: 600; color: var(--ds-accent-text); font-size: 15px; width: 28px; }
+.tabla-padres-envoltura { overflow-x: auto; margin: 26px 0; border: 1px solid var(--ds-accent-line); border-radius: var(--ds-r-s); }
+table.tabla-padres { width: 100%; border-collapse: collapse; font-family: var(--ds-sans); font-size: 15px; min-width: 600px; }
+table.tabla-padres thead { background: var(--ds-surface-2); color: var(--ds-text); }
+table.tabla-padres th { padding: 12px 16px; text-align: left; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; font-weight: 600; }
+table.tabla-padres td { padding: 13px 16px; border-top: 1px solid var(--ds-accent-line); vertical-align: top; }
+table.tabla-padres tbody tr:nth-child(even) { background: var(--ds-accent-tint); }
+table.tabla-padres td.nombre-padre { font-weight: 600; color: var(--ds-red-text); white-space: nowrap; }
+.duda-mayor { text-align: center; margin: 46px auto; max-width: 600px; }
+.duda-mayor .etiqueta-duda { font-family: var(--ds-sans); font-size: 13px; letter-spacing: .04em; color: var(--ds-red-text); }
+.duda-mayor p { font-family: var(--ds-sans); font-style: italic; font-size: 22px; text-align: center; color: var(--ds-text-2); margin-top: 8px; }
+.glosario-termino { border-bottom: 1px dotted var(--ds-red-line); cursor: help; }
+footer.pie-tratado { text-align: center; padding: 60px 40px; border-top: 1px solid var(--ds-accent-line); margin-top: 40px; }
+footer.pie-tratado .crismon { font-size: 26px; color: var(--ds-accent-text); margin-bottom: 14px; }
+footer.pie-tratado p { font-family: var(--ds-sans); font-style: italic; color: var(--ds-text-2); font-size: 15.5px; max-width: 520px; margin: 0 auto 6px; }
+footer.pie-tratado .sello-final { margin-top: 18px; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-accent-text); }
+.volver-arriba { position: fixed; bottom: 26px; right: 26px; width: 50px; height: 50px; border-radius: 50%; background: var(--ds-surface); color: var(--ds-accent-text); border: 1px solid var(--ds-accent-line); display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; box-shadow: var(--ds-shadow); opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; z-index: 40; }
+.volver-arriba.visible { opacity: 1; pointer-events: auto; }
+.volver-arriba:hover { transform: translateY(-3px); }
+.barra-progreso { position: fixed; top: 0; left: 0; height: 3px; background: var(--ds-accent-solid); z-index: 60; width: 0%; transition: width 0.1s linear; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .volver-arriba, .barra-progreso { transition: none; }
+}
+@media (max-width:980px) {
+  aside.indice { position: fixed; left: 0; top: 0; height: 100vh; width: 300px; transform: translateX(-100%); transition: transform 0.3s ease; z-index: 45; }
+  aside.indice.abierto { transform: translateX(0); }
+  .indice-toggle { display: flex; }
+  .parte, .portada { padding-left: 28px; padding-right: 28px; }
+  .articulo { padding: 32px 24px; }
+}
+@media (max-width:600px) {
+  body { font-size: 16.5px; }
+  .portada { padding: 90px 22px 60px; }
+  .portada h1 { font-size: var(--ds-h1); }
+  .estadisticas-portada { gap: 30px; }
+  .silogismo-linea { grid-template-columns: 70px 1fr; font-size: 15px; }
+  .cita-padre { flex-direction: column; }
+  .articulo h3 { font-size: var(--ds-h3); }
+  .capitular { font-size: 58px; }
+}
+.overlay-indice { display: none; position: fixed; inset: 0; background: var(--ds-scrim); z-index: 44; }
+.overlay-indice.visible { display: block; }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+SC:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-:root{
-  --pergamino:#efe6d2;
-  --pergamino-osc:#e4d8ba;
-  --pergamino-mas-osc:#d8c89e;
-  --tinta:#332416;
-  --tinta-suave:#5a4530;
-  --bermellon:#8c2a22;
-  --bermellon-suave:#a8453a;
-  --oro:#9c7a35;
-  --oro-claro:#c4a45e;
-  --verde-sello:#3d4f33;
-  --sombra: 0 8px 30px rgba(51,36,22,0.18);
-  --serif-display:'Cormorant Garamond', serif;
-  --serif-sc:'Cormorant SC', serif;
-  --serif-body:'EB Garamond', serif;
-  --serif-quote:'Spectral', serif;
-}
-
-*{box-sizing:border-box; margin:0; padding:0;}
-
-html{scroll-behavior:smooth;}
-
-body{
-  background:
-    radial-gradient(ellipse at top left, rgba(156,122,53,0.06), transparent 60%),
-    radial-gradient(ellipse at bottom right, rgba(140,42,34,0.05), transparent 55%),
-    var(--pergamino);
-  color:var(--tinta);
-  font-family:var(--serif-body);
-  font-size:18px;
-  line-height:1.75;
-  position:relative;
-  min-height:100vh;
-}
-
-/* textura sutil de pergamino vía ruido SVG */
-body::before{
-  content:"";
-  position:fixed; inset:0;
-  pointer-events:none;
-  opacity:0.5;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-  z-index:1;
-  mix-blend-mode:multiply;
-}
-
-a{color:var(--bermellon); text-decoration:none;}
-a:hover{text-decoration:underline;}
-
-::selection{background:var(--oro-claro); color:var(--tinta);}
-
-:focus-visible{
-  outline:2px solid var(--bermellon);
-  outline-offset:3px;
-}
-
-/* ============ LAYOUT GENERAL ============ */
-
-.envoltura{
-  display:flex;
-  max-width:1400px;
-  margin:0 auto;
-  position:relative;
-  z-index:2;
-}
-
-/* ============ ÍNDICE LATERAL ============ */
-
-.indice-toggle{
-  display:none;
-  position:fixed;
-  top:18px; left:18px;
-  z-index:50;
-  width:48px; height:48px;
-  background:var(--tinta);
-  color:var(--pergamino);
-  border:1px solid var(--oro);
-  border-radius:3px;
-  font-size:20px;
-  cursor:pointer;
-  align-items:center;
-  justify-content:center;
-  box-shadow:var(--sombra);
-}
-
-aside.indice{
-  width:340px;
-  flex-shrink:0;
-  position:sticky;
-  top:0;
-  height:100vh;
-  overflow-y:auto;
-  background:linear-gradient(180deg, #2b2014, #241b11 60%, #1f170e);
-  color:var(--pergamino-osc);
-  padding:34px 0 60px;
-  border-right:3px double var(--oro);
-  scrollbar-width:thin;
-  scrollbar-color:var(--oro) #241b11;
-}
-aside.indice::-webkit-scrollbar{width:8px;}
-aside.indice::-webkit-scrollbar-thumb{background:var(--oro); border-radius:4px;}
-aside.indice::-webkit-scrollbar-track{background:#241b11;}
-
-.indice-cabecera{
-  padding:0 28px 22px;
-  border-bottom:1px solid rgba(196,164,94,0.35);
-  margin-bottom:18px;
-  text-align:center;
-}
-.indice-cabecera .marca{
-  font-family:var(--serif-sc);
-  letter-spacing:0.14em;
-  color:var(--oro-claro);
-  font-size:13px;
-  display:block;
-  margin-bottom:6px;
-}
-.indice-cabecera h2{
-  font-family:var(--serif-display);
-  font-weight:600;
-  font-style:italic;
-  font-size:26px;
-  color:var(--pergamino);
-}
-.indice-cabecera .sub{
-  display:block;
-  font-family:var(--serif-quote);
-  font-size:12px;
-  color:rgba(239,230,210,0.55);
-  margin-top:8px;
-  letter-spacing:0.04em;
-}
-
-.buscador-indice{
-  padding:0 24px 18px;
-}
-.buscador-indice input{
-  width:100%;
-  background:rgba(239,230,210,0.07);
-  border:1px solid rgba(196,164,94,0.4);
-  border-radius:3px;
-  color:var(--pergamino);
-  padding:9px 12px;
-  font-family:var(--serif-body);
-  font-size:14.5px;
-}
-.buscador-indice input::placeholder{color:rgba(239,230,210,0.4); font-style:italic;}
-
-nav.tabla-materias{
-  padding:0 14px;
-}
-
-.tm-parte{
-  margin-bottom:4px;
-}
-.tm-parte > a.tm-parte-titulo{
-  display:flex;
-  gap:10px;
-  align-items:baseline;
-  padding:10px 14px;
-  font-family:var(--serif-sc);
-  font-size:14.5px;
-  letter-spacing:0.05em;
-  color:var(--oro-claro);
-  border-radius:3px;
-  cursor:pointer;
-}
-.tm-parte > a.tm-parte-titulo:hover{background:rgba(196,164,94,0.12); text-decoration:none;}
-.tm-parte > a.tm-parte-titulo.activo{background:rgba(140,42,34,0.3); color:var(--pergamino);}
-.tm-parte-num{color:var(--bermellon-suave); font-family:var(--serif-display); font-style:italic; font-size:16px; flex-shrink:0;}
-
-ul.tm-articulos{
-  list-style:none;
-  margin:0 0 10px 18px;
-  border-left:1px solid rgba(196,164,94,0.25);
-  padding-left:14px;
-}
-ul.tm-articulos li a{
-  display:block;
-  padding:6px 10px;
-  font-size:14px;
-  color:rgba(239,230,210,0.78);
-  border-radius:3px;
-  line-height:1.4;
-}
-ul.tm-articulos li a:hover, ul.tm-articulos li a.activo{
-  background:rgba(140,42,34,0.25);
-  color:var(--pergamino);
-  text-decoration:none;
-}
-ul.tm-articulos li a.activo{border-left:2px solid var(--bermellon-suave); margin-left:-1px; padding-left:9px;}
-
-.indice-pie{
-  margin-top:26px;
-  padding:18px 28px 0;
-  border-top:1px solid rgba(196,164,94,0.25);
-  font-family:var(--serif-quote);
-  font-size:12px;
-  color:rgba(239,230,210,0.45);
-  text-align:center;
-  font-style:italic;
-}
-
-/* ============ CONTENIDO PRINCIPAL ============ */
-
-main{
-  flex:1;
-  min-width:0;
-  padding:0 0 120px;
-}
-
-.portada{
-  position:relative;
-  padding:110px 80px 90px;
-  text-align:center;
-  border-bottom:3px double var(--oro);
-  overflow:hidden;
-}
-.portada::after{
-  content:"";
-  position:absolute; inset:18px;
-  border:1px solid rgba(156,122,53,0.4);
-  pointer-events:none;
-}
-.portada .orla-superior{
-  font-family:var(--serif-display);
-  font-style:italic;
-  color:var(--oro);
-  font-size:15px;
-  letter-spacing:0.18em;
-  text-transform:uppercase;
-  margin-bottom:28px;
-}
-.portada .crismon{
-  font-size:40px;
-  color:var(--bermellon);
-  margin-bottom:24px;
-  letter-spacing:0.3em;
-}
-.portada h1{
-  font-family:var(--serif-display);
-  font-weight:700;
-  font-style:italic;
-  font-size:clamp(44px,7vw,84px);
-  line-height:1.05;
-  color:var(--tinta);
-  text-shadow:1px 1px 0 rgba(156,122,53,0.25);
-}
-.portada h1 small{
-  display:block;
-  font-family:var(--serif-sc);
-  font-style:normal;
-  font-weight:600;
-  font-size:clamp(16px,2vw,22px);
-  letter-spacing:0.22em;
-  color:var(--bermellon);
-  margin-top:18px;
-}
-.portada .subtitulo{
-  max-width:680px;
-  margin:34px auto 0;
-  font-family:var(--serif-quote);
-  font-style:italic;
-  font-size:20px;
-  color:var(--tinta-suave);
-  line-height:1.6;
-}
-.portada .lema{
-  margin-top:46px;
-  font-family:var(--serif-display);
-  font-size:19px;
-  font-style:italic;
-  color:var(--tinta);
-}
-.portada .lema span{display:block; font-family:var(--serif-sc); font-style:normal; font-size:12px; letter-spacing:0.12em; color:var(--oro); margin-top:8px;}
-
-.estadisticas-portada{
-  display:flex;
-  justify-content:center;
-  gap:54px;
-  margin-top:54px;
-  flex-wrap:wrap;
-}
-.estadisticas-portada div{text-align:center;}
-.estadisticas-portada .num{
-  font-family:var(--serif-display);
-  font-weight:700;
-  font-size:38px;
-  color:var(--bermellon);
-  display:block;
-}
-.estadisticas-portada .lbl{
-  font-family:var(--serif-sc);
-  font-size:11.5px;
-  letter-spacing:0.12em;
-  color:var(--tinta-suave);
-}
-
-/* ============ SECCIONES / PARTES ============ */
-
-.parte{
-  padding:70px 80px 10px;
-  scroll-margin-top:0px;
-}
-.parte-encabezado{
-  text-align:center;
-  margin-bottom:50px;
-  position:relative;
-}
-.parte-encabezado .numero-romano{
-  font-family:var(--serif-display);
-  font-style:italic;
-  font-weight:600;
-  font-size:17px;
-  color:var(--oro);
-  letter-spacing:0.1em;
-}
-.parte-encabezado h2{
-  font-family:var(--serif-display);
-  font-weight:700;
-  font-size:clamp(32px,4vw,50px);
-  margin-top:6px;
-  color:var(--tinta);
-}
-.parte-encabezado .descripcion-parte{
-  max-width:620px;
-  margin:16px auto 0;
-  font-family:var(--serif-quote);
-  font-style:italic;
-  color:var(--tinta-suave);
-  font-size:16.5px;
-}
-.divisor-orna{
-  text-align:center;
-  color:var(--oro);
-  font-size:20px;
-  letter-spacing:18px;
-  margin:18px 0 0;
-}
-
-/* ============ ARTÍCULOS ============ */
-
-.articulo{
-  max-width:760px;
-  margin:0 auto 64px;
-  scroll-margin-top:90px;
-  background:rgba(255,253,246,0.4);
-  border:1px solid rgba(156,122,53,0.3);
-  border-radius:2px;
-  padding:44px 52px;
-  box-shadow:var(--sombra);
-  position:relative;
-}
-.articulo::before{
-  content:"";
-  position:absolute;
-  top:8px; left:8px; right:8px; bottom:8px;
-  border:1px solid rgba(156,122,53,0.18);
-  pointer-events:none;
-}
-
-.articulo-etiqueta{
-  font-family:var(--serif-sc);
-  font-size:12.5px;
-  letter-spacing:0.12em;
-  color:var(--bermellon);
-  margin-bottom:6px;
-  display:block;
-}
-.articulo h3{
-  font-family:var(--serif-display);
-  font-weight:600;
-  font-style:italic;
-  font-size:clamp(24px,3vw,32px);
-  color:var(--tinta);
-  margin-bottom:24px;
-  line-height:1.25;
-}
-
-.capitular{
-  float:left;
-  font-family:var(--serif-display);
-  font-weight:700;
-  font-size:74px;
-  line-height:0.78;
-  color:var(--bermellon);
-  padding:6px 10px 0 0;
-  margin-top:2px;
-}
-
-.articulo p{
-  margin-bottom:16px;
-  text-align:justify;
-  hyphens:auto;
-  color:var(--tinta);
-}
-.articulo p:first-of-type::first-letter{
-  /* fallback, capitular real se inserta como span */
-}
-
-.articulo strong{color:var(--bermellon-suave); font-weight:600;}
-.articulo em{font-style:italic; color:var(--tinta-suave);}
-
-/* citas bíblicas */
-.cita-biblica{
-  margin:26px 0;
-  padding:20px 24px 20px 28px;
-  background:rgba(140,42,34,0.05);
-  border-left:4px solid var(--bermellon);
-  border-radius:0 3px 3px 0;
-  font-family:var(--serif-quote);
-}
-.cita-biblica p{
-  font-style:italic;
-  font-size:17.5px;
-  color:var(--tinta);
-  margin-bottom:8px;
-  text-align:left;
-}
-.cita-biblica cite{
-  display:block;
-  font-style:normal;
-  font-family:var(--serif-sc);
-  font-size:12.5px;
-  letter-spacing:0.08em;
-  color:var(--bermellon);
-  text-align:right;
-}
-
-/* citas patrísticas — estilo "sello/cinta" */
-.cita-padre{
-  margin:30px 0;
-  display:flex;
-  gap:18px;
-  background:linear-gradient(135deg, #fffdf6, #f6eed7);
-  border:1px solid var(--oro-claro);
-  border-radius:4px;
-  padding:22px 26px;
-  box-shadow:0 4px 14px rgba(156,122,53,0.18);
-  position:relative;
-}
-.cita-padre::before{
-  content:"";
-  position:absolute;
-  top:-1px; left:22px;
-  width:46px; height:14px;
-  background:var(--bermellon);
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);
-}
-.sello-padre{
-  flex-shrink:0;
-  width:62px; height:62px;
-  border-radius:50%;
-  border:2px solid var(--oro);
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--serif-sc);
-  font-size:11px;
-  color:var(--oro);
-  text-align:center;
-  line-height:1.15;
-  background:var(--pergamino);
-}
-.cita-padre-texto p{
-  font-family:var(--serif-quote);
-  font-style:italic;
-  font-size:16px;
-  color:var(--tinta-suave);
-  text-align:left;
-  margin-bottom:6px;
-}
-.cita-padre-texto p:nth-of-type(2){
-  font-style:normal;
-  font-size:16.5px;
-  color:var(--tinta);
-}
-.cita-padre-texto .fuente-padre{
-  font-family:var(--serif-sc);
-  font-size:12px;
-  letter-spacing:0.06em;
-  color:var(--tinta-suave);
-  font-style:normal;
-}
-.fuente-padre b{color:var(--bermellon-suave);}
-
-/* silogismos */
-.silogismo{
-  margin:30px 0;
-  border:1.5px solid var(--tinta);
-  border-radius:3px;
-  overflow:hidden;
-}
-.silogismo-cabecera{
-  background:var(--tinta);
-  color:var(--pergamino);
-  padding:10px 22px;
-  font-family:var(--serif-sc);
-  font-size:13px;
-  letter-spacing:0.1em;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.silogismo-cabecera .forma{color:var(--oro-claro); font-family:var(--serif-quote); font-style:italic; letter-spacing:0; font-size:12.5px;}
-.silogismo-cuerpo{
-  padding:22px 26px 24px;
-  background:rgba(255,253,246,0.6);
-}
-.silogismo-linea{
-  display:grid;
-  grid-template-columns:90px 1fr;
-  gap:14px;
-  padding:7px 0;
-  font-family:var(--serif-quote);
-  font-size:16px;
-  align-items:baseline;
-}
-.silogismo-linea .etiqueta{
-  font-family:var(--serif-sc);
-  font-size:12px;
-  letter-spacing:0.06em;
-  color:var(--bermellon);
-  text-align:right;
-  padding-top:2px;
-}
-.silogismo-linea.conclusion{
-  border-top:1px solid var(--oro);
-  margin-top:6px;
-  padding-top:14px;
-  font-weight:600;
-}
-.silogismo-linea.conclusion .etiqueta{color:var(--verde-sello);}
-
-/* objeciones estilo escolástico */
-.objeciones{
-  margin:30px 0;
-  background:rgba(51,36,22,0.03);
-  border:1px dashed rgba(140,42,34,0.4);
-  border-radius:4px;
-  padding:24px 28px;
-}
-.objeciones > h4{
-  font-family:var(--serif-sc);
-  font-size:14px;
-  letter-spacing:0.08em;
-  color:var(--bermellon);
-  margin-bottom:14px;
-}
-.objecion{margin-bottom:18px;}
-.objecion:last-child{margin-bottom:0;}
-.objecion .num-obj{
-  font-family:var(--serif-display);
-  font-style:italic;
-  font-weight:700;
-  color:var(--bermellon);
-  margin-right:6px;
-}
-.objecion p{display:inline; text-align:left;}
-.respuesta-obj{
-  margin-top:6px;
-  padding-left:22px;
-  border-left:2px solid var(--verde-sello);
-}
-.respuesta-obj .etiqueta-resp{
-  font-family:var(--serif-sc);
-  font-size:11.5px;
-  letter-spacing:0.08em;
-  color:var(--verde-sello);
-  display:block;
-  margin-bottom:3px;
-}
-
-/* síntesis / recuadro final de artículo */
-.sintesis{
-  margin-top:30px;
-  background:var(--tinta);
-  color:var(--pergamino-osc);
-  border-radius:4px;
-  padding:22px 26px;
-}
-.sintesis h4{
-  font-family:var(--serif-sc);
-  font-size:12.5px;
-  letter-spacing:0.1em;
-  color:var(--oro-claro);
-  margin-bottom:8px;
-}
-.sintesis p{color:var(--pergamino-osc); text-align:left; margin-bottom:0; font-size:16px;}
-
-/* lista numerada de fundamentos */
-.lista-fundamentos{
-  margin:20px 0 20px 0;
-  list-style:none;
-  counter-reset:fund;
-}
-.lista-fundamentos li{
-  counter-increment:fund;
-  position:relative;
-  padding:8px 0 8px 38px;
-  text-align:left;
-}
-.lista-fundamentos li::before{
-  content:counter(fund, upper-roman);
-  position:absolute;
-  left:0; top:8px;
-  font-family:var(--serif-display);
-  font-style:italic;
-  font-weight:700;
-  color:var(--oro);
-  font-size:15px;
-  width:28px;
-}
-
-/* tabla comparativa Padres */
-.tabla-padres-envoltura{
-  overflow-x:auto;
-  margin:26px 0;
-  border:1px solid var(--oro);
-  border-radius:4px;
-}
-table.tabla-padres{
-  width:100%;
-  border-collapse:collapse;
-  font-family:var(--serif-quote);
-  font-size:15px;
-  min-width:600px;
-}
-table.tabla-padres thead{background:var(--tinta); color:var(--pergamino);}
-table.tabla-padres th{
-  padding:12px 16px;
-  text-align:left;
-  font-family:var(--serif-sc);
-  font-size:12px;
-  letter-spacing:0.06em;
-  font-weight:600;
-}
-table.tabla-padres td{
-  padding:13px 16px;
-  border-top:1px solid rgba(156,122,53,0.25);
-  vertical-align:top;
-}
-table.tabla-padres tbody tr:nth-child(even){background:rgba(156,122,53,0.06);}
-table.tabla-padres td.nombre-padre{font-weight:600; color:var(--bermellon-suave); white-space:nowrap;}
-
-/* objeción mayor estilo "video duda" */
-.duda-mayor{
-  text-align:center;
-  margin:46px auto;
-  max-width:600px;
-}
-.duda-mayor .etiqueta-duda{
-  font-family:var(--serif-sc);
-  font-size:13px;
-  letter-spacing:0.12em;
-  color:var(--bermellon);
-}
-.duda-mayor p{
-  font-family:var(--serif-display);
-  font-style:italic;
-  font-size:22px;
-  text-align:center;
-  color:var(--tinta-suave);
-  margin-top:8px;
-}
-
-/* ============ NOTAS AL PIE / GLOSARIO ============ */
-.glosario-termino{
-  border-bottom:1px dotted var(--bermellon);
-  cursor:help;
-}
-
-footer.pie-tratado{
-  text-align:center;
-  padding:60px 40px;
-  border-top:3px double var(--oro);
-  margin-top:40px;
-}
-footer.pie-tratado .crismon{font-size:26px; color:var(--bermellon); margin-bottom:14px;}
-footer.pie-tratado p{
-  font-family:var(--serif-quote);
-  font-style:italic;
-  color:var(--tinta-suave);
-  font-size:15.5px;
-  max-width:520px;
-  margin:0 auto 6px;
-}
-footer.pie-tratado .sello-final{
-  margin-top:18px;
-  font-family:var(--serif-sc);
-  font-size:11px;
-  letter-spacing:0.14em;
-  color:var(--oro);
-}
-
-/* botón volver arriba */
-.volver-arriba{
-  position:fixed;
-  bottom:26px; right:26px;
-  width:50px; height:50px;
-  border-radius:50%;
-  background:var(--tinta);
-  color:var(--oro-claro);
-  border:1px solid var(--oro);
-  display:flex; align-items:center; justify-content:center;
-  font-size:20px;
-  cursor:pointer;
-  box-shadow:var(--sombra);
-  opacity:0;
-  pointer-events:none;
-  transition:opacity 0.3s ease, transform 0.3s ease;
-  z-index:40;
-}
-.volver-arriba.visible{opacity:1; pointer-events:auto;}
-.volver-arriba:hover{transform:translateY(-3px);}
-
-/* barra de progreso de lectura */
-.barra-progreso{
-  position:fixed;
-  top:0; left:0;
-  height:3px;
-  background:linear-gradient(90deg, var(--bermellon), var(--oro));
-  z-index:60;
-  width:0%;
-  transition:width 0.1s linear;
-}
-
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto;}
-  .volver-arriba, .barra-progreso{transition:none;}
-}
-
-/* ============ RESPONSIVE ============ */
-
-@media (max-width:980px){
-  aside.indice{
-    position:fixed;
-    left:0; top:0;
-    height:100vh;
-    width:300px;
-    transform:translateX(-100%);
-    transition:transform 0.3s ease;
-    z-index:45;
-  }
-  aside.indice.abierto{transform:translateX(0);}
-  .indice-toggle{display:flex;}
-  .parte, .portada{padding-left:28px; padding-right:28px;}
-  .articulo{padding:32px 24px;}
-}
-
-@media (max-width:600px){
-  body{font-size:16.5px;}
-  .portada{padding:90px 22px 60px;}
-  .portada h1{font-size:38px;}
-  .estadisticas-portada{gap:30px;}
-  .silogismo-linea{grid-template-columns:70px 1fr; font-size:15px;}
-  .cita-padre{flex-direction:column;}
-  .articulo h3{font-size:23px;}
-  .capitular{font-size:58px;}
-}
-
-/* overlay para cerrar indice en movil */
-.overlay-indice{
-  display:none;
-  position:fixed; inset:0;
-  background:rgba(0,0,0,0.4);
-  z-index:44;
-}
-.overlay-indice.visible{display:block;}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -796,7 +165,7 @@ footer.pie-tratado .sello-final{
 
     <div class="buscador-indice">
       <input type="text" id="buscadorIndice" placeholder="Buscar en el índice…" autocomplete="off">
-      <div id="sinResultadosIndice" style="display:none; margin-top:10px; font-family:var(--serif-quote); font-style:italic; font-size:12.5px; color:rgba(239,230,210,0.5); text-align:center;">Sin coincidencias</div>
+      <div id="sinResultadosIndice" style="display:none;margin-top:10px;font-family:var(--ds-sans);font-style:italic;font-size:12.5px;color:var(--ds-text-3);text-align:center">Sin coincidencias</div>
     </div>
 
     <nav class="tabla-materias" id="tablaMaterias" aria-label="Índice del tratado">
@@ -1642,7 +1011,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">TERTUL.<br>† c. 220</div>
           <div class="cita-padre-texto">
             <p>"Enimvero et pro anima eius orat, et refrigerium interim adpostulat ei, et in prima resurrectione consortium, et offert annuis diebus dormitionis eius."</p>
-            <p style="margin-top:10px;">— "En verdad, ora por su alma, y le pide entretanto refrigerio, y consorcio en la primera resurrección; y ofrece [el sacrificio] en el aniversario del día de su tránsito."</p>
+            <p style="margin-top:10px">— "En verdad, ora por su alma, y le pide entretanto refrigerio, y consorcio en la primera resurrección; y ofrece [el sacrificio] en el aniversario del día de su tránsito."</p>
             <span class="fuente-padre"><b>Tertuliano</b> — <em>De Monogamia</em>, cap. X, 5 (texto latino: ed. V. Bulhart, CSEL 76; trad. literal propia)</span>
           </div>
         </div>
@@ -1666,7 +1035,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">CIPRIAN.<br>† 258</div>
           <div class="cita-padre-texto">
             <p>"Aliud est ad veniam stare, aliud ad gloriam pervenire: aliud missum in carcerem non exire inde donec solvat novissimum quadrantem, aliud statim fidei et virtutis accipere mercedem: aliud pro peccatis longo dolore cruciatum emundari et purgari diu igne, aliud peccata omnia passione purgasse."</p>
-            <p style="margin-top:10px;">— "Una cosa es esperar el perdón, y otra llegar a la gloria; una, ser enviado a la cárcel y no salir de allí hasta pagar el último cuadrante, y otra recibir al instante la recompensa de la fe y la virtud; una, ser purificado y purgado largamente con el dolor del castigo por los pecados, y otra haber purgado todos los pecados con el padecimiento [del martirio]."</p>
+            <p style="margin-top:10px">— "Una cosa es esperar el perdón, y otra llegar a la gloria; una, ser enviado a la cárcel y no salir de allí hasta pagar el último cuadrante, y otra recibir al instante la recompensa de la fe y la virtud; una, ser purificado y purgado largamente con el dolor del castigo por los pecados, y otra haber purgado todos los pecados con el padecimiento [del martirio]."</p>
             <span class="fuente-padre"><b>San Cipriano</b> — <em>Epístola LV (Ad Antonianum / Ad clerum), 20</em> — texto latino según ed. Fell-Pearson (1682); trad. literal propia</span>
           </div>
         </div>
@@ -1691,7 +1060,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">CIRILO<br>HIEROS.<br>† 386</div>
           <div class="cita-padre-texto">
             <p>"Then we make mention also of those who have already fallen asleep: first, the patriarchs, prophets, apostles, and martyrs [...] then on behalf also of the holy fathers and bishops who have already fallen asleep, and, to sum up, of all who have already fallen asleep amongst us, believing that it will be a very great benefit to the souls of those for whom the supplication is put up, while that holy and most awesome sacrifice is set forth."</p>
-            <p style="margin-top:10px;">— "Después hacemos mención también de los que ya se durmieron: primero, de los patriarcas, profetas, apóstoles y mártires [...] luego también por los santos padres y obispos ya difuntos, y, en suma, por todos los que entre nosotros ya se han dormido, creyendo que será de grandísimo provecho para las almas de aquellos por quienes se eleva la súplica, mientras está presente sobre el altar aquel santo y tremendo sacrificio."</p>
+            <p style="margin-top:10px">— "Después hacemos mención también de los que ya se durmieron: primero, de los patriarcas, profetas, apóstoles y mártires [...] luego también por los santos padres y obispos ya difuntos, y, en suma, por todos los que entre nosotros ya se han dormido, creyendo que será de grandísimo provecho para las almas de aquellos por quienes se eleva la súplica, mientras está presente sobre el altar aquel santo y tremendo sacrificio."</p>
             <span class="fuente-padre"><b>San Cirilo de Jerusalén</b> — <em>Catequesis Mistagógica V</em>, 9 — trad. inglesa de dominio público E. H. Gifford, <em>NPNF</em> 2ª serie, vol. VII (1894); versión española literal propia</span>
           </div>
         </div>
@@ -1715,7 +1084,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">CRISÓST.<br>† 407</div>
           <div class="cita-padre-texto">
             <p>"Let us weep for these; let us assist them according to our power; let us think of some assistance for them, small though it be, yet still let us assist them. How and in what way? By praying and entreating others to make prayers for them, by continually giving to the poor on their behalf. [...] Not in vain did the Apostles order that remembrance should be made of the dead in the dreadful Mysteries. They know that great gain resulteth to them, great benefit."</p>
-            <p style="margin-top:10px;">— "Lloremos por ellos; ayudémoslos según nuestras fuerzas; pensemos en algún auxilio para ellos, por pequeño que sea, pero ayudémoslos de todos modos. ¿Cómo y de qué manera? Orando y pidiendo a otros que oren por ellos, dando limosna continuamente a los pobres en su nombre. [...] No en vano ordenaron los Apóstoles que se hiciera memoria de los difuntos en los tremendos Misterios. Saben que de ello resulta para ellos gran provecho, gran beneficio."</p>
+            <p style="margin-top:10px">— "Lloremos por ellos; ayudémoslos según nuestras fuerzas; pensemos en algún auxilio para ellos, por pequeño que sea, pero ayudémoslos de todos modos. ¿Cómo y de qué manera? Orando y pidiendo a otros que oren por ellos, dando limosna continuamente a los pobres en su nombre. [...] No en vano ordenaron los Apóstoles que se hiciera memoria de los difuntos en los tremendos Misterios. Saben que de ello resulta para ellos gran provecho, gran beneficio."</p>
             <span class="fuente-padre"><b>San Juan Crisóstomo</b> — <em>Homilía III sobre la Epístola a los Filipenses</em> — trad. inglesa de dominio público, <em>NPNF</em> 1ª serie, vol. XIII (ed. Philip Schaff); versión española literal propia</span>
           </div>
         </div>
@@ -1738,7 +1107,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">AMBROS.<br>† 397</div>
           <div class="cita-padre-texto">
             <p>"Da requiem perfectam servo tuo Theodosio, requiem illam, quam praeparasti sanctis tuis."</p>
-            <p style="margin-top:10px;">— "Concede el descanso perfecto a tu siervo Teodosio, aquel descanso que has preparado para tus santos."</p>
+            <p style="margin-top:10px">— "Concede el descanso perfecto a tu siervo Teodosio, aquel descanso que has preparado para tus santos."</p>
             <span class="fuente-padre"><b>San Ambrosio</b> — <em>De Obitu Theodosii</em>, 36 — texto latino según Migne, <em>PL</em> 16; trad. literal propia</span>
           </div>
         </div>
@@ -1761,7 +1130,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">AGUST.<br>† 430</div>
           <div class="cita-padre-texto">
             <p>"Nor can it be denied that the souls of the dead are benefited by the piety of their living friends, who offer the sacrifice of the Mediator, or give alms in the church on their behalf. But these services are of advantage only to those who during their lives have earned such merit, that services of this kind can help them."</p>
-            <p style="margin-top:10px;">— "Tampoco puede negarse que las almas de los difuntos reciben beneficio de la piedad de sus amigos vivos, que ofrecen el sacrificio del Mediador, o dan limosna en la Iglesia en su favor. Pero estos servicios solo aprovechan a aquellos que, mientras vivían, merecieron que tales servicios pudieran ayudarles."</p>
+            <p style="margin-top:10px">— "Tampoco puede negarse que las almas de los difuntos reciben beneficio de la piedad de sus amigos vivos, que ofrecen el sacrificio del Mediador, o dan limosna en la Iglesia en su favor. Pero estos servicios solo aprovechan a aquellos que, mientras vivían, merecieron que tales servicios pudieran ayudarles."</p>
             <span class="fuente-padre"><b>San Agustín</b> — <em>Enchiridion ad Laurentium</em>, cap. 110 — trad. inglesa de dominio público J. F. Shaw (1887); versión española literal propia</span>
           </div>
         </div>
@@ -1770,7 +1139,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">AGUST.<br>† 430</div>
           <div class="cita-padre-texto">
             <p>"Qui hoc opinantur, nullas poenas nisi purgatorias uolunt esse post mortem [...] Nos uero etiam in hac quidem mortali uita esse quasdam poenas purgatorias confitemur." [...] "Purgatorias autem poenas nullas futuras opinetur, nisi ante illud ultimum tremendumque iudicium."</p>
-            <p style="margin-top:10px;">— "Los que esto opinan [los platónicos], sostienen que no hay penas después de la muerte sino purgatorias [...] Nosotros, en cambio, confesamos que también en esta vida mortal existen ciertas penas purgatorias." [...] "Que nadie piense que habrá penas purgatorias, sino antes de aquel juicio final y tremendo."</p>
+            <p style="margin-top:10px">— "Los que esto opinan [los platónicos], sostienen que no hay penas después de la muerte sino purgatorias [...] Nosotros, en cambio, confesamos que también en esta vida mortal existen ciertas penas purgatorias." [...] "Que nadie piense que habrá penas purgatorias, sino antes de aquel juicio final y tremendo."</p>
             <span class="fuente-padre"><b>San Agustín</b> — <em>De Civitate Dei</em>, XXI, 13 y 16 — texto latino según ed. crítica (thelatinlibrary.com, dominio público); trad. literal propia</span>
           </div>
         </div>
@@ -1803,7 +1172,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">GREGOR.<br>† 604</div>
           <div class="cita-padre-texto">
             <p>"By which sayings it is plain, that in such state as a man departeth out of this life, in the same he is presented in judgment before God. But yet we must believe that before the day of judgment there is a Purgatory fire for certain small sins: because our Saviour saith, that he which speaketh blasphemy against the Holy Ghost, that it shall not be forgiven him, neither in this world, nor in the world to come: out of which sentence we learn, that some sins may be forgiven in this world, and some other in the world to come."</p>
-            <p style="margin-top:10px;">— "Por estas palabras es claro que, en el estado en que el hombre sale de esta vida, en ese mismo es presentado a juicio ante Dios. Pero hemos de creer que antes del día del juicio existe un fuego de Purgatorio para ciertos pecados leves: porque nuestro Salvador dice que quien hable blasfemia contra el Espíritu Santo, no le será perdonado ni en este mundo ni en el venidero: de cuya sentencia aprendemos que algunos pecados pueden ser perdonados en este mundo, y algunos otros en el venidero."</p>
+            <p style="margin-top:10px">— "Por estas palabras es claro que, en el estado en que el hombre sale de esta vida, en ese mismo es presentado a juicio ante Dios. Pero hemos de creer que antes del día del juicio existe un fuego de Purgatorio para ciertos pecados leves: porque nuestro Salvador dice que quien hable blasfemia contra el Espíritu Santo, no le será perdonado ni en este mundo ni en el venidero: de cuya sentencia aprendemos que algunos pecados pueden ser perdonados en este mundo, y algunos otros en el venidero."</p>
             <span class="fuente-padre"><b>San Gregorio Magno</b> — <em>Diálogos</em>, Libro IV, cap. XXXIX — trad. inglesa de dominio público, P. W. (1608), reed. E. G. Gardner (1911); versión española literal propia</span>
           </div>
         </div>
@@ -1831,7 +1200,7 @@ footer.pie-tratado .sello-final{
           <div class="sello-padre">ORÍGENES<br>† c. 253</div>
           <div class="cita-padre-texto">
             <p>"...it is a purificatory fire which is brought upon the world, and probably also on each one of those who stand in need of chastisement by the fire and healing at the same time, seeing it burns indeed, but does not consume, those who are without a material body [...] and which burns and consumes those who by their actions, words, and thoughts have built up wood, or hay, or stubble, in that which is figuratively termed a building."</p>
-            <p style="margin-top:10px;">— "...es un fuego purificador el que se trae sobre el mundo, y probablemente también sobre cada uno de los que necesitan a la vez castigo por el fuego y curación, ya que arde, en efecto, pero no consume a quienes carecen de cuerpo material [...] y arde y consume a quienes, por sus acciones, palabras y pensamientos, han edificado madera, heno o paja sobre aquello que figuradamente se llama edificio."</p>
+            <p style="margin-top:10px">— "...es un fuego purificador el que se trae sobre el mundo, y probablemente también sobre cada uno de los que necesitan a la vez castigo por el fuego y curación, ya que arde, en efecto, pero no consume a quienes carecen de cuerpo material [...] y arde y consume a quienes, por sus acciones, palabras y pensamientos, han edificado madera, heno o paja sobre aquello que figuradamente se llama edificio."</p>
             <span class="fuente-padre"><b>Orígenes</b> — <em>Contra Celsum</em>, Libro V, cap. 15 — trad. inglesa de dominio público, <em>Ante-Nicene Fathers</em>, vol. IV (ed. Roberts-Donaldson, 1885); versión española literal propia</span>
           </div>
         </div>
@@ -2206,7 +1575,7 @@ footer.pie-tratado .sello-final{
             ausencia de un término técnico no equivale a la ausencia de la realidad que ese término
             nombra.</p>
           </div>
-          <div class="respuesta-obj" style="margin-top:14px;">
+          <div class="respuesta-obj" style="margin-top:14px">
             <span class="etiqueta-resp">Segunda precisión —</span>
             <p>Como se ha mostrado extensamente en la Parte Primera de este tratado, la realidad
             misma —un estado de purificación temporal, distinto del cielo y del infierno, en el que
@@ -2237,7 +1606,7 @@ footer.pie-tratado .sello-final{
             no invalida la doctrina misma, del mismo modo que el abuso financiero de algunos
             predicadores televisivos contemporáneos no invalida la doctrina cristiana de la limosna.</p>
           </div>
-          <div class="respuesta-obj" style="margin-top:14px;">
+          <div class="respuesta-obj" style="margin-top:14px">
             <span class="etiqueta-resp">Sobre la cronología —</span>
             <p>Como demuestra exhaustivamente la Parte Segunda de este tratado, el testimonio
             patrístico de la purificación post mortem y de la utilidad de la oración por los

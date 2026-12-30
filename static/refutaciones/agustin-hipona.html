@@ -4,223 +4,179 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agustín de Hipona — El Corazón Inquieto</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --tinta:#0D0B08; --tinta-media:#1A1510; --tinta-suave:#261E16;
-  --terracota:#7A2E1A; --terracota-viva:#A33E24; --terracota-suave:#C4614A;
-  --arena:#E8D5B0; --arena-clara:#F7F2E8; --arena-oscura:#C9B88A;
-  --oro:#C49A3C; --oro-claro:#E0BC68; --oro-palido:#F5E8C0;
-  --blanco:#FAF6EE; --gris-calido:#8A7A68;
-  --borde:rgba(196,154,60,0.18); --borde-fuerte:rgba(196,154,60,0.45);
+:root { --tinta: var(--ds-text); --tinta-media: var(--ds-text); --tinta-suave: var(--ds-text); --terracota: var(--ds-red-text); --terracota-viva: var(--ds-red-text); --terracota-suave: var(--ds-red-text); --arena: var(--ds-text); --arena-clara: var(--ds-text); --arena-oscura: var(--ds-text-2); --oro: var(--ds-accent-text); --oro-claro: var(--ds-accent-text); --oro-palido: var(--ds-text); --blanco: var(--ds-text); --gris-calido: var(--ds-text-3); --borde: var(--ds-ghost); --borde-fuerte: var(--ds-accent-text); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-sans); font-size: 18px; line-height: 1.85; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--ds-border-strong); }
+::-webkit-scrollbar-thumb { background: var(--ds-accent-solid); border-radius: var(--ds-r-s); }
+#progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--ds-accent-solid); z-index: 2000; width: 0%; transition: width 0.1s; }
+#navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 56px; background: var(--ds-surface); border-bottom: 1px solid var(--ds-accent-line); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; backdrop-filter: blur(16px); }
+.nav-brand { font-family: var(--ds-sans); font-size: 0.85rem; font-weight: 600; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: none; }
+.nav-brand em { color: var(--ds-text); font-style: normal; font-weight: 400; }
+#hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+#hamburger span { display: block; width: 24px; height: 2px; background: var(--ds-accent-solid); }
+#sidebar { position: fixed; top: 56px; left: 0; width: 268px; height: calc(100vh - 56px); background: var(--ds-surface); border-right: 1px solid var(--ds-accent-line); overflow-y: auto; z-index: 900; padding: 1.2rem 0; transition: transform 0.35s cubic-bezier(.4,0,.2,1); }
+#sidebar::-webkit-scrollbar { width: 3px; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--ds-accent-tint); }
+.sb-cat { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); padding: 0.85rem 1.35rem 0.35rem; border-top: 1px solid var(--ds-accent-line); margin-top: 0.4rem; }
+.sb-cat:first-child { border-top: none; margin-top: 0; }
+.sb-a { display: block; padding: 0.38rem 1.35rem; color: var(--ds-text-3); font-family: var(--ds-sans); font-size: 0.82rem; font-weight: 400; letter-spacing: 0.03em; border-left: 2px solid transparent; transition: all 0.2s; cursor: pointer; text-decoration: none; }
+.sb-a:hover, .sb-a.act { color: var(--ds-text); border-left-color: var(--ds-accent-solid); background: var(--ds-accent-tint); padding-left: 1.6rem; }
+.sb-a.act { color: var(--ds-accent-text); font-weight: 600; }
+#main { margin-left: 268px; padding-top: 56px; }
+.heart-css { position: relative; display: inline-block; width: 1em; height: 1em; transform: rotate(-45deg); }
+.heart-css::before, .heart-css::after { content: ''; position: absolute; width: 1em; height: 1em; background: currentColor; border-radius: 50%; }
+.heart-css::before { top: 0; left: 0; }
+.heart-css::after { top: 0; left: 0.5em; }
+#hero { min-height: 100vh; background: var(--ds-surface); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.hero-africa { position: absolute; inset: 0; background: none; pointer-events: none; }
+.hero-flame-wrap { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-52%); pointer-events: none; user-select: none; }
+.hero-flame { width: 320px; height: 320px; position: relative; opacity: 0.055; animation: none; }
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--tinta);color:var(--arena);font-family:'Lora',Georgia,serif;font-size:18px;line-height:1.85;overflow-x:hidden;}
-::-webkit-scrollbar{width:5px;}
-::-webkit-scrollbar-track{background:var(--tinta);}
-::-webkit-scrollbar-thumb{background:var(--oro);border-radius:3px;}
-
-/* PROGRESS */
-#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--terracota),var(--oro));z-index:2000;width:0%;transition:width 0.1s;}
-
-/* NAV */
-#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:56px;background:rgba(13,11,8,0.97);border-bottom:1px solid var(--borde);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;backdrop-filter:blur(16px);}
-.nav-brand{font-family:'Cinzel',serif;font-size:0.85rem;font-weight:600;color:var(--oro);letter-spacing:0.12em;text-transform:uppercase;}
-.nav-brand em{color:var(--arena);font-style:normal;font-weight:400;}
-#hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
-#hamburger span{display:block;width:24px;height:2px;background:var(--oro);}
-
-/* SIDEBAR */
-#sidebar{position:fixed;top:56px;left:0;width:268px;height:calc(100vh - 56px);background:var(--tinta-media);border-right:1px solid var(--borde);overflow-y:auto;z-index:900;padding:1.2rem 0;transition:transform 0.35s cubic-bezier(.4,0,.2,1);}
-#sidebar::-webkit-scrollbar{width:3px;}
-#sidebar::-webkit-scrollbar-thumb{background:var(--oro);}
-.sb-cat{font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:600;letter-spacing:0.28em;text-transform:uppercase;color:var(--oro);padding:0.85rem 1.35rem 0.35rem;border-top:1px solid var(--borde);margin-top:0.4rem;}
-.sb-cat:first-child{border-top:none;margin-top:0;}
-.sb-a{display:block;padding:0.38rem 1.35rem;color:var(--gris-calido);font-family:'Barlow Condensed',sans-serif;font-size:0.82rem;font-weight:400;letter-spacing:0.03em;border-left:3px solid transparent;transition:all 0.2s;cursor:pointer;text-decoration:none;}
-.sb-a:hover,.sb-a.act{color:var(--arena);border-left-color:var(--oro);background:rgba(196,154,60,0.07);padding-left:1.6rem;}
-.sb-a.act{color:var(--oro-claro);font-weight:600;}
-
-/* MAIN */
-#main{margin-left:268px;padding-top:56px;}
-
-/* CORAZÓN CSS */
-.heart-css{position:relative;display:inline-block;width:1em;height:1em;transform:rotate(-45deg);}
-.heart-css::before,.heart-css::after{content:'';position:absolute;width:1em;height:1em;background:currentColor;border-radius:50%;}
-.heart-css::before{top:0;left:0;}
-.heart-css::after{top:0;left:0.5em;}
-
-/* HERO */
-#hero{min-height:100vh;background:var(--tinta);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
-
-.hero-africa{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(122,46,26,0.25) 0%,transparent 60%),radial-gradient(ellipse at 75% 30%,rgba(196,154,60,0.08) 0%,transparent 50%);pointer-events:none;}
-
-/* Corazón en llamas gigante como marca de agua */
-.hero-flame-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);pointer-events:none;user-select:none;}
-.hero-flame{width:320px;height:320px;position:relative;opacity:0.055;animation:latido 4s ease-in-out infinite;}
-@keyframes latido{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
-.hero-flame::before,.hero-flame::after{content:'';position:absolute;width:200px;height:200px;background:var(--terracota);border-radius:50%;}
-.hero-flame::before{bottom:0;left:0;}
-.hero-flame::after{bottom:0;left:100px;}
-.hero-flame-center{position:absolute;bottom:0;left:50%;transform:translateX(-50%) rotate(45deg);width:180px;height:180px;background:var(--terracota);}
-.llama{position:absolute;bottom:160px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:120px solid var(--oro);border-radius:50%;opacity:0.6;filter:blur(4px);animation:llamear 3s ease-in-out infinite;}
-@keyframes llamear{0%,100%{transform:translateX(-50%) scaleX(1);opacity:0.6;}33%{transform:translateX(-52%) scaleX(0.88);opacity:0.8;}66%{transform:translateX(-48%) scaleX(1.1);opacity:0.5;}}
-
-.hero-content{position:relative;z-index:2;text-align:center;max-width:860px;padding:2rem;animation:sube 1.2s ease both;}
-@keyframes sube{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:translateY(0);}}
-
-.hero-cejas{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--oro);margin-bottom:1.8rem;display:flex;align-items:center;justify-content:center;gap:1rem;}
-.hero-cejas::before,.hero-cejas::after{content:'';width:44px;height:1px;background:var(--oro);opacity:0.45;}
-
-.hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(2.2rem,5.5vw,5rem);font-weight:900;line-height:1.05;color:var(--arena-clara);margin-bottom:0.4rem;letter-spacing:-0.01em;}
-.hero-title .t{color:var(--terracota-suave);}
-
-.hero-sub{font-family:'Cinzel',serif;font-size:clamp(0.85rem,1.8vw,1.15rem);font-weight:400;color:var(--gris-calido);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:2rem;}
-
-.hero-fechas{font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;color:var(--oro);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:2.5rem;}
-
-.hero-motto{font-size:1.1rem;font-style:italic;color:rgba(232,213,176,0.7);max-width:580px;margin:0 auto 2.5rem;border-left:3px solid var(--terracota);padding-left:1.3rem;text-align:left;line-height:1.72;}
-
-.hero-scroll{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--oro);cursor:pointer;text-decoration:none;animation:bajar 2.2s ease-in-out infinite;}
-@keyframes bajar{0%,100%{transform:translateY(0);}50%{transform:translateY(7px);}}
-
-/* BANDA ESTADÍSTICA */
-.stat-band{display:grid;grid-template-columns:repeat(4,1fr);background:var(--terracota);padding:2.5rem 3rem;}
-.stat-n{font-family:'Cinzel Decorative',serif;font-size:2.8rem;font-weight:700;color:var(--arena-clara);line-height:1;margin-bottom:0.2rem;}
-.stat-l{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,213,176,0.55);}
-.stat-item{text-align:center;}
-
-/* SECCIONES */
-.sec{padding:5rem 4.5rem;position:relative;}
-.sec.alt{background:var(--tinta-media);}
-.sec-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;color:var(--oro);margin-bottom:0.7rem;}
-.sec-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--arena-clara);line-height:1.15;margin-bottom:0.85rem;}
-.sec-title .t{color:var(--terracota-suave);}
-.sec-rule{width:52px;height:2px;background:linear-gradient(90deg,var(--terracota),var(--oro));margin-bottom:0;}
-.sec-header{margin-bottom:2.8rem;}
-
-/* PROSA */
-.prosa{max-width:740px;font-size:1.02rem;color:rgba(232,213,176,0.82);line-height:1.92;}
-.prosa p{margin-bottom:1.3rem;}
-.prosa strong{color:var(--oro-claro);font-weight:600;}
-.prosa em{color:rgba(232,213,176,0.92);}
-
-/* DOS COLUMNAS */
-.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-
-/* TIMELINE */
-.linea{position:relative;padding-left:2.5rem;margin-top:2rem;}
-.linea::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--terracota),var(--oro),transparent);}
-.li{position:relative;padding-bottom:2.5rem;opacity:0;transform:translateX(-16px);transition:all 0.5s ease;}
-.li.vis{opacity:1;transform:translateX(0);}
-.li-dot{position:absolute;left:-2.85rem;top:0.38rem;width:13px;height:13px;border-radius:50%;background:var(--tinta);border:2px solid var(--oro);transition:all 0.3s;}
-.li:hover .li-dot{background:var(--oro);box-shadow:0 0 10px var(--oro);}
-.li-year{font-family:'Cinzel',serif;font-size:1.45rem;font-weight:700;color:var(--oro);margin-bottom:0.2rem;line-height:1;}
-.li-ev{font-family:'Lora',serif;font-size:1.05rem;font-weight:600;color:var(--arena-clara);margin-bottom:0.5rem;}
-.li-txt{font-size:0.95rem;color:rgba(232,213,176,0.72);line-height:1.82;max-width:660px;}
-.li-tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;background:rgba(122,46,26,0.25);color:var(--terracota-suave);border:1px solid rgba(122,46,26,0.5);border-radius:2px;padding:0.18rem 0.55rem;margin-bottom:0.45rem;}
-
-/* CITA */
-.cita{margin:3rem 0;padding:2rem 2.8rem 2rem 3rem;background:rgba(122,46,26,0.12);border:1px solid rgba(196,154,60,0.2);position:relative;}
-.cita::before{content:'\275D';position:absolute;top:-0.9rem;left:1.8rem;font-size:3.2rem;color:var(--oro);font-family:'Cinzel Decorative',serif;line-height:1;}
-.cita p{font-family:'Lora',serif;font-size:clamp(1rem,1.8vw,1.3rem);font-style:italic;color:var(--arena-clara);line-height:1.72;margin-bottom:0.85rem;}
-.cita cite{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-style:normal;color:var(--oro);letter-spacing:0.14em;text-transform:uppercase;font-weight:600;}
-
-/* RESALTE */
-.hl{background:rgba(122,46,26,0.15);border-left:4px solid var(--terracota);padding:1.35rem 1.75rem;margin:1.7rem 0;border-radius:0 2px 2px 0;}
-.hl-t{font-family:'Cinzel',serif;font-size:0.95rem;font-weight:700;color:var(--terracota-suave);margin-bottom:0.42rem;}
-.hl p{font-size:0.92rem;color:rgba(232,213,176,0.78);line-height:1.78;}
-
-/* CARDS */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:1.5rem;margin-top:2rem;}
-.card{background:rgba(255,255,255,0.025);border:1px solid var(--borde);padding:1.85rem 1.7rem;position:relative;transition:all 0.3s;opacity:0;transform:translateY(16px);}
-.card.vis{opacity:1;transform:translateY(0);}
-.card:hover{border-color:var(--oro-claro);background:rgba(196,154,60,0.05);transform:translateY(-3px);box-shadow:0 8px 26px rgba(122,46,26,0.18);}
-.card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--terracota),var(--oro));opacity:0;transition:opacity 0.3s;}
-.card:hover::after{opacity:1;}
-.card-t{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:700;color:var(--arena-clara);margin-bottom:0.3rem;}
-.card-s{font-family:'Barlow Condensed',sans-serif;font-size:0.63rem;color:var(--oro);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:0.72rem;}
-.card-p{font-size:0.91rem;color:rgba(232,213,176,0.68);line-height:1.78;}
-
-/* PILARES */
-.pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:2px;margin-top:2rem;background:rgba(196,154,60,0.07);}
-.pilar{background:var(--tinta);padding:2.2rem 1.9rem;transition:all 0.3s;opacity:0;transform:translateY(12px);}
-.sec.alt .pilar{background:var(--tinta-media);}
-.pilar.vis{opacity:1;transform:translateY(0);}
-.pilar:hover{background:rgba(122,46,26,0.12);}
-.pilar-n{font-family:'Cinzel Decorative',serif;font-size:2.8rem;font-weight:700;color:rgba(196,154,60,0.13);line-height:1;margin-bottom:0.4rem;transition:color 0.3s;}
-.pilar:hover .pilar-n{color:rgba(196,154,60,0.3);}
-.pilar-t{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--arena-clara);margin-bottom:0.6rem;}
-.pilar-p{font-size:0.89rem;color:rgba(232,213,176,0.64);line-height:1.78;}
-
-/* SCHEMA */
-.schema{background:rgba(196,154,60,0.04);border:1px solid var(--borde-fuerte);padding:2.4rem 2.8rem;margin:2.4rem 0;position:relative;}
-.schema-lbl{position:absolute;top:-0.6rem;left:1.4rem;background:var(--tinta);padding:0 0.6rem;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--oro);}
-.sec.alt .schema-lbl{background:var(--tinta-media);}
-.schema-t{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:var(--oro-claro);margin-bottom:0.9rem;}
-.schema-b{font-size:0.96rem;color:rgba(232,213,176,0.8);line-height:1.88;}
-.schema-b p{margin-bottom:0.88rem;}
-.schema-b strong{color:var(--oro-claro);}
-
-/* TABLA */
-.tabla{width:100%;border-collapse:collapse;margin-top:2rem;}
-.tabla th{text-align:left;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--oro);padding:0.7rem 1rem;border-bottom:1px solid var(--borde-fuerte);}
-.tabla td{padding:0.95rem 1rem;font-size:0.89rem;color:rgba(232,213,176,0.75);border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.72;}
-.tabla tr:hover td{background:rgba(122,46,26,0.1);color:var(--arena);}
-.tabla td:first-child{font-family:'Cinzel',serif;font-size:0.95rem;font-weight:600;color:var(--arena-clara);}
-.badge{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:0.57rem;font-weight:600;padding:0.17rem 0.48rem;border-radius:2px;text-transform:uppercase;letter-spacing:0.1em;}
-.bt{background:rgba(122,46,26,0.25);color:#D47A5A;border:1px solid rgba(122,46,26,0.5);}
-.bg{background:rgba(196,154,60,0.15);color:var(--oro);border:1px solid rgba(196,154,60,0.35);}
-.bw{background:rgba(255,255,255,0.07);color:#999;border:1px solid rgba(255,255,255,0.14);}
-
-/* BAND ESPECIAL */
-.conf-band{background:var(--arena-oscura);padding:3.5rem 4.5rem;display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:center;}
-.conf-word{font-family:'Cinzel Decorative',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;color:var(--tinta);line-height:1.05;letter-spacing:-0.01em;}
-.conf-word em{display:block;font-size:0.28em;font-style:normal;font-weight:400;color:rgba(13,11,8,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.3rem;font-family:'Barlow Condensed',sans-serif;}
-.conf-def{font-family:'Lora',serif;font-size:1.08rem;color:var(--tinta);line-height:1.82;}
-.conf-def strong{font-weight:700;}
-
-/* DIVISOR */
-.div-corazon{text-align:center;padding:1.5rem 0;font-size:1.2rem;color:rgba(196,154,60,0.18);letter-spacing:0.8em;user-select:none;font-family:'Barlow Condensed',sans-serif;}
-
-/* FINAL */
-.final-sec{background:var(--tinta);padding:6rem 4.5rem;text-align:center;position:relative;overflow:hidden;}
-.final-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(122,46,26,0.1) 0%,transparent 65%);pointer-events:none;}
-.final-corazon{width:80px;height:80px;position:relative;margin:0 auto 2rem;transform:rotate(-45deg);animation:latido 4s ease-in-out infinite;}
-.final-corazon::before,.final-corazon::after{content:'';position:absolute;width:80px;height:80px;background:var(--terracota);border-radius:50%;}
-.final-corazon::before{top:0;left:0;}
-.final-corazon::after{top:0;left:40px;}
-.final-corazon-center{position:absolute;bottom:0;left:0;width:80px;height:80px;background:var(--terracota);}
-.rip{font-family:'Cinzel',serif;font-size:clamp(1.3rem,2.8vw,2.2rem);font-weight:600;color:var(--oro);margin-bottom:0.5rem;position:relative;z-index:2;}
-.rip-s{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;letter-spacing:0.42em;text-transform:uppercase;color:rgba(232,213,176,0.25);position:relative;z-index:2;}
-.rip-lat{font-family:'Lora',serif;font-size:0.95rem;font-style:italic;color:rgba(232,213,176,0.35);position:relative;z-index:2;margin-top:0.3rem;}
-
-footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1.7rem 4.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
-.ft-b{font-family:'Cinzel',serif;font-size:0.9rem;color:var(--oro);font-weight:600;letter-spacing:0.06em;}
-.ft-c{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;color:rgba(232,213,176,0.25);}
-
-#overlay{display:none;position:fixed;inset:0;top:56px;background:rgba(0,0,0,0.7);z-index:800;}
-#overlay.vis{display:block;}
-
-@media(max-width:920px){
-  #sidebar{transform:translateX(-100%);}
-  #sidebar.open{transform:translateX(0);}
-  #main{margin-left:0;}
-  #hamburger{display:flex;}
-  .sec{padding:3.5rem 1.75rem;}
-  .dos-col{grid-template-columns:1fr;gap:2rem;}
-  .stat-band{grid-template-columns:repeat(2,1fr);padding:2rem 1.5rem;gap:2rem;}
-  .conf-band{grid-template-columns:1fr;padding:2.5rem 1.75rem;gap:1.5rem;}
-  footer{padding:1.5rem 1.75rem;}
-  .final-sec{padding:4rem 1.75rem;}
+.hero-flame::before, .hero-flame::after { content: ''; position: absolute; width: 200px; height: 200px; background: var(--ds-surface); border-radius: 50%; }
+.hero-flame::before { bottom: 0; left: 0; }
+.hero-flame::after { bottom: 0; left: 100px; }
+.hero-flame-center { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) rotate(45deg); width: 180px; height: 180px; background: var(--ds-surface); }
+.llama { position: absolute; bottom: 160px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 2px solid transparent; border-right: 2px solid transparent; border-bottom: 1px solid var(--ds-accent-line); border-radius: 50%; opacity: 0.6; filter: blur(4px); animation: none; }
+@keyframes llamear {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.6; }
+  33% { transform: translateX(-52%) scaleX(0.88); opacity: 0.8; }
+  66% { transform: translateX(-48%) scaleX(1.1); opacity: 0.5; }
 }
-@media(max-width:540px){
-  .pilares{grid-template-columns:1fr;}
-  .cards{grid-template-columns:1fr;}
-  .stat-band{grid-template-columns:1fr 1fr;}
-  .hero-flame-wrap{display:none;}
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 860px; padding: 2rem; animation: sube 1.2s ease both; }
+@keyframes sube {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-cejas { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 1.8rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.hero-cejas::before, .hero-cejas::after { content: ''; width: 44px; height: 1px; background: var(--ds-accent-solid); opacity: 0.45; }
+.hero-title { font-family: var(--ds-sans); font-size: var(--ds-h1); font-weight: 650; line-height: 1.05; color: var(--ds-text); margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+.hero-title .t { color: var(--ds-accent-text); }
+.hero-sub { font-family: var(--ds-sans); font-size: clamp(0.85rem,1.8vw,1.15rem); font-weight: 400; color: var(--ds-text-3); letter-spacing: .04em; text-transform: none; margin-bottom: 2rem; }
+.hero-fechas { font-family: var(--ds-sans); font-size: 0.8rem; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2.5rem; }
+.hero-motto { font-size: 1.1rem; font-style: italic; color: var(--ds-text-2); max-width: 580px; margin: 0 auto 2.5rem; border-left: 2px solid var(--ds-red-solid); padding-left: 1.3rem; text-align: left; line-height: 1.72; }
+.hero-scroll { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); cursor: pointer; text-decoration: none; animation: none; }
+@keyframes bajar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+.stat-band { display: grid; grid-template-columns: repeat(4,1fr); background: var(--ds-red-tint); padding: 2.5rem 3rem; border-radius: var(--ds-r-m); }
+.stat-n { font-family: var(--ds-sans); font-size: 2.8rem; font-weight: 600; color: var(--ds-text); line-height: 1; margin-bottom: 0.2rem; }
+.stat-l { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-2); }
+.stat-item { text-align: center; }
+.sec { padding: 5rem 4.5rem; position: relative; }
+.sec.alt { background: var(--ds-surface); }
+.sec-eyebrow { font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); margin-bottom: 0.7rem; }
+.sec-title { font-family: var(--ds-sans); font-size: var(--ds-h2); font-weight: 650; color: var(--ds-text); line-height: 1.15; margin-bottom: 0.85rem; }
+.sec-title .t { color: var(--ds-accent-text); }
+.sec-rule { width: 52px; height: 2px; background: var(--ds-red-solid); margin-bottom: 0; }
+.sec-header { margin-bottom: 2.8rem; }
+.prosa { max-width: 740px; font-size: 1.02rem; color: var(--ds-text); line-height: 1.92; }
+.prosa p { margin-bottom: 1.3rem; }
+.prosa strong { color: var(--ds-text); font-weight: 600; }
+.prosa em { color: var(--ds-text); }
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.linea { position: relative; padding-left: 2.5rem; margin-top: 2rem; }
+.linea::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: none; }
+.li { position: relative; padding-bottom: 2.5rem; opacity: 0; transform: translateX(-16px); transition: all 0.5s ease; }
+.li.vis { opacity: 1; transform: translateX(0); }
+.li-dot { position: absolute; left: -2.85rem; top: 0.38rem; width: 13px; height: 13px; border-radius: 50%; background: var(--ds-border-strong); border: 1px solid var(--ds-accent-line); transition: all 0.3s; }
+.li:hover .li-dot { background: var(--ds-accent-solid); }
+.li-year { font-family: var(--ds-sans); font-size: 1.45rem; font-weight: 600; color: var(--ds-accent-text); margin-bottom: 0.2rem; line-height: 1; }
+.li-ev { font-family: var(--ds-sans); font-size: 1.05rem; font-weight: 600; color: var(--ds-text); margin-bottom: 0.5rem; }
+.li-txt { font-size: 0.95rem; color: var(--ds-text-2); line-height: 1.82; max-width: 660px; }
+.li-tag { display: inline-block; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: var(--ds-red-tint); color: var(--ds-red-text); border: 1px solid var(--ds-red-line); border-radius: var(--ds-r-s); padding: 0.18rem 0.55rem; margin-bottom: 0.45rem; }
+.cita { margin: 3rem 0; padding: 2rem 2.8rem 2rem 3rem; background: var(--ds-red-tint); border: 1px solid var(--ds-accent-line); position: relative; border-radius: var(--ds-r-m); }
+.cita::before { content: '\275D'; position: absolute; top: -0.9rem; left: 1.8rem; font-size: 3.2rem; color: var(--ds-accent-text); font-family: var(--ds-serif); line-height: 1; }
+.cita p { font-family: var(--ds-serif); font-size: clamp(1rem,1.8vw,1.3rem); font-style: italic; color: var(--ds-text); line-height: 1.72; margin-bottom: 0.85rem; }
+.cita cite { font-family: var(--ds-serif); font-size: 12px; font-style: normal; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
+.hl { background: var(--ds-red-tint); padding: 1.35rem 1.75rem; margin: 1.7rem 0; border-radius: var(--ds-r-m); border: 1px solid var(--ds-red-line); }
+.hl-t { font-family: var(--ds-sans); font-size: 0.95rem; font-weight: 600; color: var(--ds-red-text); margin-bottom: 0.42rem; }
+.hl p { font-size: 0.92rem; color: var(--ds-text-2); line-height: 1.78; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(295px,1fr)); gap: 1.5rem; margin-top: 2rem; }
+.card { background: var(--ds-surface); border: 1px solid var(--ds-accent-line); padding: 1.85rem 1.7rem; position: relative; transition: all 0.3s; opacity: 0; transform: translateY(16px); border-radius: var(--ds-r-m); }
+.card.vis { opacity: 1; transform: translateY(0); }
+.card:hover { border-color: var(--ds-accent-line); background: var(--ds-accent-tint); transform: translateY(-3px); }
+.card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ds-red-solid); opacity: 0; transition: opacity 0.3s; }
+.card:hover::after { opacity: 1; }
+.card-t { font-family: var(--ds-sans); font-size: 1.05rem; font-weight: 600; color: var(--ds-text); margin-bottom: 0.3rem; }
+.card-s { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-accent-text); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.72rem; }
+.card-p { font-size: 0.91rem; color: var(--ds-text-2); line-height: 1.78; }
+.pilares { display: grid; grid-template-columns: repeat(auto-fit,minmax(255px,1fr)); gap: 2px; margin-top: 2rem; background: var(--ds-accent-tint); }
+.pilar { background: var(--ds-surface); padding: 2.2rem 1.9rem; transition: all 0.3s; opacity: 0; transform: translateY(12px); border-radius: var(--ds-r-m); }
+.sec.alt .pilar { background: var(--ds-surface); }
+.pilar.vis { opacity: 1; transform: translateY(0); }
+.pilar:hover { background: var(--ds-red-tint); }
+.pilar-n { font-family: var(--ds-sans); font-size: 2.8rem; font-weight: 600; color: var(--ds-ghost); line-height: 1; margin-bottom: 0.4rem; transition: color 0.3s; }
+.pilar:hover .pilar-n { color: var(--ds-accent-text); }
+.pilar-t { font-family: var(--ds-sans); font-size: 1rem; font-weight: 600; color: var(--ds-text); margin-bottom: 0.6rem; }
+.pilar-p { font-size: 0.89rem; color: var(--ds-text-2); line-height: 1.78; }
+.schema { background: var(--ds-accent-tint); border: 1px solid var(--ds-accent-line); padding: 2.4rem 2.8rem; margin: 2.4rem 0; position: relative; border-radius: var(--ds-r-m); }
+.schema-lbl { position: absolute; top: -0.6rem; left: 1.4rem; background: var(--ds-surface); padding: 0 0.6rem; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); border-radius: var(--ds-r-s); }
+.sec.alt .schema-lbl { background: var(--ds-surface); }
+.schema-t { font-family: var(--ds-sans); font-size: 1.2rem; font-weight: 600; color: var(--ds-accent-text); margin-bottom: 0.9rem; }
+.schema-b { font-size: 0.96rem; color: var(--ds-text); line-height: 1.88; }
+.schema-b p { margin-bottom: 0.88rem; }
+.schema-b strong { color: var(--ds-text); }
+.tabla { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+.tabla th { text-align: left; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-accent-text); padding: 0.7rem 1rem; border-bottom: 1px solid var(--ds-accent-line); }
+.tabla td { padding: 0.95rem 1rem; font-size: 0.89rem; color: var(--ds-text-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; line-height: 1.72; }
+.tabla tr:hover td { background: var(--ds-red-tint); color: var(--ds-text); }
+.tabla td:first-child { font-family: var(--ds-sans); font-size: 0.95rem; font-weight: 600; color: var(--ds-text); }
+.badge { display: inline-block; font-family: var(--ds-sans); font-size: 12px; font-weight: 600; padding: 0.17rem 0.48rem; border-radius: var(--ds-r-s); text-transform: uppercase; letter-spacing: .04em; }
+.bt { background: var(--ds-red-tint); color: var(--ds-accent-text); border: 1px solid var(--ds-red-line); }
+.bg { background: var(--ds-accent-tint); color: var(--ds-accent-text); border: 1px solid var(--ds-accent-line); }
+.bw { background: var(--ds-surface); color: var(--ds-text-3); border: 1px solid var(--ds-border); }
+.conf-band { background: var(--ds-surface); padding: 3.5rem 4.5rem; display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: center; border-radius: var(--ds-r-m); }
+.conf-word { font-family: var(--ds-sans); font-size: clamp(2.5rem,5vw,4.5rem); font-weight: 600; color: var(--ds-text); line-height: 1.05; letter-spacing: -0.01em; }
+.conf-word em { display: block; font-size: 0.28em; font-style: normal; font-weight: 400; color: var(--ds-text-3); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 0.3rem; font-family: var(--ds-sans); }
+.conf-def { font-family: var(--ds-sans); font-size: 1.08rem; color: var(--ds-text); line-height: 1.82; }
+.conf-def strong { font-weight: 600; }
+.div-corazon { text-align: center; padding: 1.5rem 0; font-size: 1.2rem; color: var(--ds-ghost); letter-spacing: .04em; user-select: none; font-family: var(--ds-sans); }
+.final-sec { background: var(--ds-surface); padding: 6rem 4.5rem; text-align: center; position: relative; overflow: hidden; border-radius: var(--ds-r-m); }
+.final-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 500px; height: 500px; background: none; pointer-events: none; }
+.final-corazon { width: 80px; height: 80px; position: relative; margin: 0 auto 2rem; transform: rotate(-45deg); animation: none; }
+.final-corazon::before, .final-corazon::after { content: ''; position: absolute; width: 80px; height: 80px; background: var(--ds-red-tint); border-radius: 50%; }
+.final-corazon::before { top: 0; left: 0; }
+.final-corazon::after { top: 0; left: 40px; }
+.final-corazon-center { position: absolute; bottom: 0; left: 0; width: 80px; height: 80px; background: var(--ds-red-tint); }
+.rip { font-family: var(--ds-sans); font-size: clamp(1.3rem,2.8vw,2.2rem); font-weight: 600; color: var(--ds-accent-text); margin-bottom: 0.5rem; position: relative; z-index: 2; }
+.rip-s { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ds-text-3); position: relative; z-index: 2; }
+.rip-lat { font-family: var(--ds-sans); font-size: 0.95rem; font-style: italic; color: var(--ds-text-3); position: relative; z-index: 2; margin-top: 0.3rem; }
+footer { background: var(--ds-surface); border-top: 1px solid var(--ds-accent-line); padding: 1.7rem 4.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.ft-b { font-family: var(--ds-sans); font-size: 0.9rem; color: var(--ds-accent-text); font-weight: 600; letter-spacing: .04em; }
+.ft-c { font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-3); }
+#overlay { display: none; position: fixed; inset: 0; top: 56px; background: var(--ds-scrim); z-index: 800; }
+#overlay.vis { display: block; }
+@media(max-width:920px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  #hamburger { display: flex; }
+  .sec { padding: 3.5rem 1.75rem; }
+  .dos-col { grid-template-columns: 1fr; gap: 2rem; }
+  .stat-band { grid-template-columns: repeat(2,1fr); padding: 2rem 1.5rem; gap: 2rem; }
+  .conf-band { grid-template-columns: 1fr; padding: 2.5rem 1.75rem; gap: 1.5rem; }
+  footer { padding: 1.5rem 1.75rem; }
+  .final-sec { padding: 4rem 1.75rem; }
+}
+@media(max-width:540px) {
+  .pilares { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .stat-band { grid-template-columns: 1fr 1fr; }
+  .hero-flame-wrap { display: none; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 <div id="progress"></div>
@@ -307,11 +263,11 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
         <div class="hl-t">✦ Santa Mónica — la madre que nunca dejó de orar</div>
         <p>Mónica es una de las figuras más entrañables de la Antigüedad cristiana. Cristiana fervorosa, rezó sin cesar por la conversión de su esposo Patricio —que se bautizó antes de morir— y luego por la de su hijo Agustín, durante décadas. Un obispo le dijo: "No es posible que perezca el hijo de tantas lágrimas." Ella lo siguió hasta Milán, vivió su conversión y murió en Ostia a los 56 años, poco después de aquel encuentro místico que Agustín narra con incomparable belleza en las Confesiones.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ África romana — una cuna de grandes intelectos</div>
         <p>El África romana del siglo IV fue tierra fértil para el pensamiento cristiano: de ella procedían Tertuliano, Cipriano de Cartago, Lactancio y el propio Agustín. El rigorismo moral, la profundidad teológica y la pasión polé­mica que caracterizarían al cristianismo africano dejaron su huella permanente en Agustín: nunca fue un pensador tibio ni un teólogo de medias tintas.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ El nombre "Agustín"</div>
         <p>El nombre latino <em>Augustinus</em> deriva de <em>Augustus</em> —el título imperial—, que a su vez viene de <em>augere</em>, "aumentar, engrandecer". Una ironía providencial: el hombre cuyo nombre evoca la grandeza imperial acabó mostrando que la verdadera grandeza no es la del poder político sino la de la inteligencia y el amor puestos al servicio de Dios.</p>
       </div>
@@ -388,11 +344,11 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
         <div class="hl-t">✦ Tolle, lege — la voz que cambió la historia</div>
         <p>El episodio del <em>tolle, lege</em> es uno de los momentos más reproducidos de la historia espiritual de Occidente. Agustín mismo insiste en que no fue un fenómeno extraordinario —sólo una voz infantil— pero que lo vivió como señal divina. Psicológicamente representa el fin de la voluntad dividida que él mismo había descrito con agudeza: la voluntad que quiere y no quiere al mismo tiempo, que se da órdenes a sí misma y no se obedece.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ La visión de Ostia</div>
         <p>Poco después del bautismo, Agustín y Mónica tuvieron juntos en Ostia —mientras esperaban el barco para regresar a África— una experiencia mística que Agustín narra en el libro IX de las Confesiones: los dos, conversando sobre la vida eterna, sintieron que sus mentes tocaban por un instante la Sabiduría eterna. Días después, Mónica murió a los 56 años. Agustín la lloró y la recuerda con ternura infinita.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ Casiciaco — el retiro filosófico</div>
         <p>Entre la conversión y el bautismo, Agustín se retiró con su círculo a Casiciaco, una villa campestre cerca de Milán. Allí escribió sus primeros diálogos filosóficos —<em>Contra Academicos</em>, <em>De beata vita</em>, <em>De ordine</em>— en los que dialogaba con sus amigos y su madre sobre la verdad, la felicidad y la providencia. Son obras de una frescura intelectual incomparable: la filosofía vivida en comunidad.</p>
       </div>
@@ -407,7 +363,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">Regreso a África: <span class="t">Sacerdote</span> y Prior</h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="prosa" style="margin-bottom:2.5rem;">
+  <div class="prosa" style="margin-bottom:2.5rem">
     <p>Tras la muerte de Mónica y un año en Roma estudiando la vida monástica, Agustín regresó a África en el <strong>388 d.C.</strong> con la intención de fundar una comunidad de vida filosófico-cristiana en Tagaste, su ciudad natal. Vendió sus bienes, distribuyó lo obtenido a los pobres y estableció con un grupo de amigos una comunidad de oración, estudio y vida en común. Este "monasterio de Tagaste" fue el germen de la futura espiritualidad agustiniana.</p>
     <p>En el año <strong>391 d.C.</strong>, Agustín visitó la ciudad costera de <strong>Hipona Regia</strong> para ayudar a un amigo que quería hacerse monje. El obispo Valerio —un anciano griego que hablaba mal el latín— aprovechó la ocasión: la comunidad aclamó a Agustín como presbítero. Agustín aceptó llorando —él mismo cuenta que la gente creyó que lloraba de alegría, pero lloraba ante la gravedad del ministerio—. Fue ordenado contra su voluntad, siguiendo un patrón común en la Iglesia antigua.</p>
     <p>Estableció en Hipona un <strong>monasterio clerical</strong>: los sacerdotes que vivían con él compartían bienes, oraban juntos y estudiaban juntos las Escrituras. Este modelo de vida común del clero —lo que la tradición llamará la <em>vita apostolica</em>— se convertiría en el ideal inspirador de la Orden de San Agustín siglos después.</p>
@@ -425,7 +381,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">El Gran <span class="t">Obispo de Hipona</span></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="prosa" style="margin-bottom:2.5rem;">
+  <div class="prosa" style="margin-bottom:2.5rem">
     <p>En el <strong>395-396 d.C.</strong>, Agustín fue consagrado obispo coadjutor de Hipona y al año siguiente obispo titular a la muerte de Valerio. Durante los siguientes treinta y cinco años gobernó una diócesis pobre, plagada de conflictos religiosos, económicamente precaria y amenazada por los bárbaros. Todo esto no le impidió producir el corpus teológico y filosófico más vasto de la Antigüedad cristiana.</p>
     <p>Como obispo, Agustín fue todo a la vez: <strong>juez</strong> (los obispos resolvían litigios civiles), <strong>predicador</strong> (habló varias veces por semana durante décadas), <strong>polemista</strong> (contra maniqueos, donatistas, pelagianos, paganos y arrianos), <strong>administrador</strong> (gestionaba los bienes de la Iglesia para los pobres), <strong>pastor</strong> (visitaba enfermos, liberaba esclavos, rescataba cautivos) y <strong>teólogo</strong> (escribía de noche lo que predicaba de día). Nadie antes ni después ha sostenido semejante ritmo durante tanto tiempo.</p>
   </div>
@@ -468,7 +424,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">Sus <span class="t">Obras Principales</span></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="prosa" style="margin-bottom:2.5rem;">
+  <div class="prosa" style="margin-bottom:2.5rem">
     <p>Agustín es el escritor más prolífico de la Antigüedad latina cristiana. Se conservan más de <strong>232 tratados, 396 sermones y 270 cartas</strong>. Su contemporáneo Posidio de Calama escribió: "Creo que ningún hombre puede haber leído todo lo que Agustín escribió." A continuación, sus obras más influyentes.</p>
   </div>
   <div class="cards">
@@ -542,7 +498,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">Filosofía y <span class="t">Teología</span></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="prosa" style="margin-bottom:2.5rem;">
+  <div class="prosa" style="margin-bottom:2.5rem">
     <p>Agustín no es un filósofo sistemático al modo de Aristóteles o Tomás: es un pensador que filosofa desde la fe y la experiencia, que usa los instrumentos de la filosofía griega —especialmente el neoplatonismo— para articular la revelación cristiana. Su método es el de la <em>fides quaerens intellectum</em>: la fe que busca comprensión. <em>"Cree para que entiendas; entiende para que creas mejor"</em> (<em>crede ut intelligas; intellige ut credas</em>).</p>
   </div>
   <div class="pilares">
@@ -587,7 +543,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
       <div class="pilar-p">En el <em>De Trinitate</em>, Agustín busca en el alma humana vestigios de la Trinidad divina. La tríada más conocida es: <em>mens</em> (mente), <em>notitia</em> (conocimiento de sí) y <em>amor</em> (amor de sí) —que refleja al Padre, al Hijo y al Espíritu Santo—. No son demostraciones de la Trinidad sino análogos que ayudan a comprender cómo tres Personas distintas pueden ser un solo Dios. Esta psicología trinitaria influyó enormemente en la mística y la antropología medievales.</div>
     </div>
   </div>
-  <div class="cita" style="margin-top:3rem;">
+  <div class="cita" style="margin-top:3rem">
     <p>"Nos has hecho para Ti, Señor, y nuestro corazón está inquieto hasta que descanse en Ti. Dame lo que mandas y manda lo que quieras."</p>
     <cite>— Agustín, Confesiones I, 1 y X, 29</cite>
   </div>
@@ -600,7 +556,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">Posiciones <span class="t">Doctrinales</span></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="prosa" style="margin-bottom:2rem;">
+  <div class="prosa" style="margin-bottom:2rem">
     <p>Agustín definió buena parte de la doctrina cristiana occidental. Sus posiciones, elaboradas en el fragor de controversias concretas, se convirtieron en puntos de referencia obligados para la teología latina durante más de mil años.</p>
   </div>
   <table class="tabla">
@@ -638,11 +594,11 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
         <div class="hl-t">✦ La influencia en la Reforma protestante</div>
         <p>Lutero era monje agustino y conocía profundamente a Agustín. Su insistencia en la gracia <em>sola gratia</em>, la fe <em>sola fide</em> y la Escritura <em>sola Scriptura</em> tiene raíces agustinianas. Calvino se apropió de la doctrina de la predestinación agustiniana llevándola a sus extremos lógicos. La paradoja es que tanto la Reforma como la Contrarreforma invocaban a Agustín como autoridad: el tridentino Agustín de la gracia que actúa a través de los sacramentos versus el agustín protestante de la gracia que actúa sólo por la fe.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ El "Doctor Gratiae" — Doctor de la Gracia</div>
         <p>El título que la tradición dió a Agustín lo define perfectamente: Doctor de la Gracia. Toda su teología gira en torno a la conciencia de que el hombre no puede salvarse por sí mismo, de que todo don viene de Dios, de que la relación con Dios es fundamentalmente recepción y gratitud. La humildad que no pudo ejercer en su juventud se convirtió en el tema central de su madurez teológica.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ Patrono y modelo universal</div>
         <p>San Agustín es patrón de los teólogos, los impresores (por su amor a los libros), los cerveceros (de joven bebía) y varias diócesis. Es patrono de la Orden de San Agustín y de los Agustinos Recoletos. Su festividad —28 de agosto— es celebrada en toda la Iglesia católica, en las iglesias anglicana, luterana y ortodoxa. Es, sin disputa, uno de los diez pensadores más influyentes de toda la historia de Occidente.</p>
       </div>
@@ -659,7 +615,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">La Orden de <span class="t">San Agustín</span></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="conf-band" style="margin-bottom:3rem;">
+  <div class="conf-band" style="margin-bottom:3rem">
     <div class="conf-word"><em>fundada</em>1244<br>OSA</div>
     <div class="conf-def">
       La Orden de San Agustín (OSA) no nació de un solo fundador en un momento preciso, sino de la <strong>Gran Unión</strong> decretada por el Papa Inocencio IV en 1244 y formalizada definitivamente por Alejandro IV en 1256. Agrupó bajo una sola Regla —la <em>Regla de San Agustín</em>— a diversas congregaciones de eremitas que seguían la espiritualidad agustiniana dispersas por Italia y el Mediterráneo. El resultado fue una de las cuatro grandes órdenes mendicantes medievales, junto a los franciscanos, los dominicos y los carmelitas.
@@ -676,7 +632,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
         <div class="hl-t">✦ La Regla de San Agustín</div>
         <p>La Regla que dio nombre y espíritu a la Orden es uno de los documentos más breves y más profundos de la espiritualidad cristiana. Más que un reglamento de detalles externos, es una exposición del espíritu de la vida común: la primacía del amor, la unidad del corazón y el alma, el servicio mutuo, la corrección fraterna y la búsqueda de Dios como fin de todo. El texto fundante: <em>"La razón principal por la que os reunís es para vivir unánimes en la casa y tener un solo corazón y una sola alma orientados hacia Dios."</em></p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ El hábito negro</div>
         <p>Los agustinos visten hábito negro con cinturón de cuero: el negro evoca la noche del alma que se orienta a la Luz divina, la austeridad y la penitencia agustiniana. El cinturón recuerda la "zona de cuero" que San Agustín usaba como signo de su estado de vida. El escudo de la Orden muestra un corazón en llamas atravesado por una flecha y coronado por el libro de las Escrituras: la imagen del amor ardiente hacia Dios y la Palabra que lo alimenta.</div>
       </div>
@@ -730,7 +686,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">Carisma y <span class="t">Espiritualidad</span> Agustiniana</h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="prosa" style="margin-bottom:2.5rem;">
+  <div class="prosa" style="margin-bottom:2.5rem">
     <p>La espiritualidad agustiniana no es un sistema de prácticas externas sino una orientación interior profunda, basada directamente en los textos de San Agustín. Sus rasgos más característicos son:</p>
   </div>
   <div class="pilares">
@@ -774,7 +730,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">Expansión <span class="t">Mundial</span></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="prosa" style="margin-bottom:2.5rem;">
+  <div class="prosa" style="margin-bottom:2.5rem">
     <p>La Orden de San Agustín acompañó las grandes empresas de la historia europea moderna: la Reforma y la Contrarreforma, la evangelización de América y Asia, la Ilustración y la secularización. Siempre desde la misma identidad agustiniana: el corazón inquieto buscando a Dios y ofreciendo a los demás el fruto de ese encuentro.</p>
   </div>
   <div class="cards">
@@ -870,7 +826,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
         <div class="hl-t">✦ El Instituto Patristico Augustinianum</div>
         <p>El Augustinianum de Roma, dirigido por la Orden, es uno de los centros de investigación patrística más importantes del mundo. Publica la revista <em>Augustinianum</em> y la colección <em>Studia Ephemeridis Augustinianum</em>. Allí se edita la versión crítica completa de las obras de San Agustín (<em>Corpus Augustinianum Gissense</em>) y se forman investigadores de toda la Iglesia.</div>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ Espiritualidad agustiniana renovada</div>
         <p>El Concilio Vaticano II invitó a las órdenes religiosas a renovarse volviendo al carisma original de sus fundadores. Para la OSA esto significó releer a Agustín directamente, sin filtros manualescos, y redescubrir la riqueza de la Regla: la comunidad de amor, la búsqueda de Dios como centro de todo, la unidad de contemplación y apostolado. La reforma ha producido frutos visibles en la calidad de vida espiritual de muchas comunidades.</div>
       </div>
@@ -887,7 +843,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">Origen de la <span class="t">Recolección</span></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="conf-band" style="margin-bottom:3rem;">
+  <div class="conf-band" style="margin-bottom:3rem">
     <div class="conf-word"><em>fundada</em>1588<br>OAR</div>
     <div class="conf-def">
       Los Agustinos Recoletos (OAR) son una familia religiosa nacida dentro de la Orden de San Agustín como movimiento de <strong>reforma y vuelta a los orígenes</strong>. El nombre "recoletos" (del latín <em>recollectus</em>, recogido, recogimiento) indica su espiritualidad: el recogimiento interior, la concentración del alma en Dios, la vida contemplativa más intensa que el agustinismo mendicante ordinario. Erigidos canónicamente como Congregación independiente en <strong>1588</strong> y como Orden autónoma en <strong>1912</strong>.
@@ -904,11 +860,11 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
         <div class="hl-t">✦ El "Recogimiento" — corazón del carisma</div>
         <p>El <em>recogimiento</em> es una corriente espiritual española del siglo XVI que propone la oración interior, el silencio del alma y la concentración en la presencia de Dios como camino de unión. Los recoletos la encarnan institucionalmente: sus conventos son lugares de silencio, sus horarios reservan amplios espacios para la oración personal, y su ideal es el monje-apóstol que irradia lo que ha recibido en la soledad.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ El hábito recoleto</div>
         <p>Los Agustinos Recoletos visten el mismo hábito negro de la Orden madre, pero con una capa corta característica que los distingue. Su escudo heráldico lleva el corazón en llamas agustiniano con el añadido de una estrella —símbolo de la Estrella de la mañana (la Virgen María) y de la contemplación que orienta—. El escudo y el nombre "Recoleto" son la síntesis visual de su identidad: agustinos que regresan al corazón.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ San Ezequiel Moreno — el patrón americano</div>
         <p>San Ezequiel Moreno Díaz (1848-1906), Agustino Recoleto español misionero en Colombia, obispo de Pasto, es el más célebre de los santos de la Orden. Canonizado por Juan Pablo II en 1992, encarna el ideal recoleto: un hombre de profunda vida interior y ardor apostólico que consagró su vida a los más pobres de la Amazonía colombiana.</p>
       </div>
@@ -923,7 +879,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
     <h2 class="sec-title">El Carisma <span class="t">Recoleto</span></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="prosa" style="margin-bottom:2.5rem;">
+  <div class="prosa" style="margin-bottom:2.5rem">
     <p>La espiritualidad de los Agustinos Recoletos es una profundización del agustinismo: si la Orden de San Agustín encarna el equilibrio entre contemplación y apostolado, los Recoletos acentúan deliberadamente el polo contemplativo, creando una síntesis propia que los distingue dentro de la gran familia agustiniana.</p>
   </div>
   <div class="pilares">
@@ -958,7 +914,7 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
       <div class="pilar-p">Los recoletos heredan de Agustín la convicción de que el estudio serio es forma de oración y preparación necesaria para el apostolado. Sus colegios y universidades —especialmente en Filipinas, Colombia y España— encarnan esta convicción: dar lo mejor intelectualmente a los que se educa es una forma de caridad. La ignorancia no es virtud; la sabiduría puesta al servicio de Dios y los pobres sí lo es.</div>
     </div>
   </div>
-  <div class="cita" style="margin-top:3rem;">
+  <div class="cita" style="margin-top:3rem">
     <p>"Entra dentro de ti mismo y busca a Dios allí donde Él te espera: más íntimo a ti que tú mismo. La contemplación no es huida del mundo: es el único modo de tener algo verdadero que dar al mundo."</p>
     <cite>— Espíritu de los Agustinos Recoletos, basado en Agustín de Hipona</cite>
   </div>
@@ -1076,11 +1032,11 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
         <div class="hl-t">✦ La revista Recollectio</div>
         <p>La <em>Recollectio</em> es la revista académica de los Agustinos Recoletos, publicada anualmente en Roma con colaboraciones de investigadores de todo el mundo. Se especializa en espiritualidad agustiniana, historia de la Orden y teología. Es referencia obligada para cualquier investigador del agustinismo recoleto.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ La familia agustiniana ampliada</div>
         <p>La Orden de Agustinos Recoletos es miembro de la Familia Agustiniana, que incluye también la OSA, los Agustinos de la Asunción (Asuncionistas), los Agustinos Descalzos y diversas congregaciones femeninas de espiritualidad agustiniana. Esta familia espiritual cuenta con más de 50.000 personas consagradas en todo el mundo que siguen en alguna forma la Regla de San Agustín.</p>
       </div>
-      <div class="hl" style="margin-top:1.5rem;">
+      <div class="hl" style="margin-top:1.5rem">
         <div class="hl-t">✦ El futuro recoleto: África y Asia</div>
         <p>Los demógrafos de la vida religiosa señalan que el futuro de la Orden se encuentra en África y Asia. Las Demarcaciones de Kenia-Tanzania y Corea-Japón están produciendo vocaciones locales jóvenes y bien formadas. El agustinismo recoleto —con su énfasis en la interioridad, la comunidad fraterna y la misión— parece responder a necesidades espirituales profundas de esas culturas. El siglo XXI puede ser el siglo africano y asiático de los Agustinos Recoletos.</p>
       </div>
@@ -1098,17 +1054,17 @@ footer{background:var(--tinta-media);border-top:1px solid var(--borde);padding:1
   <p class="rip-s">Doctor de la Gracia · Padre de Occidente · 354–430 d.C.</p>
   <p class="rip-lat">Cor nostrum inquietum est donec requiescat in Te</p>
   <br><br>
-  <div style="max-width:660px;margin:0 auto;position:relative;z-index:2;">
-    <div class="cita" style="text-align:left;">
+  <div style="max-width:660px;margin:0 auto;position:relative;z-index:2">
+    <div class="cita" style="text-align:left">
       <p>"Tú nos hiciste para Ti, Señor, y nuestro corazón está inquieto hasta que descanse en Ti. Grande eres, Señor, y muy digno de alabanza. Grande es tu poder y tu sabiduría no tiene número. Y el hombre, pequeña parte de tu creación, quiere alabarte."</p>
       <cite>— Agustín de Hipona, Confesiones I, 1</cite>
     </div>
   </div>
   <br>
-  <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(232,213,176,0.18);position:relative;z-index:2;">Natus Thagaste · XIII Novembris CCCLIV</p>
-  <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(232,213,176,0.18);position:relative;z-index:2;">Defunctus Hippone Regii · XXVIII Augusti CDXXX</p>
+  <p style="font-family:var(--ds-sans);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-ghost);position:relative;z-index:2">Natus Thagaste · XIII Novembris CCCLIV</p>
+  <p style="font-family:var(--ds-sans);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-ghost);position:relative;z-index:2">Defunctus Hippone Regii · XXVIII Augusti CDXXX</p>
   <br>
-  <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(232,213,176,0.12);position:relative;z-index:2;margin-top:1rem;">Ordo Sancti Augustini · 1256 · Ordo Augustinianorum Recollectorum · 1588</p>
+  <p style="font-family:var(--ds-sans);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-ghost);position:relative;z-index:2;margin-top:1rem">Ordo Sancti Augustini · 1256 · Ordo Augustinianorum Recollectorum · 1588</p>
 </div>
 
 <footer>

@@ -1,0 +1,112 @@
+/* «Ultramar» — sistema visual común de los dossieres (static/refutaciones/*.html).
+   La hoja propia de cada dossier conserva su composición y toma de aquí los valores (--ds-*).
+   Los mismos valores rigen el resto del sitio en assets/css/extended/faith-theme.css. */
+
+:root {
+  color-scheme: light;
+  --ds-bg: #ffffff;
+  --ds-surface: #f7f8fa;
+  --ds-surface-2: #eef0f4;
+  --ds-border: #e2e5eb;
+  --ds-border-strong: #c4cad4;
+  --ds-text: #12151c;
+  --ds-text-2: #3e4553;
+  --ds-text-3: #5b6372;
+  --ds-ghost: rgba(18, 21, 28, .045);
+
+  --ds-accent-text: #283fae;  --ds-accent-solid: #2f49c8;  --ds-accent-line: #cbd4f7;  --ds-accent-tint: #f1f4fe;
+  --ds-red-text: #a11d2e;     --ds-red-solid: #c02b3c;     --ds-red-line: #f0cdd1;     --ds-red-tint: #fdf4f4;
+  --ds-green-text: #17633a;   --ds-green-solid: #1f7a48;   --ds-green-line: #c3e2cf;   --ds-green-tint: #f1f9f4;
+  --ds-sky-text: #0b587f;     --ds-sky-solid: #0e6f9f;     --ds-sky-line: #c2dfec;     --ds-sky-tint: #f0f8fc;
+  --ds-violet-text: #6233a0;  --ds-violet-solid: #7540b8;  --ds-violet-line: #dccff1;  --ds-violet-tint: #f7f3fd;
+  --ds-teal-text: #0b5f5d;    --ds-teal-solid: #0f7573;    --ds-teal-line: #bfe0de;    --ds-teal-tint: #eff9f8;
+  --ds-amber-text: #7d4a08;   --ds-amber-solid: #a8650f;   --ds-amber-line: #edd9b0;   --ds-amber-tint: #fdf7e9;
+
+  --ds-scrim: rgba(18, 21, 28, .36);
+  --ds-shadow: 0 1px 2px rgba(18, 21, 28, .06), 0 8px 24px rgba(18, 21, 28, .1);
+  --ds-r-s: 6px;
+  --ds-r-m: 10px;
+
+  --ds-sans: Inter, "Noto Serif Hebrew", "Noto Naskh Arabic", system-ui, "Segoe UI", sans-serif;
+  --ds-serif: "Source Serif 4", "Noto Serif Hebrew", "Noto Naskh Arabic", Georgia, serif;
+  --ds-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --ds-hebrew: "Noto Serif Hebrew", "SBL Hebrew", "Times New Roman", serif;
+  --ds-arabic: "Noto Naskh Arabic", "Amiri", "Times New Roman", serif;
+
+  --ds-h1: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+  --ds-h2: clamp(1.5rem, 1.3rem + .8vw, 1.95rem);
+  --ds-h3: 1.25rem;
+}
+
+/* ── Base ── */
+html { -webkit-text-size-adjust: 100%; }
+html body { font-family: var(--ds-sans); color: var(--ds-text); background: var(--ds-bg); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-wrap: break-word; }
+::selection { background: var(--ds-accent-line); color: var(--ds-text); }
+button, input, select, textarea { font-family: var(--ds-sans); }
+h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -.018em; line-height: 1.18; }
+p, li { text-wrap: pretty; }
+img, svg, video { max-width: 100%; }
+:where(a) { color: var(--ds-accent-text); text-underline-offset: 3px; }
+
+html body :is(#hero, .hero, #cover, .cover, #portada) h1 em { color: var(--ds-accent-text); }
+
+/* El hebreo y el árabe no tienen cursiva. */
+html body em :is(.he, .heb, .ar, .lex-heb), html body :is([dir="rtl"], [lang="he"], [lang="ar"]) { font-style: normal; }
+
+/* ── Foco visible ── */
+html body :is(a, button, input, select, textarea, summary, [tabindex], [role="button"], [onclick]):focus-visible { outline: 2px solid var(--ds-accent-solid); outline-offset: 2px; border-radius: var(--ds-r-s); }
+
+/* ── Tablas ── */
+table { font-variant-numeric: tabular-nums; }
+html body :is(th, td), html body td:is(:first-child, [class]) { overflow-wrap: normal; white-space: normal; }
+
+/* ── Índices: los rótulos largos pasan de línea en vez de cortarse ── */
+html body #toc-panel a { white-space: normal; overflow-wrap: anywhere; }
+html body h2 .h2-num { font-size: max(.45em, 12px); }
+
+/* Con el índice lateral fijo, el velo no debe oscurecer la lectura en escritorio. */
+@media (min-width: 1000px) { html body #tocOverlay { background: transparent; } }
+
+/* ── Botones flotantes (volver arriba, abrir índice) ── */
+html body :is(#back-top, #backToTop, #backTop, #bttop, #btop, #btt, #ttg, .back-top, .back-to-top, .volver-arriba,
+  #menu-btn, #nav-toggle, #navToggle, #navtoggle, .nav-toggle, #menuToggle, #hamburger, #mob-btn, .mob-btn, .mobile-nav-btn, .mobile-toggle,
+  #sidebar-toggle, #sidebarToggle, #tocToggle, #toc-btn, .indice-toggle, #ntog, #sbt) {
+  background: var(--ds-bg); color: var(--ds-text); border: 1px solid var(--ds-border); box-shadow: 0 1px 2px rgba(18, 21, 28, .06), 0 4px 12px rgba(18, 21, 28, .08);
+}
+html body :is(#back-top, #backToTop, #backTop, #bttop, #btop, #btt, #ttg, .back-top, .back-to-top, .volver-arriba,
+  #menu-btn, #nav-toggle, #navToggle, #navtoggle, .nav-toggle, #menuToggle, #hamburger, #mob-btn, .mob-btn, .mobile-nav-btn, .mobile-toggle,
+  #sidebar-toggle, #sidebarToggle, #tocToggle, #toc-btn, .indice-toggle, #ntog, #sbt):hover { background: var(--ds-surface); border-color: var(--ds-border-strong); }
+
+/* ── Colores que los scripts fijan en línea (los scripts no se tocan; aquí se corrige el tono) ── */
+html body [style*="color: rgb(245, 197, 24)"] { color: var(--ds-accent-text) !important; border-left-color: var(--ds-accent-solid) !important; }
+html body [style*="EB Garamond"][style*="1.5rem"] { font-family: var(--ds-sans) !important; font-style: normal !important; font-weight: 600; letter-spacing: -.018em; color: var(--ds-text) !important; }
+html body [style*="background: rgba(245, 197, 24"] { background: var(--ds-accent-tint) !important; }
+html body :is([style*="color: rgb(136, 136, 136)"], [style*="color:#888"], [style*="color: rgb(170, 170, 170)"], [style*="color:#aaa"]) { color: var(--ds-text-3) !important; }
+
+/* ── Pantallas medianas y pequeñas ── */
+@media (max-width: 1100px) {
+  html body table:is(.tabla, .comp-table) { display: block; max-width: 100%; overflow-x: auto; }
+  html body .layout > main { min-width: 0; max-width: 100vw; }
+  html body :is(.part-divider-label, .box-head .tag) { white-space: normal; letter-spacing: 0; }
+  html body .box-head { flex-wrap: wrap; }
+}
+
+@media (max-width: 760px) {
+  /* Las tablas anchas se desplazan dentro de su propio marco, no con la página. */
+  html body table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  html body :is(th, td) { min-width: 7.5rem; }
+  html body .conv-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Hueco para el control fijo que abre el índice. */
+  html body :is(.cover, #cover, .hero, #hero, #portada, header#hero) { padding-top: 84px; }
+}
+
+@media (max-width: 480px) {
+  html body { overflow-wrap: anywhere; }
+  html body :is(.debate, .banda, .conj-grid) { grid-template-columns: minmax(0, 1fr); }
+  html body :is(.debate-head, .final-line, .final-content, .sil-body, .si) { min-width: 0; flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

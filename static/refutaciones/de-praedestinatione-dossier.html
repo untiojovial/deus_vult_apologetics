@@ -4,547 +4,166 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>De Praedestinatione · Disputatio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&family=Playfair+Display+SC:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   TOKENS DE DISEÑO — IDENTIDAD DISPUTACIONAL
-   Ni pergamino (Purgatorio) ni mármol-azul (Asunción).
-   Aquí: papel de imprenta renacentista, tres colores-voz,
-   estructura de Quæstio Disputata.
-   ============================================================ */
-:root{
-  /* Fondo: papel de impresora del XVI, frío y mineral */
-  --papel:#E8E5DF;
-  --papel-2:#F0EDE8;
-  --gris-borde:#C8C4BC;
-
-  /* Tinta: negra con ligerísimo matiz marrón */
-  --tinta:#1C1A18;
-  --tinta-suave:#3D3A35;
-  --tinta-media:#5C574F;
-
-  /* TRES VOCES — colores-identidad */
-  /* Calvino: verde-esmeralda austero ginebrino */
-  --calvino:#2A5C45;
-  --calvino-claro:#3A7D5F;
-  --calvino-fondo:rgba(42,92,69,0.06);
-  --calvino-borde:rgba(42,92,69,0.35);
-
-  /* Agustín: ámbar-tostado patrístico */
-  --agustin:#8B6914;
-  --agustin-claro:#B08A2A;
-  --agustin-fondo:rgba(139,105,20,0.06);
-  --agustin-borde:rgba(139,105,20,0.35);
-
-  /* Tomás: carmesí dominico */
-  --tomas:#8B1A1A;
-  --tomas-claro:#B02020;
-  --tomas-fondo:rgba(139,26,26,0.06);
-  --tomas-borde:rgba(139,26,26,0.35);
-
-  /* Tipografías */
-  --display:'Playfair Display', serif;
-  --display-sc:'Playfair Display SC', serif;
-  --body:'Libre Baskerville', serif;
-  --mono:'Inconsolata', monospace;
-
-  --sombra:0 6px 28px rgba(28,26,24,0.12);
-  --sombra-suave:0 3px 14px rgba(28,26,24,0.08);
-}
-
-*{ box-sizing:border-box; margin:0; padding:0; }
-html{ scroll-behavior:smooth; }
-
-body{
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 2px,
-      rgba(28,26,24,0.012) 2px,
-      rgba(28,26,24,0.012) 4px
-    ),
-    var(--papel);
-  color:var(--tinta);
-  font-family:var(--body);
-  font-size:17.5px;
-  line-height:1.8;
-  min-height:100vh;
-  position:relative;
-}
-
-a{ color:var(--tomas); text-decoration:none; }
-a:hover{ text-decoration:underline; }
-::selection{ background:rgba(139,26,26,0.18); color:var(--tinta); }
-:focus-visible{ outline:2px solid var(--tomas); outline-offset:3px; }
-
-/* ============ LAYOUT ============ */
-.envoltura{ display:flex; max-width:1440px; margin:0 auto; position:relative; z-index:2; }
-
-/* ============ BARRA PROGRESO ============ */
-.barra-progreso{
-  position:fixed; top:0; left:0; height:4px;
-  background:linear-gradient(90deg, var(--calvino), var(--agustin), var(--tomas));
-  z-index:60; width:0%; transition:width 0.1s linear;
-}
-
-/* ============ BOTÓN TOGGLE ============ */
-.indice-toggle{
-  display:none; position:fixed; top:18px; left:18px; z-index:50;
-  width:48px; height:48px; background:var(--tinta); color:var(--papel-2);
-  border:1px solid var(--gris-borde); border-radius:0;
-  font-size:20px; cursor:pointer;
-  align-items:center; justify-content:center; box-shadow:var(--sombra);
-}
-.overlay-indice{
-  display:none; position:fixed; inset:0;
-  background:rgba(28,26,24,0.5); z-index:44;
-}
-.overlay-indice.visible{ display:block; }
-
-/* ============ ÍNDICE — NEGRO IMPRENTA ============
-   Firma única: columna de tipógrafo renacentista.
-   Fondo negro absoluto, letra blanca-papel, sin ornamento.
-   La austeridad del sola scriptura reformado. */
-aside.indice{
-  width:340px; flex-shrink:0;
-  position:sticky; top:0; height:100vh; overflow-y:auto;
-  background:#111;
-  color:rgba(232,229,223,0.85);
-  padding:30px 0 60px;
-  border-right:3px solid var(--tinta);
-  scrollbar-width:thin;
-  scrollbar-color:#333 #111;
-}
-aside.indice::-webkit-scrollbar{ width:6px; }
-aside.indice::-webkit-scrollbar-thumb{ background:#444; }
-aside.indice::-webkit-scrollbar-track{ background:#111; }
-
-.indice-cabecera{
-  padding:0 24px 20px;
-  border-bottom:1px solid #333;
-  margin-bottom:14px;
-}
-.indice-cabecera .marca{
-  font-family:var(--display-sc); font-size:11px; letter-spacing:0.18em;
-  color:#777; display:block; margin-bottom:10px; text-transform:uppercase;
-}
-.indice-cabecera h2{
-  font-family:var(--display); font-weight:400; font-style:italic;
-  font-size:24px; color:rgba(232,229,223,0.95); line-height:1.25;
-}
-.indice-cabecera .sub{
-  display:block; font-family:var(--body); font-size:11.5px;
-  color:#666; margin-top:8px; font-style:italic; line-height:1.5;
-}
-
-/* leyenda de colores en el índice */
-.leyenda-voces{
-  padding:10px 24px 16px; border-bottom:1px solid #222; margin-bottom:10px;
-}
-.leyenda-voces span{
-  display:flex; align-items:center; gap:8px;
-  font-family:var(--display-sc); font-size:10px; letter-spacing:0.1em;
-  margin-bottom:5px;
-}
-.leyenda-dot{
-  width:10px; height:10px; border-radius:50%; flex-shrink:0;
-}
-
-.buscador-indice{ padding:0 22px 14px; }
-.buscador-indice input{
-  width:100%;
-  background:rgba(255,255,255,0.05);
-  border:1px solid #333; border-radius:0;
-  color:rgba(232,229,223,0.9); padding:8px 12px;
-  font-family:var(--body); font-size:14px;
-}
-.buscador-indice input::placeholder{ color:#555; font-style:italic; }
-#sinResultadosIndice{ margin-top:8px; font-size:11.5px; color:#555; font-style:italic; text-align:center; }
-
-nav.tabla-materias{ padding:0 10px; }
-.tm-parte{ margin-bottom:2px; }
-.tm-parte > a.tm-parte-titulo{
-  display:flex; gap:10px; align-items:baseline;
-  padding:9px 14px; font-family:var(--display-sc); font-size:12.5px;
-  letter-spacing:0.06em; color:#AAA; border-left:3px solid transparent;
-}
-.tm-parte > a.tm-parte-titulo:hover{ background:rgba(255,255,255,0.04); color:#DDD; text-decoration:none; }
-.tm-parte > a.tm-parte-titulo.activo{ border-left-color:var(--tomas); color:rgba(232,229,223,0.95); background:rgba(139,26,26,0.12); }
-.tm-parte > a.tm-parte-titulo.activo-calvino{ border-left-color:var(--calvino); background:rgba(42,92,69,0.12); }
-.tm-parte > a.tm-parte-titulo.activo-agustin{ border-left-color:var(--agustin); background:rgba(139,105,20,0.12); }
-.tm-parte-num{ color:#555; font-family:var(--display); font-style:italic; font-size:15px; flex-shrink:0; }
-ul.tm-articulos{
-  list-style:none; margin:0 0 8px 16px;
-  border-left:1px solid #2A2A2A; padding-left:12px;
-}
-ul.tm-articulos li a{
-  display:block; padding:4px 10px; font-size:12.5px;
-  color:#777; line-height:1.4;
-}
-ul.tm-articulos li a:hover{ background:rgba(255,255,255,0.04); color:#CCC; text-decoration:none; }
-ul.tm-articulos li a.activo{ background:rgba(139,26,26,0.18); color:rgba(232,229,223,0.95); border-left:2px solid var(--tomas); margin-left:-1px; padding-left:9px; }
-
-.indice-pie{
-  margin-top:24px; padding:16px 24px 0; border-top:1px solid #222;
-  font-family:var(--display); font-style:italic; font-size:12.5px;
-  color:#555; text-align:center; line-height:1.6;
-}
-
-/* ============ CONTENIDO ============ */
-main{ flex:1; min-width:0; padding:0 0 120px; }
-
-/* ============ PORTADA — la firma del tratado ============
-   Una única regla negra gruesa sobre el título en dos tintas,
-   como las portadas de la primera edición de las Institutiones (1559). */
-.portada{
-  position:relative; padding:80px 72px 72px;
-  border-bottom:3px solid var(--tinta);
-  background:var(--papel-2);
-}
-.portada::before{
-  content:"";
-  position:absolute; top:0; left:72px; right:72px; height:6px;
-  background:linear-gradient(90deg, var(--calvino), var(--agustin), var(--tomas));
-}
-.portada .tipo-doc{
-  font-family:var(--display-sc); font-size:12px; letter-spacing:0.22em;
-  color:var(--tinta-media); margin-bottom:6px; margin-top:20px;
-  display:block;
-}
-.portada h1{
-  font-family:var(--display); font-weight:900; font-style:italic;
-  font-size:clamp(40px,6.5vw,82px); line-height:0.97;
-  color:var(--tinta);
-}
-.portada h1 .de{
-  font-weight:400; display:block; font-size:0.55em; letter-spacing:0.04em;
-  color:var(--tinta-media); margin-bottom:6px;
-}
-.portada .subtitulo{
-  max-width:660px; margin:28px 0 0;
-  font-family:var(--body); font-style:italic;
-  font-size:18px; color:var(--tinta-suave); line-height:1.65;
-}
-
-/* Tres escudos de voz en la portada */
-.voces-portada{
-  display:flex; gap:0; margin-top:46px;
-}
-.voz-escudo{
-  flex:1; padding:22px 24px; border:1px solid var(--gris-borde);
-  border-left:5px solid currentColor; background:var(--papel-2);
-}
-.voz-escudo.calvino{ color:var(--calvino); border-color:var(--calvino); }
-.voz-escudo.agustin{ color:var(--agustin); border-color:var(--agustin); margin-left:-1px; }
-.voz-escudo.tomas{ color:var(--tomas); border-color:var(--tomas); margin-left:-1px; }
-.voz-escudo .nombre{
-  font-family:var(--display-sc); font-size:13.5px; letter-spacing:0.08em;
-  display:block; margin-bottom:5px;
-}
-.voz-escudo .rol{
-  font-family:var(--body); font-style:italic; font-size:13px;
-  color:var(--tinta-media);
-}
-
-.estadisticas-portada{
-  display:flex; gap:0; margin-top:36px; border:1px solid var(--gris-borde);
-}
-.estadisticas-portada div{
-  flex:1; padding:14px 18px; border-right:1px solid var(--gris-borde); text-align:center;
-}
-.estadisticas-portada div:last-child{ border-right:none; }
-.estadisticas-portada .num{
-  font-family:var(--display); font-weight:700; font-size:34px;
-  color:var(--tinta); display:block;
-}
-.estadisticas-portada .lbl{
-  font-family:var(--display-sc); font-size:10px; letter-spacing:0.12em; color:var(--tinta-media);
-}
-
-/* ============ PARTES ============ */
-.parte{ padding:64px 72px 8px; scroll-margin-top:0; }
-.parte-encabezado{ margin-bottom:44px; }
-.parte-encabezado .num-parte{
-  font-family:var(--mono); font-size:11px; letter-spacing:0.14em;
-  color:var(--tinta-media); display:block; margin-bottom:8px;
-}
-.parte-encabezado h2{
-  font-family:var(--display); font-weight:700; font-style:italic;
-  font-size:clamp(28px,3.8vw,48px); color:var(--tinta);
-  border-bottom:2px solid var(--tinta); padding-bottom:12px;
-  line-height:1.15;
-}
-.parte-encabezado .desc{
-  max-width:640px; margin-top:14px;
-  font-family:var(--body); font-style:italic;
-  color:var(--tinta-media); font-size:16px; line-height:1.6;
-}
-.divisor-recto{
-  border:none; border-top:1px solid var(--gris-borde); margin:10px 0 0;
-}
-
-/* ============ ARTÍCULOS ============ */
-.articulo{
-  max-width:780px; margin:0 auto 60px;
-  scroll-margin-top:86px;
-  background:var(--papel-2);
-  border:1px solid var(--gris-borde);
-  padding:40px 50px;
-  box-shadow:var(--sombra-suave);
-  position:relative;
-}
-.articulo-etiqueta{
-  font-family:var(--mono); font-size:11px; letter-spacing:0.12em;
-  color:var(--tinta-media); margin-bottom:6px; display:block;
-}
-.articulo h3{
-  font-family:var(--display); font-weight:600; font-style:italic;
-  font-size:clamp(21px,2.8vw,29px); color:var(--tinta);
-  margin-bottom:22px; line-height:1.3;
-}
-.capitular{
-  float:left; font-family:var(--display); font-weight:900;
-  font-size:68px; line-height:0.82; color:var(--tomas);
-  padding:4px 10px 0 0; margin-top:4px;
-}
-.articulo p{ margin-bottom:15px; text-align:justify; hyphens:auto; }
-.articulo strong{ font-weight:700; }
-.articulo em{ font-style:italic; }
-
-/* ============ CITAS EN LATÍN/ORIGINAL — monospace fuente crítica ============ */
-.cita-fuente{
-  margin:22px 0;
-  background:#1C1A18;
-  color:#D4CFC5;
-  padding:18px 22px;
-  font-family:var(--mono);
-  font-size:15px;
-  line-height:1.65;
-  border-left:4px solid var(--gris-borde);
-}
-.cita-fuente .lang{
-  display:block; font-size:10px; letter-spacing:0.14em;
-  color:#666; margin-bottom:8px; text-transform:uppercase;
-}
-.cita-fuente cite{
-  display:block; margin-top:10px; font-size:11px; letter-spacing:0.06em;
-  color:#888; font-style:normal;
-}
-
-/* ============ CITAS DOCTRINALES — las tres voces ============ */
-.cita-voz{
-  margin:26px 0; padding:20px 24px;
-  border-left:5px solid;
-  position:relative;
-}
-.cita-voz.calvino{
-  border-color:var(--calvino); background:var(--calvino-fondo);
-}
-.cita-voz.agustin{
-  border-color:var(--agustin); background:var(--agustin-fondo);
-}
-.cita-voz.tomas{
-  border-color:var(--tomas); background:var(--tomas-fondo);
-}
-.cita-voz .voz-label{
-  font-family:var(--display-sc); font-size:10.5px; letter-spacing:0.12em;
-  display:block; margin-bottom:8px;
-}
-.cita-voz.calvino .voz-label{ color:var(--calvino); }
-.cita-voz.agustin .voz-label{ color:var(--agustin); }
-.cita-voz.tomas .voz-label{ color:var(--tomas); }
-.cita-voz p{
-  font-family:var(--body); font-style:italic; font-size:16.5px;
-  margin-bottom:6px; text-align:left;
-}
-.cita-voz cite{
-  font-family:var(--mono); font-size:11px; letter-spacing:0.04em;
-  font-style:normal; color:var(--tinta-media);
-  display:block; text-align:right; margin-top:8px;
-}
-
-/* ============ DISPUTA EN TRES COLUMNAS — la firma visual ============ */
-.disputa-tricolumna{
-  margin:34px 0;
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  gap:0;
-  border:1.5px solid var(--tinta);
-}
-.col-disputa{
-  padding:20px 20px 22px;
-  border-right:1px solid var(--gris-borde);
-}
-.col-disputa:last-child{ border-right:none; }
-.col-disputa .col-cabecera{
-  font-family:var(--display-sc); font-size:11px; letter-spacing:0.12em;
-  padding:8px 0 10px; border-bottom:2px solid currentColor;
-  margin-bottom:14px; display:block;
-}
-.col-disputa.calvino .col-cabecera{ color:var(--calvino); border-color:var(--calvino); }
-.col-disputa.agustin .col-cabecera{ color:var(--agustin); border-color:var(--agustin); }
-.col-disputa.tomas .col-cabecera{ color:var(--tomas); border-color:var(--tomas); }
-.col-disputa p{ font-size:14.5px; line-height:1.65; text-align:left; margin-bottom:10px; }
-.col-disputa .col-clave{
-  font-family:var(--mono); font-size:11px; color:var(--tinta-media);
-  display:block; margin-top:12px; border-top:1px solid var(--gris-borde);
-  padding-top:8px;
-}
-
-/* ============ SILOGISMOS ============ */
-.silogismo{ margin:28px 0; border:1.5px solid var(--tinta); }
-.silogismo-cabecera{
-  background:var(--tinta); color:var(--papel);
-  padding:9px 20px;
-  font-family:var(--display-sc); font-size:12px; letter-spacing:0.08em;
-  display:flex; justify-content:space-between; align-items:center;
-}
-.silogismo-cabecera .forma{
-  font-family:var(--body); font-style:italic; letter-spacing:0; font-size:12.5px;
-  color:rgba(232,229,223,0.65);
-}
-.silogismo-cuerpo{ padding:20px 24px 22px; background:var(--papel-2); }
-.silogismo-linea{
-  display:grid; grid-template-columns:88px 1fr; gap:14px;
-  padding:6px 0; font-family:var(--body); font-size:15.5px; align-items:baseline;
-}
-.silogismo-linea .etiqueta{
-  font-family:var(--display-sc); font-size:11px; letter-spacing:0.06em;
-  color:var(--tomas); text-align:right; padding-top:2px;
-}
-.silogismo-linea.conclusion{
-  border-top:1px solid var(--tinta); margin-top:6px; padding-top:12px; font-weight:700;
-}
-.silogismo-linea.conclusion .etiqueta{ color:var(--calvino); }
-
-/* ============ TABLA COMPARATIVA ============ */
-.tabla-env{ overflow-x:auto; margin:24px 0; border:1px solid var(--tinta); }
-table.tabla-comp{
-  width:100%; border-collapse:collapse;
-  font-family:var(--body); font-size:14.5px; min-width:560px;
-}
-table.tabla-comp thead{ background:var(--tinta); color:var(--papel); }
-table.tabla-comp th{
-  padding:11px 16px; text-align:left;
-  font-family:var(--display-sc); font-size:11px; letter-spacing:0.06em; font-weight:700;
-}
-table.tabla-comp td{
-  padding:12px 16px; border-top:1px solid var(--gris-borde); vertical-align:top;
-}
-table.tabla-comp tbody tr:nth-child(even){ background:rgba(28,26,24,0.03); }
-table.tabla-comp td.cat{ font-weight:700; white-space:nowrap; color:var(--tinta-suave); }
-table.tabla-comp td.v-calvino{ color:var(--calvino); }
-table.tabla-comp td.v-agustin{ color:var(--agustin-claro); }
-table.tabla-comp td.v-tomas{ color:var(--tomas); }
-
-/* ============ OBJECIONES ============ */
-.objeciones{
-  margin:26px 0; background:rgba(28,26,24,0.03);
-  border:1px dashed var(--gris-borde);
-  padding:20px 24px;
-}
-.objeciones > h4{
-  font-family:var(--display-sc); font-size:13px; letter-spacing:0.08em;
-  color:var(--tomas); margin-bottom:12px;
-}
-.objecion{ margin-bottom:16px; }
-.objecion:last-child{ margin-bottom:0; }
-.objecion .num-obj{
-  font-family:var(--display); font-style:italic; font-weight:700;
-  color:var(--calvino); margin-right:6px;
-}
-.respuesta-obj{ margin-top:6px; padding-left:20px; border-left:2px solid var(--tomas); }
-.respuesta-obj .etiqueta-resp{
-  font-family:var(--display-sc); font-size:11px; letter-spacing:0.08em;
-  color:var(--tomas); display:block; margin-bottom:3px;
-}
-
-/* ============ SÍNTESIS ============ */
-.sintesis{
-  margin-top:26px; background:var(--tinta);
-  color:rgba(232,229,223,0.9); padding:20px 24px;
-}
-.sintesis h4{
-  font-family:var(--display-sc); font-size:11.5px; letter-spacing:0.1em;
-  color:rgba(232,229,223,0.6); margin-bottom:8px;
-}
-.sintesis p{ color:rgba(232,229,223,0.88); text-align:left; margin-bottom:0; font-size:15.5px; }
-
-/* lista */
-.lista-arg{ margin:16px 0; list-style:none; counter-reset:arg; }
-.lista-arg li{
-  counter-increment:arg; position:relative;
-  padding:7px 0 7px 38px; text-align:left; font-size:15.5px;
-}
-.lista-arg li::before{
-  content:counter(arg);
-  position:absolute; left:0; top:7px;
-  font-family:var(--display); font-weight:700; font-style:italic;
-  color:var(--tomas); font-size:17px; width:28px; text-align:right;
-}
-
-/* ============ PIE ============ */
-footer.pie-tratado{
-  text-align:center; padding:54px 40px;
-  border-top:3px solid var(--tinta); margin-top:40px;
-  background:var(--papel-2);
-}
-footer.pie-tratado .signo{
-  font-family:var(--display); font-size:28px; color:var(--tinta-media); margin-bottom:14px;
-}
-footer.pie-tratado p{
-  font-family:var(--body); font-style:italic;
-  color:var(--tinta-media); font-size:15.5px;
-  max-width:520px; margin:0 auto 6px; line-height:1.6;
-}
-footer.pie-tratado .sello{
-  margin-top:16px; font-family:var(--display-sc);
-  font-size:10.5px; letter-spacing:0.16em; color:var(--tinta-media);
-}
-
-/* ============ VOLVER ARRIBA ============ */
-.volver-arriba{
-  position:fixed; bottom:26px; right:26px;
-  width:48px; height:48px; border-radius:0;
-  background:var(--tinta); color:var(--papel);
-  border:1px solid var(--gris-borde);
-  display:flex; align-items:center; justify-content:center;
-  font-size:18px; cursor:pointer; box-shadow:var(--sombra);
-  opacity:0; pointer-events:none;
-  transition:opacity 0.3s ease, transform 0.25s ease; z-index:40;
-}
-.volver-arriba.visible{ opacity:1; pointer-events:auto; }
-.volver-arriba:hover{ transform:translateY(-3px); }
-
-/* ============ RESPONSIVE ============ */
-@media(max-width:980px){
-  aside.indice{
-    position:fixed; left:0; top:0; height:100vh; width:300px;
-    transform:translateX(-100%); transition:transform 0.3s ease; z-index:45;
-  }
-  aside.indice.abierto{ transform:translateX(0); }
-  .indice-toggle{ display:flex; }
-  .parte, .portada{ padding-left:28px; padding-right:28px; }
-  .articulo{ padding:28px 20px; }
-  .disputa-tricolumna{ grid-template-columns:1fr; }
-  .col-disputa{ border-right:none; border-bottom:1px solid var(--gris-borde); }
-  .voces-portada{ flex-direction:column; }
-}
-@media(max-width:600px){
-  body{ font-size:16px; }
-  .portada h1{ font-size:38px; }
-  .silogismo-linea{ grid-template-columns:66px 1fr; font-size:14.5px; }
-  .estadisticas-portada{ flex-wrap:wrap; }
-  .estadisticas-portada div{ min-width:50%; }
-}
-@media(prefers-reduced-motion:reduce){
-  html{ scroll-behavior:auto; }
-  .volver-arriba, .barra-progreso{ transition:none; }
+:root { --papel: var(--ds-text); --papel-2: var(--ds-text); --gris-borde: var(--ds-text-2); --tinta: var(--ds-text); --tinta-suave: var(--ds-text); --tinta-media: var(--ds-text-2); --calvino: var(--ds-green-text); --calvino-claro: var(--ds-green-text); --calvino-fondo: var(--ds-ghost); --calvino-borde: var(--ds-green-text); --agustin: var(--ds-accent-text); --agustin-claro: var(--ds-accent-text); --agustin-fondo: var(--ds-ghost); --agustin-borde: var(--ds-accent-text); --tomas: var(--ds-red-text); --tomas-claro: var(--ds-red-text); --tomas-fondo: var(--ds-ghost); --tomas-borde: var(--ds-red-text); --display: var(--ds-sans); --display-sc: var(--ds-sans); --body: var(--ds-sans); --mono: var(--ds-mono); --sombra: none; --sombra-suave: none; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-sans); font-size: 17.5px; line-height: 1.8; min-height: 100vh; position: relative; }
+a { color: var(--ds-red-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+::selection { background: var(--ds-red-tint); color: var(--ds-text); }
+:focus-visible { outline: 2px solid var(--ds-accent-solid); outline-offset: 3px; }
+.envoltura { display: flex; max-width: 1440px; margin: 0 auto; position: relative; z-index: 2; }
+.barra-progreso { position: fixed; top: 0; left: 0; height: 4px; background: var(--ds-accent-solid); z-index: 60; width: 0%; transition: width 0.1s linear; }
+.indice-toggle { display: none; position: fixed; top: 18px; left: 18px; z-index: 50; width: 48px; height: 48px; background: var(--ds-surface); color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: 0; font-size: 20px; cursor: pointer; align-items: center; justify-content: center; box-shadow: var(--ds-shadow); }
+.overlay-indice { display: none; position: fixed; inset: 0; background: var(--ds-scrim); z-index: 44; }
+.overlay-indice.visible { display: block; }
+aside.indice { width: 340px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--ds-surface); color: var(--ds-text); padding: 30px 0 60px; border-right: 2px solid var(--ds-border); scrollbar-width: thin; scrollbar-color: var(--ds-border-strong) transparent; }
+aside.indice::-webkit-scrollbar { width: 6px; }
+aside.indice::-webkit-scrollbar-thumb { background: var(--ds-border-strong); }
+aside.indice::-webkit-scrollbar-track { background: var(--ds-border-strong); }
+.indice-cabecera { padding: 0 24px 20px; border-bottom: 1px solid var(--ds-border); margin-bottom: 14px; }
+.indice-cabecera .marca { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-3); display: block; margin-bottom: 10px; text-transform: uppercase; }
+.indice-cabecera h2 { font-family: var(--ds-sans); font-weight: 400; font-style: italic; font-size: 24px; color: var(--ds-text); line-height: 1.25; }
+.indice-cabecera .sub { display: block; font-family: var(--ds-sans); font-size: 12px; color: var(--ds-text-3); margin-top: 8px; font-style: italic; line-height: 1.5; }
+.leyenda-voces { padding: 10px 24px 16px; border-bottom: 1px solid var(--ds-border); margin-bottom: 10px; }
+.leyenda-voces span { display: flex; align-items: center; gap: 8px; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; margin-bottom: 5px; }
+.leyenda-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.buscador-indice { padding: 0 22px 14px; }
+.buscador-indice input { width: 100%; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 0; color: var(--ds-text); padding: 8px 12px; font-family: var(--ds-sans); font-size: 14px; }
+.buscador-indice input::placeholder { color: var(--ds-text-2); font-style: italic; }
+#sinResultadosIndice { margin-top: 8px; font-size: 12px; color: var(--ds-text-2); font-style: italic; text-align: center; }
+nav.tabla-materias { padding: 0 10px; }
+.tm-parte { margin-bottom: 2px; }
+.tm-parte > a.tm-parte-titulo { display: flex; gap: 10px; align-items: baseline; padding: 9px 14px; font-family: var(--ds-sans); font-size: 12.5px; letter-spacing: -.018em; color: var(--ds-text-2); border-left: 2px solid transparent; }
+.tm-parte > a.tm-parte-titulo:hover { background: var(--ds-surface-2); color: var(--ds-text); text-decoration: none; }
+.tm-parte > a.tm-parte-titulo.activo { border-left-color: var(--ds-red-solid); color: var(--ds-text); background: var(--ds-red-tint); }
+.tm-parte > a.tm-parte-titulo.activo-calvino { border-left-color: var(--ds-green-solid); background: var(--ds-green-tint); }
+.tm-parte > a.tm-parte-titulo.activo-agustin { border-left-color: var(--ds-accent-solid); background: var(--ds-accent-tint); }
+.tm-parte-num { color: var(--ds-text-2); font-family: var(--ds-sans); font-style: italic; font-size: 15px; flex-shrink: 0; }
+ul.tm-articulos { list-style: none; margin: 0 0 8px 16px; border-left: 1px solid var(--ds-border); padding-left: 12px; }
+ul.tm-articulos li a { display: block; padding: 4px 10px; font-size: 12.5px; color: var(--ds-text-3); line-height: 1.4; }
+ul.tm-articulos li a:hover { background: var(--ds-surface-2); color: var(--ds-text-2); text-decoration: none; }
+ul.tm-articulos li a.activo { background: var(--ds-red-tint); color: var(--ds-text); border-left: 2px solid var(--ds-red-solid); margin-left: -1px; padding-left: 9px; }
+.indice-pie { margin-top: 24px; padding: 16px 24px 0; border-top: 1px solid var(--ds-border); font-family: var(--ds-sans); font-style: italic; font-size: 12.5px; color: var(--ds-text-2); text-align: center; line-height: 1.6; }
+main { flex: 1; min-width: 0; padding: 0 0 120px; }
+.portada { position: relative; padding: 80px 72px 72px; border-bottom: 1px solid var(--ds-border); background: var(--ds-bg); border-radius: var(--ds-r-m); }
+.portada::before { content: ""; position: absolute; top: 0; left: 72px; right: 72px; height: 6px; background: var(--ds-green-solid); }
+.portada .tipo-doc { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); margin-bottom: 6px; margin-top: 20px; display: block; }
+.portada h1 { font-family: var(--ds-sans); font-weight: 650; font-style: italic; font-size: var(--ds-h1); line-height: 0.97; color: var(--ds-text); }
+.portada h1 .de { font-weight: 400; display: block; font-size: 0.55em; letter-spacing: 0.04em; color: var(--ds-text-2); margin-bottom: 6px; }
+.portada .subtitulo { max-width: 660px; margin: 28px 0 0; font-family: var(--ds-sans); font-style: italic; font-size: 18px; color: var(--ds-text); line-height: 1.65; }
+.voces-portada { display: flex; gap: 0; margin-top: 46px; }
+.voz-escudo { flex: 1; padding: 22px 24px; border: 1px solid var(--ds-border); border-left: 2px solid currentColor; background: var(--ds-surface); border-radius: var(--ds-r-m); }
+.voz-escudo.calvino { color: var(--ds-green-text); border-color: var(--ds-green-line); }
+.voz-escudo.agustin { color: var(--ds-accent-text); border-color: var(--ds-accent-line); margin-left: -1px; }
+.voz-escudo.tomas { color: var(--ds-red-text); border-color: var(--ds-red-line); margin-left: -1px; }
+.voz-escudo .nombre { font-family: var(--ds-sans); font-size: 13.5px; letter-spacing: .04em; display: block; margin-bottom: 5px; }
+.voz-escudo .rol { font-family: var(--ds-sans); font-style: italic; font-size: 13px; color: var(--ds-text-2); }
+.estadisticas-portada { display: flex; gap: 0; margin-top: 36px; border: 1px solid var(--ds-border); }
+.estadisticas-portada div { flex: 1; padding: 14px 18px; border-right: 1px solid var(--ds-border); text-align: center; }
+.estadisticas-portada div:last-child { border-right: none; }
+.estadisticas-portada .num { font-family: var(--ds-sans); font-weight: 600; font-size: 34px; color: var(--ds-text); display: block; }
+.estadisticas-portada .lbl { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); }
+.parte { padding: 64px 72px 8px; scroll-margin-top: 0; }
+.parte-encabezado { margin-bottom: 44px; }
+.parte-encabezado .num-parte { font-family: var(--ds-mono); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); display: block; margin-bottom: 8px; }
+.parte-encabezado h2 { font-family: var(--ds-sans); font-weight: 650; font-style: italic; font-size: var(--ds-h2); color: var(--ds-text); border-bottom: 1px solid var(--ds-border); padding-bottom: 12px; line-height: 1.15; }
+.parte-encabezado .desc { max-width: 640px; margin-top: 14px; font-family: var(--ds-sans); font-style: italic; color: var(--ds-text-2); font-size: 16px; line-height: 1.6; }
+.divisor-recto { border: none; border-top: 1px solid var(--ds-border); margin: 10px 0 0; }
+.articulo { max-width: 780px; margin: 0 auto 60px; scroll-margin-top: 86px; background: var(--ds-surface); border: 1px solid var(--ds-border); padding: 40px 50px; position: relative; border-radius: var(--ds-r-m); }
+.articulo-etiqueta { font-family: var(--ds-mono); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); margin-bottom: 6px; display: block; }
+.articulo h3 { font-family: var(--ds-sans); font-weight: 600; font-style: italic; font-size: var(--ds-h3); color: var(--ds-text); margin-bottom: 22px; line-height: 1.3; }
+.capitular { float: left; font-family: var(--ds-sans); font-weight: 600; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 0.82; color: var(--ds-accent-text); padding: 4px 10px 0 0; margin-top: 4px; }
+.articulo p { margin-bottom: 15px; text-align: start; hyphens: auto; }
+.articulo strong { font-weight: 600; }
+.articulo em { font-style: italic; }
+.cita-fuente { margin: 22px 0; background: var(--ds-surface); color: var(--ds-text-2); padding: 18px 22px; font-family: var(--ds-mono); font-size: 15px; line-height: 1.65; border: 1px solid var(--ds-border); border-radius: var(--ds-r-m); }
+.cita-fuente .lang { display: block; font-size: 12px; letter-spacing: .04em; color: var(--ds-text-3); margin-bottom: 8px; text-transform: uppercase; }
+.cita-fuente cite { display: block; margin-top: 10px; font-size: 12px; letter-spacing: .04em; color: var(--ds-text-3); font-style: normal; }
+.cita-voz { margin: 26px 0; padding: 20px 24px; border-left: 2px solid; position: relative; }
+.cita-voz.calvino { border-color: var(--ds-green-line); background: var(--ds-green-tint); }
+.cita-voz.agustin { border-color: var(--ds-accent-line); background: var(--ds-accent-tint); }
+.cita-voz.tomas { border-color: var(--ds-red-line); background: var(--ds-red-tint); }
+.cita-voz .voz-label { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; display: block; margin-bottom: 8px; }
+.cita-voz.calvino .voz-label { color: var(--ds-green-text); }
+.cita-voz.agustin .voz-label { color: var(--ds-accent-text); }
+.cita-voz.tomas .voz-label { color: var(--ds-red-text); }
+.cita-voz p { font-family: var(--ds-serif); font-style: italic; font-size: 16.5px; margin-bottom: 6px; text-align: left; }
+.cita-voz cite { font-family: var(--ds-mono); font-size: 12px; letter-spacing: 0.04em; font-style: normal; color: var(--ds-text-2); display: block; text-align: right; margin-top: 8px; }
+.disputa-tricolumna { margin: 34px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid var(--ds-border); }
+.col-disputa { padding: 20px 20px 22px; border-right: 1px solid var(--ds-border); }
+.col-disputa:last-child { border-right: none; }
+.col-disputa .col-cabecera { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; padding: 8px 0 10px; border-bottom: 1px solid currentColor; margin-bottom: 14px; display: block; }
+.col-disputa.calvino .col-cabecera { color: var(--ds-green-text); border-color: var(--ds-green-line); }
+.col-disputa.agustin .col-cabecera { color: var(--ds-accent-text); border-color: var(--ds-accent-line); }
+.col-disputa.tomas .col-cabecera { color: var(--ds-red-text); border-color: var(--ds-red-line); }
+.col-disputa p { font-size: 14.5px; line-height: 1.65; text-align: left; margin-bottom: 10px; }
+.col-disputa .col-clave { font-family: var(--ds-mono); font-size: 12px; color: var(--ds-text-2); display: block; margin-top: 12px; border-top: 1px solid var(--ds-border); padding-top: 8px; }
+.silogismo { margin: 28px 0; border: 1px solid var(--ds-border); }
+.silogismo-cabecera { background: var(--ds-surface); color: var(--ds-text); padding: 9px 20px; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; border-radius: var(--ds-r-s); }
+.silogismo-cabecera .forma { font-family: var(--ds-sans); font-style: italic; letter-spacing: 0; font-size: 12.5px; color: var(--ds-text-2); }
+.silogismo-cuerpo { padding: 20px 24px 22px; background: var(--ds-surface); border-radius: var(--ds-r-m); }
+.silogismo-linea { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 6px 0; font-family: var(--ds-sans); font-size: 15.5px; align-items: baseline; }
+.silogismo-linea .etiqueta { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-red-text); text-align: right; padding-top: 2px; }
+.silogismo-linea.conclusion { border-top: 1px solid var(--ds-border); margin-top: 6px; padding-top: 12px; font-weight: 600; }
+.silogismo-linea.conclusion .etiqueta { color: var(--ds-green-text); }
+.tabla-env { overflow-x: auto; margin: 24px 0; border: 1px solid var(--ds-border); }
+table.tabla-comp { width: 100%; border-collapse: collapse; font-family: var(--ds-sans); font-size: 14.5px; min-width: 560px; }
+table.tabla-comp thead { background: var(--ds-surface-2); color: var(--ds-text); }
+table.tabla-comp th { padding: 11px 16px; text-align: left; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; font-weight: 600; }
+table.tabla-comp td { padding: 12px 16px; border-top: 1px solid var(--ds-border); vertical-align: top; }
+table.tabla-comp tbody tr:nth-child(even) { background: var(--ds-surface); }
+table.tabla-comp td.cat { font-weight: 600; white-space: nowrap; color: var(--ds-text); }
+table.tabla-comp td.v-calvino { color: var(--ds-green-text); }
+table.tabla-comp td.v-agustin { color: var(--ds-accent-text); }
+table.tabla-comp td.v-tomas { color: var(--ds-red-text); }
+.objeciones { margin: 26px 0; background: var(--ds-surface); border: 1px dashed var(--ds-border); padding: 20px 24px; border-radius: var(--ds-r-m); }
+.objeciones > h4 { font-family: var(--ds-sans); font-size: 13px; letter-spacing: -.018em; color: var(--ds-text); margin-bottom: 12px; }
+.objecion { margin-bottom: 16px; }
+.objecion:last-child { margin-bottom: 0; }
+.objecion .num-obj { font-family: var(--ds-sans); font-style: italic; font-weight: 600; color: var(--ds-green-text); margin-right: 6px; }
+.respuesta-obj { margin-top: 6px; padding-left: 20px; border-left: 2px solid var(--ds-red-solid); }
+.respuesta-obj .etiqueta-resp { font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-red-text); display: block; margin-bottom: 3px; }
+.sintesis { margin-top: 26px; background: var(--ds-surface); color: var(--ds-text); padding: 20px 24px; border-radius: var(--ds-r-m); }
+.sintesis h4 { font-family: var(--ds-sans); font-size: 12px; letter-spacing: -.018em; color: var(--ds-text-2); margin-bottom: 8px; }
+.sintesis p { color: var(--ds-text); text-align: left; margin-bottom: 0; font-size: 15.5px; }
+.lista-arg { margin: 16px 0; list-style: none; counter-reset: arg; }
+.lista-arg li { counter-increment: arg; position: relative; padding: 7px 0 7px 38px; text-align: left; font-size: 15.5px; }
+.lista-arg li::before { content: counter(arg); position: absolute; left: 0; top: 7px; font-family: var(--ds-sans); font-weight: 600; font-style: italic; color: var(--ds-red-text); font-size: 17px; width: 28px; text-align: right; }
+footer.pie-tratado { text-align: center; padding: 54px 40px; border-top: 1px solid var(--ds-border); margin-top: 40px; background: var(--ds-surface); }
+footer.pie-tratado .signo { font-family: var(--ds-sans); font-size: 28px; color: var(--ds-text-2); margin-bottom: 14px; }
+footer.pie-tratado p { font-family: var(--ds-sans); font-style: italic; color: var(--ds-text-2); font-size: 15.5px; max-width: 520px; margin: 0 auto 6px; line-height: 1.6; }
+footer.pie-tratado .sello { margin-top: 16px; font-family: var(--ds-sans); font-size: 12px; letter-spacing: .04em; color: var(--ds-text-2); }
+.volver-arriba { position: fixed; bottom: 26px; right: 26px; width: 48px; height: 48px; border-radius: 0; background: var(--ds-surface); color: var(--ds-text); border: 1px solid var(--ds-border); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; box-shadow: var(--ds-shadow); opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.25s ease; z-index: 40; }
+.volver-arriba.visible { opacity: 1; pointer-events: auto; }
+.volver-arriba:hover { transform: translateY(-3px); }
+@media(max-width:980px) {
+  aside.indice { position: fixed; left: 0; top: 0; height: 100vh; width: 300px; transform: translateX(-100%); transition: transform 0.3s ease; z-index: 45; }
+  aside.indice.abierto { transform: translateX(0); }
+  .indice-toggle { display: flex; }
+  .parte, .portada { padding-left: 28px; padding-right: 28px; }
+  .articulo { padding: 28px 20px; }
+  .disputa-tricolumna { grid-template-columns: 1fr; }
+  .col-disputa { border-right: none; border-bottom: 1px solid var(--ds-border); }
+  .voces-portada { flex-direction: column; }
+}
+@media(max-width:600px) {
+  body { font-size: 16px; }
+  .portada h1 { font-size: var(--ds-h1); }
+  .silogismo-linea { grid-template-columns: 66px 1fr; font-size: 14.5px; }
+  .estadisticas-portada { flex-wrap: wrap; }
+  .estadisticas-portada div { min-width: 50%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  .volver-arriba, .barra-progreso { transition: none; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../css/dossier.css">
 </head>
 <body>
 
@@ -562,13 +181,13 @@ footer.pie-tratado .sello{
       <span class="sub">Calvino vs. Agustín vs. Tomás de Aquino</span>
     </div>
     <div class="leyenda-voces">
-      <span><span class="leyenda-dot" style="background:#2A5C45"></span> Calvino — la afirmación</span>
-      <span><span class="leyenda-dot" style="background:#8B6914"></span> Agustín — la fuente alegada</span>
-      <span><span class="leyenda-dot" style="background:#8B1A1A"></span> Tomás — la refutación</span>
+      <span><span class="leyenda-dot" style="background:var(--ds-green-tint)"></span> Calvino — la afirmación</span>
+      <span><span class="leyenda-dot" style="background:var(--ds-accent-tint)"></span> Agustín — la fuente alegada</span>
+      <span><span class="leyenda-dot" style="background:var(--ds-red-tint)"></span> Tomás — la refutación</span>
     </div>
     <div class="buscador-indice">
       <input type="text" id="buscadorIndice" placeholder="Buscar en el índice…" autocomplete="off">
-      <div id="sinResultadosIndice" style="display:none;">Sin coincidencias</div>
+      <div id="sinResultadosIndice" style="display:none">Sin coincidencias</div>
     </div>
     <nav class="tabla-materias" id="tablaMaterias">
 
@@ -1670,9 +1289,9 @@ footer.pie-tratado .sello{
             <thead>
               <tr>
                 <th>Punto doctrinal</th>
-                <th style="color:#6CAF8E">✦ Calvino</th>
-                <th style="color:#C9A84C">✦ Agustín</th>
-                <th style="color:#CF5C5C">✦ Tomás</th>
+                <th style="color:var(--ds-green-text)">✦ Calvino</th>
+                <th style="color:var(--ds-accent-text)">✦ Agustín</th>
+                <th style="color:var(--ds-red-text)">✦ Tomás</th>
               </tr>
             </thead>
             <tbody>
@@ -1835,14 +1454,14 @@ footer.pie-tratado .sello{
         sesión VI (<em>De Iustificatione</em>, enero 1547), sin condenar a Agustín pero
         cerrando las interpretaciones calvinistas de las consecuencias de la predestinación.</p>
 
-        <div class="cita-voz tomas" style="border-color:var(--tinta); background:rgba(28,26,24,0.04);">
-          <span class="voz-label" style="color:var(--tinta)">✦ Concilio de Trento — Canon 17 (contra la predestinación sin libre albedrío)</span>
+        <div class="cita-voz tomas" style="border-color:var(--ds-border);background:var(--ds-surface)">
+          <span class="voz-label" style="color:var(--ds-text)">✦ Concilio de Trento — Canon 17 (contra la predestinación sin libre albedrío)</span>
           <p>"Si quis praedestinationem ad bonum asserere vellet, ita ut fideles Dei tanquam praedestinati, non tamquam libere electi, de sua salute desperarent [...] anathema sit."</p>
           <cite>Concilio de Trento, Sesión VI, Can. 17 — Denzinger-Hünermann (Dz. 1567); trad.: "Si alguien afirmara la predestinación al bien de tal modo que los fieles de Dios, considerándose predestinados, no electos libremente, desesperaran de su salvación [...] sea anatema."</cite>
         </div>
 
-        <div class="cita-voz tomas" style="border-color:var(--tinta); background:rgba(28,26,24,0.04);">
-          <span class="voz-label" style="color:var(--tinta)">✦ Concilio de Trento — Decreto sobre la justificación, cap. 3 (voluntad salvífica universal)</span>
+        <div class="cita-voz tomas" style="border-color:var(--ds-border);background:var(--ds-surface)">
+          <span class="voz-label" style="color:var(--ds-text)">✦ Concilio de Trento — Decreto sobre la justificación, cap. 3 (voluntad salvífica universal)</span>
           <p>"Deus [...] omnes homines vult salvos fieri et ad agnitionem veritatis venire [...] sed eos qui iustificantur, ipse solus Deus movet, qui in eis bona opera operatur."</p>
           <cite>Trento, Sesión VI, cap. 3 — Dz. 1521; trad.: "Dios quiere que todos los hombres se salven y lleguen al conocimiento de la verdad [...] pero a quienes son justificados, el mismo Dios los mueve, quien obra en ellos las obras buenas."</cite>
         </div>
