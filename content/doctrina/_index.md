@@ -28,3 +28,4 @@ Aqui se desarrollaran los contenidos esenciales de la fe cristiana de forma orde
 - [De Assumptione (Dossier)](/doctrina/de-assumptione-dossier/)
 - [La Transubstanciacion (Dossier)](/doctrina/transubstanciacion-dossier/)
 - [Contra la Sola Scriptura (Dossier)](/doctrina/sola-scriptura-dossier/)
+- [De la sombra a Cristo: la Ley, el maná y el sábado (Dossier)](/doctrina/sombra-cristo-dossier/)
