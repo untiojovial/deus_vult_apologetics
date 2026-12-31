@@ -43,7 +43,7 @@ El propietario escribe «continúa el proyecto». La sesión nueva lee este arch
   esmeralda (islam), pergamino (historia/Biblia/patrística) y marino (doctrina/filosofía/exégesis). Desde el 2026-12-30
   `integrar.py` les aplica después el sistema visual «Ultramar», común a todo el sitio (ver `DESIGN_AUDIT.md` §7).
 - Los investigadores escriben Markdown estructurado; solo el director genera HTML e integra.
-- No se corrige contenido antiguo: solo `RECOMENDACIONES_DOSSIERES_ANTIGUOS.md`.
+- No se corrige contenido antiguo: solo `RECOMENDACIONES_DOSSIERES_ANTIGUOS.md`. Excepción encargada por el propietario el 2026-12-31: el dossier de Isaías 42 (`static/refutaciones/isaias-42-siervo.html` y su envoltorio), renovado por completo y registrado como RENOVADO en `PROTECTED_FILES.json`. Fuentes en `dossieres/R-isaias-42-siervo/fuentes.json`.
 - No se hace push a `main`.
 
 ## Pendiente de decisión del propietario

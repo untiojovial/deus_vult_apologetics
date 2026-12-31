@@ -20,7 +20,7 @@
 
 ## 2. Reglas inviolables (del propietario)
 
-1. No renombrar apartados, subapartados ni dossieres. No eliminar, reescribir, resumir ni alterar dossieres antiguos (texto, citas, imágenes, conclusiones). No romper rutas ni funcionalidades. *Excepción autorizada por el propietario el 2026-12-30:* su **presentación** sí puede cambiar, solo mediante `scripts/redisenar_dossieres.py`.
+1. No renombrar apartados, subapartados ni dossieres. No eliminar, reescribir, resumir ni alterar dossieres antiguos (texto, citas, imágenes, conclusiones). No romper rutas ni funcionalidades. *Excepción autorizada por el propietario el 2026-12-30:* su **presentación** sí puede cambiar, solo mediante `scripts/redisenar_dossieres.py`. *Excepción del 2026-12-31:* el propietario encargó mejorar el contenido del dossier de Isaías 42, que pasa a estar **RENOVADO** (§3). Cada mejora de contenido exige un encargo expreso y propio.
 2. Errores hallados en dossieres antiguos → solo a `RECOMENDACIONES_DOSSIERES_ANTIGUOS.md`. No se corrigen sin permiso.
 3. Los 50 dossieres nuevos usan el **mismo lenguaje visual** que los antiguos (familia dominante, ver §5). Componentes nuevos solo aditivos.
 4. Nada inventado: ni citas, ni páginas, ni DOI, ni manuscritos, ni consensos, ni artículos rivales, ni publicaciones de X. Lo no verificado se marca como tal y no se usa como prueba.
@@ -33,6 +33,7 @@
 - `scripts/manifest.py build` → `EXISTING_CONTENT_MANIFEST.json` (263 archivos, sha256, palabras, títulos, rutas) y `PROTECTED_FILES.json` (241 **ESTRICTO**, 22 **ADITIVO**), calculados sobre los blobs del commit base.
 - `scripts/manifest.py verify` → falla si cualquier archivo ESTRICTO difiere del commit base (árbol de trabajo y HEAD). En los dossieres HTML ignora la presentación (`<style>`, `style=""`, colores de SVG, fuentes) y exige que texto, marcado, id, clases, enlaces y scripts sean idénticos. **Ejecutar antes de cada commit y al final de cada lote.**
 - ESTRICTO = `static/refutaciones/*.html` + todo `content/**/*.md` que no sea `_index.md`. ADITIVO = `_index.md`, `hugo.toml`, `layouts/`, `assets/`, `archetypes/` (pueden evolucionar para el rediseño, sin renombrar ni romper rutas).
+- RENOVADO = archivos antiguos mejorados por encargo del propietario (hoy, los dos del dossier de Isaías 42: quedan 239 ESTRICTO y 2 RENOVADO). `verify` los compara con el sha256 de su versión registrada, y ni `redisenar_dossieres.py` ni `integrar.py` los reescriben. Tras un cambio encargado: `scripts/manifest.py renovar <ruta>` y `scripts/datos_sitio.py`. Su expediente está en `dossieres/R-<slug>/`.
 - Los investigadores (subagentes) solo escriben en `_proyecto/investigadores/Rxx/` y `_proyecto/dossieres/Dxx/`. La integración en `static/` y `content/` la hace únicamente el director.
 
 ## 4. Estructura persistente (`_proyecto/`)

@@ -4,10 +4,14 @@
 Los envoltorios .md antiguos estan protegidos y no pueden recibir metadatos nuevos; por eso el area de
 controversia, la extension y los encabezados internos se aportan desde este archivo de datos, calculado a
 partir de EXISTING_CONTENT_MANIFEST.json, EXISTING_TOPIC_MAP.json y del propio HTML (solo lectura).
+De los dossieres renovados (PROTECTED_FILES.json) se toman la extension y los encabezados del arbol de trabajo.
 
   python _proyecto/scripts/datos_sitio.py
 """
-import html, json, os, re, subprocess, unicodedata
+import html, json, os, re, subprocess, sys, unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from manifest import cargar_prot, plain_text, ruta_local  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROY = os.path.join(ROOT, "_proyecto")
@@ -20,13 +24,23 @@ BUCKET = [("islam", "Islam"), ("protest", "Protestantismo"), ("ortodox", "Ortodo
           ("critic", "Crítica histórica y judaísmo"), ("escept", "Crítica histórica y judaísmo")]
 
 
+RENOVADO = cargar_prot().get("RENOVADO", {})
+
+
 def nrm(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
 
 
+def leer(path):
+    if path in RENOVADO:
+        with open(ruta_local(path), "rb") as f:
+            return f.read()
+    return subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{path}"], capture_output=True).stdout
+
+
 def encabezados(path):
     """h2 del HTML del dossier (texto plano), para el indice de busqueda."""
-    raw = subprocess.run(["git", "-C", ROOT, "show", f"HEAD:{path}"], capture_output=True).stdout.decode("utf-8", "replace")
+    raw = leer(path).decode("utf-8", "replace")
     hs = []
     for m in re.finditer(r"<h2[^>]*>(.*?)</h2>", raw, re.S | re.I):
         t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))).strip()
@@ -48,7 +62,7 @@ def main():
         t = tmap.get(e["url"], {})
         inter = nrm(str(t.get("interlocutor", "")))
         area = next((b for k, b in BUCKET if k in inter), "")
-        w = words.get(hp, 0)
+        w = len(plain_text(leer(hp)).split()) if hp in RENOVADO else words.get(hp, 0)
         if e["path"].startswith("content/idiomas/"):
             area, w = "", 0
         out[url] = {"area": area, "palabras": w if w > 300 else 0, "encabezados": encabezados(hp) if w > 300 else []}

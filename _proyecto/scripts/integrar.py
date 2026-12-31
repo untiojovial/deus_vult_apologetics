@@ -46,7 +46,7 @@ def integrar(did, reg, prot, forzar):
     html_rel = f"static/refutaciones/{slug}.html"
     md_rel = f"content/{apartado}/{slug}-dossier.md"
     for rel in (html_rel, md_rel):
-        if rel in prot["ESTRICTO"]:
+        if rel in prot["ESTRICTO"] or rel in prot.get("RENOVADO", {}):
             sys.exit(f"{did}: {rel} es un archivo PROTEGIDO; cambia el slug")
     with open(rep["salida"], encoding="utf-8", newline="") as f:
         html = redisenar_dossieres.redisenar(f.read(), slug)
