@@ -20,7 +20,7 @@ aliases:
 - [Dilema Apostolico (Dossier)](/respondiendo-al-islam/dilema-apostolico-dossier/)
 - [Surah 4:82 - Falacia (Dossier)](/respondiendo-al-islam/surah-4-82-falacia-dossier/)
 - [Tawhid y Omnipotencia (Dossier)](/respondiendo-al-islam/tawhid-omnipotencia-dossier/)
-- [Isaias 42 y el Siervo de Yahve (Dossier)](/respondiendo-al-islam/isaias-42-siervo-dossier/)
+- [Isaías 42 y el Siervo de Yahvé (Dossier)](/respondiendo-al-islam/isaias-42-siervo-dossier/)
 - [La Edad de Rebeca (Dossier)](/respondiendo-al-islam/rebeca-edad-dossier/)
 - [Edad de Maria (Dossier)](/respondiendo-al-islam/edad-maria-dossier/)
 - [El Paraclito de Juan 14-16 (Dossier)](/respondiendo-al-islam/paracleto-dossier/)

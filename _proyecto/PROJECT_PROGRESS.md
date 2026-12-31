@@ -66,6 +66,15 @@ Sin dossier propio: papado/primado romano · resurrección · problema del mal y
   desbordamiento a 375, 768 y 1024 px; modo oscuro; menú móvil; filtros; búsqueda.
 - No verificado: lectores de pantalla reales, Safari/iOS, rendimiento con Lighthouse.
 
+### Dossier de Isaías 42 renovado (2026-12-31, encargo del propietario)
+- De 6.601 a unas 15.600 palabras: 9 partes, 54 secciones, doce silogismos numerados y tres auxiliares, con el apoyo de cada premisa, su
+  punto débil y su grado de fuerza. Se conservan ruta, título y anclas anteriores.
+- Corrige afirmaciones falsas de la versión antigua (que ninguna fuente islámica aplicara Is 42 a Muhammad; que no hubiera relatos de
+  curaciones de ciegos; dos citas griegas inexactas; Hch 2,17 atribuido a Is 44,3) y añade la lectura islámica en su mejor versión.
+- 43 fuentes registradas en `dossieres/R-isaias-42-siervo/fuentes.json`: 41 leídas y 2 consultadas solo en extracto.
+- Revisión adversarial independiente en dos pasadas: ocho observaciones, todas integradas (la principal: Is 42,3 no prohíbe toda guerra).
+- Protección: estado RENOVADO y orden `manifest.py renovar`.
+
 ### Incidencias
 - Límite de 20 subagentes simultáneos; límite de uso de 5 h alcanzado una vez (9 agentes cortados).
 - Hugo no está instalado en la máquina (ver `BLOCKERS.md`).

@@ -1,6 +1,6 @@
 # Recomendaciones sobre dossieres antiguos (NO APLICADAS)
 
-> Detectadas por los auditores al leer cada dossier. Son **sospechas a verificar**, no errores confirmados. El contenido antiguo está protegido: nada de esto se ha modificado. Requiere autorización expresa del propietario.
+> Detectadas por los auditores al leer cada dossier. Son **sospechas a verificar**, no errores confirmados. El contenido antiguo está protegido: nada de esto se ha modificado, salvo el dossier de Isaías 42, renovado por encargo del propietario el 2026-12-31. Requiere autorización expresa del propietario.
 
 
 ## 100 Profecias Cumplidas en los Cuatro Evangelios (Dossier)  (`/biblia/profecias-evangelios-dossier/`)
@@ -860,7 +860,7 @@
 - El Syrus Sinaiticus se presenta como testimonio aislado frente a cuatro manuscritos; conviene comprobarlo en el aparato crítico antes de afirmarlo.
 - La cita de Brown («La tradición cristiana ha identificado esta figura…») parece parafraseada; no debe presentarse como cita textual sin comprobar la edición.
 - «Ningún cristiano antiguo anticipó a Mahoma como Paráclito» es un argumento de silencio; debería formularse como observación y no como hecho.
-- El dossier dice que el hadiz de ʿAṭāʾ ibn Yasār cita Isaías 42; conviene verificar el texto de Bujari 2125 antes de afirmarlo.
+- El dossier dice que el hadiz de ʿAṭāʾ ibn Yasār cita Isaías 42; conviene verificar el texto de Bujari 2125 antes de afirmarlo. (Comprobado el 2026-12-31: el hadiz dice «en la Torá» y no nombra a Isaías; el parecido con Is 42,1-7 es real.)
 - Las cifras de la distancia entre Ibn Isḥāq (m. 767) y Mahoma aparecen como «130 años» en la sección XI y como «135 años» en el silogismo V; conviene unificarlas.
 
 ## El Tawatur bajo la Psicologia Cognitiva (Dossier)  (`/respondiendo-al-islam/tawatur-psicologia-cognitiva-dossier/`)
@@ -918,6 +918,7 @@
 - Las numeraciones de Sahih Muslim 2215 (libro 39, hadiz 89) y de Bujari 5771 (libro 76, hadiz 89) deben comprobarse en sunnah.com.
 
 ## Isaias 42 y el Siervo de Yahve (Dossier)  (`/respondiendo-al-islam/isaias-42-siervo-dossier/`)
+> **APLICADAS el 2026-12-31** por encargo del propietario: las siete observaciones siguientes están resueltas en la versión renovada del dossier.
 - Hch 2:17 cita Joel 2:28, no Is 44:3; la tabla de convergencia atribuye a Hch 2:17 la tradición de Is 44:3, lo que es impreciso.
 - Is 49:3 nombra al Siervo como Israel; la premisa de que los cuatro Cantos describen «al mismo individuo» necesita matizarse, porque el argumento de unidad depende de ella.
 - Leer baḥûṣ como «vociferación de mercado» y ἔξω de la LXX como «bullicio de mercado» es una interpretación léxica afirmada sin referencia a diccionarios ni estudios.

@@ -4,12 +4,14 @@
 Uso:
   python _proyecto/scripts/manifest.py build    # genera manifiesto desde el commit base (solo la 1a vez)
   python _proyecto/scripts/manifest.py verify   # comprueba que nada protegido ha cambiado
+  python _proyecto/scripts/manifest.py renovar <ruta>...  # registra la version mejorada de un archivo protegido
+                                                          # (solo con encargo expreso del propietario)
   python _proyecto/scripts/manifest.py extract <dir>  # vuelca texto plano de cada dossier a <dir>
 
 El manifiesto se calcula sobre los BLOBS del commit base (BASE_COMMIT), no sobre el
 arbol de trabajo, de modo que es reproducible e independiente de finales de linea.
 """
-import hashlib, json, os, re, subprocess, sys, html
+import datetime, hashlib, json, os, re, subprocess, sys, html
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from redisenar_dossieres import CARPETA, esqueleto  # noqa: E402
@@ -19,6 +21,9 @@ PROY = os.path.join(ROOT, "_proyecto")
 EXCEPCION = ("Autorizada por el propietario el 2026-12-30: en static/refutaciones/*.html puede cambiar la presentacion "
              "(<style>, style=\"\", colores de SVG, fuentes y hoja comun). Texto, marcado, id, clases, enlaces y scripts "
              "siguen protegidos: verify exige que sean identicos a los del commit base.")
+RENOVACION = ("Archivos antiguos cuyo contenido se ha mejorado por encargo expreso del propietario. Dejan de compararse con el "
+              "commit base y quedan protegidos por el sha256 de su version mejorada (con finales de linea LF). Ningun script "
+              "los regenera.")
 BASE_COMMIT = "75cafb8"  # ultimo commit del propietario antes del proyecto
 
 STRICT_PREFIXES = ("static/refutaciones/",)          # dossieres HTML: intocables
@@ -77,6 +82,28 @@ def plain_text(raw):
     return s.strip()
 
 
+def ruta_local(p):
+    return os.path.join(ROOT, p.replace("/", os.sep))
+
+
+def sha_lf(ruta):
+    with open(ruta, "rb") as f:
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def cargar_prot():
+    ruta = os.path.join(PROY, "PROTECTED_FILES.json")
+    if not os.path.exists(ruta):
+        return {}
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def guardar_prot(prot):
+    with open(os.path.join(PROY, "PROTECTED_FILES.json"), "w", encoding="utf-8") as f:
+        json.dump(prot, f, ensure_ascii=False, indent=1)
+
+
 def base_files():
     return [p for p in git("ls-tree", "-r", "--name-only", BASE_COMMIT).splitlines() if classify(p)]
 
@@ -111,24 +138,38 @@ def build():
     manifest = {"base_commit": git("rev-parse", BASE_COMMIT).strip(), "total": len(entries), "archivos": entries}
     with open(os.path.join(PROY, "EXISTING_CONTENT_MANIFEST.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)
+    ren = cargar_prot().get("RENOVADO", {})
     prot = {
         "base_commit": manifest["base_commit"],
         "reglas": {
             "ESTRICTO": "No modificar ni un byte. Dossieres HTML, sus envoltorios .md y articulos existentes.",
             "ADITIVO": "Puede evolucionar para el rediseno general (indices, plantillas, CSS, config), sin renombrar apartados ni romper rutas.",
                         "EXCEPCION_PRESENTACION": EXCEPCION,
+            "RENOVADO": RENOVACION,
         },
-        "ESTRICTO": {e["path"]: e["sha256"] for e in entries if e["proteccion"] == "ESTRICTO"},
+        "ESTRICTO": {e["path"]: e["sha256"] for e in entries if e["proteccion"] == "ESTRICTO" and e["path"] not in ren},
+        "RENOVADO": ren,
         "ADITIVO": [e["path"] for e in entries if e["proteccion"] == "ADITIVO"],
     }
-    with open(os.path.join(PROY, "PROTECTED_FILES.json"), "w", encoding="utf-8") as f:
-        json.dump(prot, f, ensure_ascii=False, indent=1)
+    guardar_prot(prot)
     print(f"manifiesto: {len(entries)} archivos; estrictos: {len(prot['ESTRICTO'])}; aditivos: {len(prot['ADITIVO'])}")
 
 
+def renovar(rutas):
+    prot = cargar_prot()
+    ren = prot.setdefault("RENOVADO", {})
+    prot["reglas"]["RENOVADO"] = RENOVACION
+    for p in (r.replace("\\", "/") for r in rutas):
+        if p not in prot["ESTRICTO"] and p not in ren:
+            sys.exit(f"{p}: no es un archivo protegido")
+        base = prot["ESTRICTO"].pop(p, None) or ren[p]["sha256_base"]
+        ren[p] = {"autorizado": datetime.date.today().isoformat(), "sha256_base": base, "sha256": sha_lf(ruta_local(p))}
+        print("renovado:", p)
+    guardar_prot(prot)
+
+
 def verify():
-    with open(os.path.join(PROY, "PROTECTED_FILES.json"), encoding="utf-8") as f:
-        prot = json.load(f)
+    prot = cargar_prot()
     bad = []
     dossieres = sorted(p for p in prot["ESTRICTO"] if p.startswith(CARPETA))
     literales = sorted(p for p in prot["ESTRICTO"] if not p.startswith(CARPETA))
@@ -163,12 +204,22 @@ def verify():
                     bad.append("CONTENIDO ALTERADO (arbol de trabajo): " + p)
         if head_d.get(p) is not None and desnudo(head_d[p]) != ref:
             bad.append("CONTENIDO ALTERADO EN HEAD: " + p)
+    # 5) archivos renovados por encargo del propietario: coinciden con la version registrada
+    ren = prot.get("RENOVADO", {})
+    for p, r in ren.items():
+        if not os.path.exists(ruta_local(p)):
+            bad.append("ELIMINADO (arbol de trabajo): " + p)
+        elif sha_lf(ruta_local(p)) != r["sha256"]:
+            bad.append("RENOVADO SIN REGISTRAR (arbol de trabajo): " + p)
+        if p not in head_t:
+            bad.append("AUSENTE EN HEAD: " + p)
     if bad:
         print("FALLO DE INTEGRIDAD:")
         for b in bad:
             print("  -", b)
         sys.exit(1)
-    print(f"OK: {len(literales)} archivos identicos y {len(dossieres)} dossieres con el contenido intacto respecto a {prot['base_commit'][:7]}")
+    print(f"OK: {len(literales)} archivos identicos y {len(dossieres)} dossieres con el contenido intacto respecto a {prot['base_commit'][:7]}; "
+          f"{len(ren)} archivos renovados coinciden con su version registrada")
 
 
 def extract(outdir):
@@ -191,6 +242,8 @@ if __name__ == "__main__":
         build()
     elif cmd == "verify":
         verify()
+    elif cmd == "renovar" and len(sys.argv) > 2:
+        renovar(sys.argv[2:])
     elif cmd == "extract":
         extract(sys.argv[2])
     else:
